@@ -1,0 +1,254 @@
+# 3in1Kitchen içerik büyüme planı
+
+Hedef: 250 özgün, editör kontrolünden geçmiş mutfak makalesi. İlk 20 yazı articles.js içindedir ve ayrı sayfalarda yayımlanır. Aşağıdaki 230 başlık henüz yayımlanmamış editoryal iş listesidir. Her yazı gerçek fayda sağlamalı; aynı cümlelerin malzeme adları değiştirilerek çoğaltılması yapılmamalıdır. Sağlık ve alerji içerikleri güvenilir kaynaklara bağlanmalı, tıbbi iddia ve doğrulanmamış besin değerlerinden kaçınılmalıdır. 
+
+
+## Malzeme dosyaları
+- 21. Domates çeşitleri ve kullanım farkları
+- 22. Patates çeşitlerine göre pişirme
+- 23. Yumurta seçimi ve saklama
+- 24. Yoğurt kıvamı ve tariflerde kullanımı
+- 25. Beyaz peynir ve eriyen peynir farkı
+- 26. Zeytinyağı aromaları
+- 27. Pirinç çeşitleri
+- 28. Bulgurun mutfakta kullanımı
+- 29. Nohutun kıvamı
+- 30. Kırmızı ve yeşil mercimek farkı
+- 31. Kuru fasulye hazırlığı
+- 32. Mısır unu ile pişirme
+- 33. Tam buğday unu ve diğer unlar
+- 34. Yulaf türleri
+- 35. Muzun olgunluğa göre kullanımı
+- 36. Elma türlerine göre tarif seçimi
+- 37. Limon kabuğu ve suyu
+- 38. Kabak dokusu
+- 39. Patlıcanı pişirmeye hazırlamak
+- 40. Ispanak ve pazı farkı
+- 41. Mantar seçimi
+- 42. Biber türleri
+- 43. Tahinle lezzet dengesi
+
+## İkinci malzeme dosyaları
+- 44. Fındıkla pratik mutfak
+- 45. Cevizle doku oluşturma
+- 46. Badem ve badem sütü farkı
+- 47. Hurma ile doğal tat oluşturma
+- 48. Kakao ile çikolata farkı
+- 49. Tarçının kullanım biçimleri
+- 50. Fesleğeni taze kullanmak
+- 51. Nane ile sıcak ve soğuk tarifler
+- 52. Sarımsağı hazırlamak
+- 53. Soğanın pişirme aşamaları
+- 54. Havuç rendesi ve dilimi
+- 55. Brokoliyi hazırlama
+- 56. Karnabaharın farklı dokuları
+- 57. Kinoa ile temel pişirme
+- 58. Kuskus ve bulgur farkı
+- 59. Tofu çeşitleri
+- 60. Ton balığı konservesi
+- 61. Tavuk göğsü hazırlığı
+- 62. Hindistan cevizi sütü
+- 63. Mango seçimi
+- 64. Avokado olgunluğu
+- 65. Çilekleri hazırlamak
+- 66. Yaban mersinini tarifte değerlendirmek
+
+## Pişirme teknikleri
+- 67. Tavayı önceden ısıtmak
+- 68. Kısık ateşle pişirme
+- 69. Sebze haşlama
+- 70. Buharda pişirme
+- 71. Fırında tek tepsi kullanmak
+- 72. Tost makinesinde sade tarif
+- 73. Çorbayı pürüzsüzleştirme
+- 74. Makarnayı doğru kıvamda süzme
+- 75. Pilavda su ölçüsü
+- 76. Pirinç yıkama
+- 77. Meyve püreleri
+- 78. Pankek hamuru kıvamı
+- 79. Krep çevirme tekniği
+- 80. Omlet katlama
+- 81. Sebzede su kaybı
+- 82. Tahin sosu emülsiyonu
+- 83. Peynir eritme
+- 84. Muz ezmesi
+- 85. Fırında eşit kızarma
+- 86. Küçük porsiyon pişirme
+- 87. Kıvamı kaşıkla kontrol etme
+- 88. Yumuşak ve çıtır dokuları birleştirme
+- 89. Tarife başlamadan mise en place
+
+## Mutfak ekipmanları
+- 90. Yapışmaz tava seçimi
+- 91. Döküm tava bakımı
+- 92. Çelik tencere kullanım alanları
+- 93. Mutfak tartısı kullanımı
+- 94. Ölçü kaşığı ve yemek kaşığı farkı
+- 95. Blender seçerken dikkat edilecekler
+- 96. El blenderı temizliği
+- 97. Rende türleri
+- 98. Süzgeç ve kevgir
+- 99. Spatula seçimi
+- 100. Fırın tepsisi ve pişirme kâğıdı
+- 101. Mutfak makası
+- 102. Porsiyon kapları
+- 103. Kesme tahtası malzemeleri
+- 104. Soyacak kullanımı
+- 105. Narenciye sıkacağı
+- 106. Mutfak termometresi
+- 107. Fırın ızgarası yerleşimi
+- 108. Tost makinesi bakımı
+- 109. Derin dondurucu kapları
+- 110. Küçük mutfakta depolama
+- 111. Tek kişilik mutfak ekipmanları
+- 112. Öğrenci mutfağı temel seti
+
+## Beslenme tercihleri
+- 113. Vejetaryen tariflerde peynir etiketleri
+- 114. Vegan bir tarifin içindekiler listesi
+- 115. Süt ürünsüz seçenekleri değerlendirmek
+- 116. Yumurta içermeyen tarifleri seçmek
+- 117. Kuruyemiş alerjisi ve ürün etiketi
+- 118. Susam içeriği ve tahin etiketi
+- 119. Soya sosunda ürün etiketi
+- 120. Buğday ve glüten ayrımı
+- 121. Glütensiz yulaf neden önemlidir
+- 122. Glütensiz un çeşitleri
+- 123. Bitkisel sütlerin kıvam farkları
+- 124. Protein kaynaklarını çeşitlendirme
+- 125. Mevsim sebzeleriyle çeşitli öğünler
+- 126. Besin etiketi nasıl okunur
+- 127. Porsiyon bilgisini anlamak
+- 128. Lif içeren gıdaları çeşitlendirme
+- 129. Dengeli kahvaltı fikirleri
+- 130. Bakliyatla öğün planlama
+- 131. Sütsüz sos alternatifleri
+- 132. Bitkisel mutfakta doku oluşturma
+- 133. Gıda alerjisinde çapraz temas
+- 134. Beslenme filtresi ile tıbbi öneri farkı
+- 135. Tariflerde tuz içeriğini kontrol etmek
+
+## Yöresel Türkiye
+- 136. Trabzon: kuymak malzemeleri
+- 137. Rize: mısır unlu mutfak ilhamı
+- 138. Ordu: fındıklı mutfak ilhamı
+- 139. Giresun: fındık ve meyve
+- 140. Samsun: Karadeniz tavası esintileri
+- 141. Artvin: mısır ve peynir
+- 142. Erzurum: yoğurt ve tahıl
+- 143. Kars: peynirli mutfak
+- 144. Van: kahvaltı sofrası
+- 145. Gaziantep: Antep fıstığı ile tatlılar
+- 146. Şanlıurfa: bakliyat ve biber
+- 147. Mardin: baharatla lezzet
+- 148. Diyarbakır: mevsim sebzeleri
+- 149. Hatay: tahin ve bakliyat
+- 150. Antalya: piyaz esintileri
+- 151. İzmir: menemen esintisi
+- 152. Aydın: incirli kahvaltılar
+- 153. Muğla: zeytinyağlı sebzeler
+- 154. Bursa: kestaneli mutfak fikirleri
+- 155. Kocaeli: pratik ev sofraları
+- 156. Çanakkale: domatesli tarifler
+- 157. Edirne: peynirli mutfak
+- 158. Konya: tahıl ve sütlü yemekler
+
+## Dünya mutfakları
+- 159. İtalya: makarna eşleştirmeleri
+- 160. Fransa: krep ve omlet
+- 161. Yunanistan: taze salata
+- 162. İspanya: patatesli omlet
+- 163. Portekiz: ton balığı ile pratik fikirler
+- 164. Almanya: patatesli ev yemekleri
+- 165. İsveç: yulaflı kahvaltı
+- 166. Norveç: balıkla sade tabaklar
+- 167. İngiltere: yulaflı sıcak kahvaltı
+- 168. Polonya: yoğurt ve pancar
+- 169. Ukrayna: pancarlı salatalar
+- 170. Fas: havuç ve kimyon
+- 171. Tunus: nohut ve sebze
+- 172. Mısır: fasulyeli tabaklar
+- 173. Lübnan: tahin ve limon
+- 174. İran: pirinç esintileri
+- 175. Hindistan: mercimek ve zerdeçal
+- 176. Japonya: pirinç topları
+- 177. Kore: pirinç ve yumurta
+- 178. Vietnam: meyveli ve pirinçli fikirler
+- 179. Tayland: mango ve Hindistan cevizi
+- 180. Meksika: tortilla ve fasulye
+- 181. Brezilya: meyveli içecekler
+
+## Planlama ve alışveriş
+- 182. Dolap envanterini çıkarmak
+- 183. Hafta başı alışveriş listesi
+- 184. Mevsimlik alışveriş
+- 185. Tek başına yaşayanlar için mutfak planı
+- 186. Öğrenciler için kolay alışveriş düzeni
+- 187. Çalışanlar için akşam yemekleri
+- 188. Aile kahvaltısını planlama
+- 189. Artan malzemeyi değerlendirme
+- 190. Yedi günlük tarif takvimi
+- 191. Porsiyonları önceden hazırlamak
+- 192. Markette ürün etiketi karşılaştırma
+- 193. Taze ve konserve ürün farkı
+- 194. Online market siparişine hazırlık
+- 195. Dondurulmuş sebzeleri listeye eklemek
+- 196. Evdeki malzemeyi fotoğrafla hatırlamak
+- 197. Bütçe dostu tarif seçimi
+- 198. Yemek pişirme zamanını planlamak
+- 199. Toplu alışverişte saklama planı
+- 200. Hafta sonu hazırlığı
+- 201. Favori tariflerle kişisel menü
+- 202. Özel günler için üç malzeme fikirleri
+- 203. Piknik için planlama
+- 204. Misafir sofrasında kolay tarifler
+
+## Gıda hazırlığı ve güvenliği
+- 205. Gıda hazırlığında el temizliği
+- 206. Çiğ et ve sebzeleri ayrı tutmak
+- 207. Pişmiş yiyeceği güvenli saklamak
+- 208. Buzdolabı termometresi
+- 209. Dondurucuda kap seçimi
+- 210. Gıdayı güvenli çözdürmek
+- 211. Tavukta pişmişlik kontrolü
+- 212. Yumurtada pişmişlik
+- 213. Kalan pirinci güvenli değerlendirmek
+- 214. Yıkanabilir mutfak gereçleri
+- 215. Kesme tahtalarının temizliği
+- 216. Konserve ambalajına dikkat etmek
+- 217. Ambalajdaki saklama bilgileri
+- 218. Taze yeşilliği yıkamak
+- 219. Meyveyi doğramaya hazırlamak
+- 220. Pişirme termometresini kullanmak
+- 221. Mikrodalgada eşit ısıtma
+- 222. Gıdaları taşıma ve soğuk kalma
+- 223. Gıda atığını azaltma
+- 224. Tüketim tarihi ve kalite tarihi kavramları
+- 225. Gıda alerjenlerini ayırma
+- 226. Evde küçük porsiyon hazırlığı
+- 227. Mutfakta yüzey düzeni
+
+## Öğün ve tarif ilhamı
+- 228. Hızlı tuzlu kahvaltılar
+- 229. Tatlı kahvaltı fikirleri
+- 230. Meyveli yoğurt kaseleri
+- 231. Üç malzemeli tahıl kaseleri
+- 232. Sıcak çorba fikirleri
+- 233. Basit makarna tabakları
+- 234. Patatesli ana yemekler
+- 235. Yumurtalı sıcak öğünler
+- 236. Bakliyat salataları
+- 237. Taze sebze tabakları
+- 238. Peynirli atıştırmalıklar
+- 239. Meyveli içecekler
+- 240. Soğuk smoothie fikirleri
+- 241. Muzlu tatlılar
+- 242. Kakaolu ev tatlıları
+- 243. Pişirmeden hazırlanan lokmalar
+- 244. Fırın tatlılarına başlangıç
+- 245. Piknik atıştırmalıkları
+- 246. İş arası öğün fikirleri
+- 247. Okul sonrası atıştırmalıklar
+- 248. Hafta sonu kahvaltıları
+- 249. Mevsim geçişinde sıcak tabaklar
+- 250. Yılbaşı ve bayram sofrasında sade fikirler
