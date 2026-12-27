@@ -1,0 +1,30 @@
+// Original, consistent line art for the kitchen interface. No emoji icon set.
+const ICON_PATHS={
+home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+heart:'<path d="M20.8 8.6c0 4.5-8.8 9.6-8.8 9.6S3.2 13.1 3.2 8.6a4.7 4.7 0 0 1 8.8-2.4 4.7 4.7 0 0 1 8.8 2.4Z"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m4 0h2m-8 4h2m4 0h2"/>',
+market:'<path d="M3 9h18l-1.6 11H4.6L3 9Zm4-1 3-5m7 5-3-5M8 13v4m4-4v4m4-4v4"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
+search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+spark:'<path d="m12 2 2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2ZM20 2l.6 2.4L23 5l-2.4.6L20 8l-.6-2.4L17 5l2.4-.6L20 2Z"/>',
+shuffle:'<path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c1.5 0 3-1.5 4.5-4m3-4c1.5-2.5 3-4 4.5-4h3m-4-4 4 4-4 4"/>',
+pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+book:'<path d="M4 3h14a2 2 0 0 1 2 2v15H6a2 2 0 0 1-2-2Zm0 15a2 2 0 0 1 2-2h14M8 7h8m-8 4h5"/>',
+chef:'<path d="M7 13a5 5 0 0 1-1-9 6 6 0 0 1 12 0 5 5 0 0 1-1 9v7H7zm0 4h10"/>',
+award:'<circle cx="12" cy="8" r="5"/><path d="m9 12-2 9 5-3 5 3-2-9"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+breakfast:'<path d="M3 16h18M5 12a7 7 0 0 1 14 0M12 2v3M3 7l2 2m14 0 2-2M5 20h14"/>',
+main:'<path d="M3 10h18a9 9 0 0 1-18 0Zm4 9h10M8 3c-2 2 2 3 0 5m4-6c-2 2 2 3 0 6m4-5c-2 2 2 3 0 5"/>',
+dessert:'<path d="M4 12h16v8H4zM3 12l9-6 9 6M12 6V2m-3 14h6"/>',
+snack:'<path d="M4 11c0-5 3-8 8-8s8 3 8 8-3 10-8 10S4 16 4 11Zm3-3 1 1m4-3 1 1m3 5 1 1m-7 4 1 1"/>',
+drink:'<path d="M6 8h12l-2 13H8L6 8Zm-2 0h16m-6 0 2-5 4-1"/>',
+filter:'<path d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/>',
+check:'<path d="m5 12 4 4L19 6"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+share:'<path d="M12 16V3m-5 5 5-5 5 5M5 12v8h14v-8"/>',
+play:'<path d="m8 4 13 8-13 8Z"/>',
+more:'<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>'
+};
+const icon=(k,cls='')=>'<svg class="line-icon '+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON_PATHS[k]||ICON_PATHS.main)+'</svg>';
