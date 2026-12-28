@@ -110,4 +110,14 @@ check('backup persistence writes only selected local keys and rolls back on stor
  assert.throws(()=>persistKitchenBackup(storage,'prefix.',d));assert.equal(map.get('prefix.favorites'),'["old"]');assert(!map.has('prefix.plan'));
  failing=false;persistKitchenBackup(storage,'prefix.',d);assert.equal(map.get('prefix.mealPhotos'),'unchanged');assert.deepEqual(JSON.parse(map.get('prefix.favorites')),[r1]);
 });
-console.log('All 28 checks passed.');
+check('pilot has exactly 20 new unique three-ingredient recipes and five new articles',()=>{
+ const data=loadCatalog(),pilot=data.RECIPES.filter(r=>r.pilot);
+ assert.equal(pilot.length,20);assert(data.RECIPES.length>=142);assert(data.ARTICLES.length>=25);
+ assert.equal(audit(data).summary.duplicateCombinationGroupsForReview.length,0);
+ for(const r of pilot){assert(r.items.every(i=>i in data.INGREDIENTS));assert.equal(r.items.length,3);}
+});
+check('pilot recipes disclose that kitchen testing is unverified in both languages',()=>{
+ const fresh=load('#recipe/kabak-tahin-limon',new Map());assert(fresh.html().includes('Mutfakta fiziksel deneme henüz doğrulanmadı.'));
+ fresh.handlers.change({target:{id:'language',value:'en',dataset:{}}});assert(fresh.html().includes('Physical kitchen testing is not yet verified.'));
+});
+console.log('All 30 checks passed.');
