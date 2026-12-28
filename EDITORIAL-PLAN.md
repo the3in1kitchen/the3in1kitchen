@@ -1,6 +1,6 @@
 # 3in1Kitchen içerik büyüme planı
 
-Hedef: 250 özgün, editör kontrolünden geçmiş mutfak makalesi. İlk 20 yazı articles.js içindedir ve ayrı sayfalarda yayımlanır. Aşağıdaki 230 başlık henüz yayımlanmamış editoryal iş listesidir. Her yazı gerçek fayda sağlamalı; aynı cümlelerin malzeme adları değiştirilerek çoğaltılması yapılmamalıdır. Sağlık ve alerji içerikleri güvenilir kaynaklara bağlanmalı, tıbbi iddia ve doğrulanmamış besin değerlerinden kaçınılmalıdır. 
+Hedef: 250 özgün, editör kontrolünden geçmiş mutfak makalesi. İlk 20 yazıya eklenen 5 V2 pilot yazısı ile 25 yazı articles.js içindedir ve ayrı sayfalarda yayımlanır. Aşağıdaki başlıklar editoryal iş listesidir; benzer yayımlanmış içerikler yeniden üretilmemelidir. Her yazı gerçek fayda sağlamalı; aynı cümlelerin malzeme adları değiştirilerek çoğaltılması yapılmamalıdır. Sağlık ve alerji içerikleri güvenilir kaynaklara bağlanmalı, tıbbi iddia ve doğrulanmamış besin değerlerinden kaçınılmalıdır. 
 
 
 ## Malzeme dosyaları
