@@ -10,7 +10,7 @@ function load(hash='',existing=store){
  const elements=new Map(['app','language','year','live-status','search-status'].map(id=>[id,{innerHTML:'',textContent:'',value:'',dataset:{},focus(){}}]));
  const handlers={};const winHandlers={};const location={hash,href:'https://the3in1kitchen.com/'+hash};
  const ctx={localStorage:{getItem:k=>existing.get(k)??null,setItem:(k,v)=>existing.set(k,String(v)),removeItem:k=>existing.delete(k)},document:{documentElement:{},title:'',getElementById:id=>elements.get(id)||null,querySelectorAll:()=>[],querySelector:()=>({content:'',focus(){}}),addEventListener:(k,v)=>{const prior=handlers[k];handlers[k]=e=>{if(prior)prior(e);return v(e)}}},window:{addEventListener:(k,v)=>winHandlers[k]=v,scrollTo(){}},location,CSS:{escape:s=>s},FormData:class{constructor(form){this.form=form}get(k){return this.form.values[k]}},navigator:{clipboard:{writeText:async()=>{}}},URL,console,Date,Math};
- vm.createContext(ctx);vm.runInContext(dataCode,ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'catalog.js'),'utf8'),ctx);vm.runInContext(appCode,ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'config.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'extras.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'icons.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'articles.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'premium.js'),'utf8'),ctx);
+ vm.createContext(ctx);vm.runInContext(dataCode,ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'catalog.js'),'utf8'),ctx);vm.runInContext(appCode,ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'config.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'backup.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'extras.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'icons.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'articles.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'premium.js'),'utf8'),ctx);
  return {ctx,html:()=>elements.get('app').innerHTML,run:s=>vm.runInContext(s,ctx),render:()=>winHandlers.hashchange(),handlers,location,elements};
 }
 const s=load();
@@ -68,4 +68,46 @@ check('audit rejects duplicate IDs, four ingredients, missing translation and in
  assert(result.errors.some(e=>e.includes(message)),message);
  assert.throws(()=>assertCatalog(data),/Content validation failed/);
 });
-console.log('All 22 checks passed.');
+const {validateKitchenBackup,mergeKitchenBackup,backupEnvelope,persistKitchenBackup}=require('./backup.js');
+const catalog=loadCatalog(),rids=new Set(catalog.RECIPES.map(r=>r.id)),iids=new Set(Object.keys(catalog.INGREDIENTS));
+const [r1,r2,r3]=[...rids];
+const freshBackup=()=>({favorites:[],plan:Array(7).fill(''),cooked:{},dietPreferences:[],excludedIngredients:[],drafts:[],nickname:''});
+const validate=data=>validateKitchenBackup(backupEnvelope(data),rids,iids);
+check('profile displays real local backup and import controls in both languages',()=>{
+ const fresh=load('#profile',new Map());assert(fresh.html().includes('id="backup-export"'));assert(fresh.html().includes('id="backup-import"'));
+ assert(fresh.html().includes('Fotoğraflar ve yorumlar bu dosyada bulunmaz.'));
+ fresh.handlers.change({target:{id:'language',value:'en',dataset:{}}});
+ assert(fresh.html().includes('Download backup'));assert(fresh.html().includes('Merge backup'));
+});
+check('backup format round trips selected profile fields without account credentials',()=>{
+ const d=freshBackup();d.favorites=[r1];d.plan[2]=r2;d.nickname='Oğuz';d.cooked[r3]=123;
+ const restored=validateKitchenBackup(JSON.parse(JSON.stringify(backupEnvelope(d))),rids,iids);
+ assert.deepEqual(restored,d);assert(!JSON.stringify(backupEnvelope(d)).includes('password'));
+});
+check('merge preserves occupied plan days and nickname; unions favorites and preferences',()=>{
+ const a=freshBackup(),b=freshBackup();a.favorites=[r1];b.favorites=[r2];a.plan[0]=r1;b.plan[0]=r2;b.plan[1]=r3;
+ a.nickname='Existing';b.nickname='Imported';a.cooked[r1]=50;b.cooked[r1]=100;a.dietPreferences=['vegan'];b.dietPreferences=['soy'];
+ const m=mergeKitchenBackup(validate(a),validate(b)).data;
+ assert.deepEqual(m.favorites,[r1,r2]);assert.deepEqual(m.plan.slice(0,2),[r1,r3]);assert.equal(m.nickname,'Existing');assert.equal(m.cooked[r1],100);assert.deepEqual(m.dietPreferences,['vegan','soy']);
+ assert.equal(mergeKitchenBackup(validate(a),validate(b)).planConflicts,1);
+});
+check('invalid backup versions, IDs, unexpected keys and malformed drafts are rejected',()=>{
+ const d=freshBackup();assert.throws(()=>validateKitchenBackup({...backupEnvelope(d),version:999},rids,iids));
+ assert.throws(()=>validate({...d,favorites:['unknown']}));assert.throws(()=>validate({...d,password:'secret'}));
+ assert.throws(()=>validate({...d,plan:[r1]}));assert.throws(()=>validate({...d,drafts:[{title:'Test',items:['x','x','y'],steps:['a','b','c']}]}));
+ assert.throws(()=>validate({...d,cooked:JSON.parse('{"__proto__":1}')}));
+});
+check('merge avoids duplicate drafts and reports capacity limits without dropping current drafts',()=>{
+ const mk=i=>({title:'Draft '+i,items:['a','b','c'],steps:['a','b','c']});
+ const a=freshBackup(),b=freshBackup();a.drafts=Array.from({length:50},(_,i)=>mk(i));b.drafts=[mk(0),mk(51)];
+ const m=mergeKitchenBackup(validate(a),validate(b));assert.equal(m.data.drafts.length,50);assert.equal(m.skippedDrafts,1);
+});
+check('backup persistence writes only selected local keys and rolls back on storage failure',()=>{
+ const map=new Map([['prefix.favorites','["old"]'],['prefix.mealPhotos','unchanged']]);
+ let failing=true;
+ const storage={getItem:k=>map.get(k)??null,setItem(k,v){if(failing&&k==='prefix.cooked')throw Error('quota');map.set(k,v)},removeItem:k=>map.delete(k)};
+ const d=freshBackup();d.favorites=[r1];
+ assert.throws(()=>persistKitchenBackup(storage,'prefix.',d));assert.equal(map.get('prefix.favorites'),'["old"]');assert(!map.has('prefix.plan'));
+ failing=false;persistKitchenBackup(storage,'prefix.',d);assert.equal(map.get('prefix.mealPhotos'),'unchanged');assert.deepEqual(JSON.parse(map.get('prefix.favorites')),[r1]);
+});
+console.log('All 28 checks passed.');
