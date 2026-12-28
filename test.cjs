@@ -15,7 +15,7 @@ function load(hash='',existing=store){
 }
 const s=load();
 const check=(name,fn)=>{fn();console.log('PASS',name)};
-check('122 unique three-ingredient recipes, bilingual titles, quantities and steps',()=>{const d=s.run('({RECIPES,INGREDIENTS})');assert.equal(d.RECIPES.length,122);assert.equal(new Set(d.RECIPES.map(r=>r.id)).size,122);for(const r of d.RECIPES){assert.equal(r.items.length,3);assert.equal(new Set(r.items).size,3);assert(r.items.every(i=>i in d.INGREDIENTS));for(const l of ['tr','en']){assert(r.title[l]);assert.equal(r.qty[l].length,3);assert(r.steps[l].length>=3)}}});
+check('at least 122 unique three-ingredient recipes, bilingual titles, quantities and steps',()=>{const d=s.run('({RECIPES,INGREDIENTS})');assert(d.RECIPES.length>=122);assert.equal(new Set(d.RECIPES.map(r=>r.id)).size,d.RECIPES.length);for(const r of d.RECIPES){assert.equal(r.items.length,3);assert.equal(new Set(r.items).size,3);assert(r.items.every(i=>i in d.INGREDIENTS));for(const l of ['tr','en']){assert(r.title[l]);assert.equal(r.qty[l].length,3);assert(r.steps[l].length>=3)}}});
 check('home renders 12 recipe cards and a search form',()=>{assert.equal((s.html().match(/class="recipe-card"/g)||[]).length,12);assert(s.html().includes('id="search-form"'))});
 check('Turkish search normalizes case, accents and whitespace; full matches first',()=>{s.run('query=[" YUMURTA ","PEYNİR","domates"]');const m=s.run('matching()');assert.equal(m[0].r.id,'domatesli-peynirli-yumurta');assert.equal(m[0].hits,3);assert(m.some(x=>x.hits===2));s.location.hash='#results';s.render();assert(s.html().includes('Tam eşleşen tarifler'));assert(s.html().includes('Eksik malzemeli öneriler'))});
 check('English aliases, partial match and no-match cases',()=>{s.run('query=["eggs","cheese","tomatoes"]');assert.equal(s.run('matching()[0].hits'),3);s.run('query=["muz","",""]');assert(s.run('matching()').every(r=>r.missing.length===2));s.run('query=["no-such-ingredient","",""]');assert(s.run('matching().length')>0);assert(s.run('matching().every(x=>x.missing.length===3)'))});
@@ -33,4 +33,39 @@ check('markets link real providers, profile local, image photo and share control
 check('photo cards and vector icons replace emoji artwork',()=>{s.location.hash='#home';s.run('category="all";diet.clear();excluded.clear();cuisine="all";lang="tr"');s.render();assert(s.html().includes('food-1.webp'));assert(s.html().includes('line-icon'));assert(s.html().includes('editorial-hero'))});
 check('custom personal ingredient exclusions apply to catalog and results',()=>{s.run('excluded.add("egg");query=["yumurta","un","süt"];diet.clear()');assert(s.run('matching().every(x=>!x.r.items.includes("egg"))'));s.run('excluded.clear()')});
 check('market retains recipe-specific missing ingredient quantities',()=>{s.run('marketSelection=[{id:"milk",qty:"220 ml"}];marketTitle="Krep"');s.location.hash='#markets';s.render();assert(s.html().includes('220 ml'));assert(s.html().includes('Eksik listesini kopyala'));});
-console.log('All 18 checks passed.');
+check('approved slogan appears in Turkish and English on home and custom routes',()=>{
+ const fresh=load('#home',new Map());
+ assert(fresh.html().includes('3 Malzeme,<br><em>Sınırsız İlham.</em>'));
+ assert(fresh.ctx.document.title.includes('3 Malzeme, Sınırsız İlham.'));
+ fresh.location.hash='#profile';fresh.render();
+ assert(fresh.html().includes('E-posta doğrulamalı hesaplar henüz etkin değil.'));
+ fresh.handlers.change({target:{id:'language',value:'en',dataset:{}}});
+ assert(fresh.ctx.document.title.includes('3 Ingredients, Endless Inspiration.'));
+ assert(fresh.html().includes('Email-verified accounts are not yet available.'));
+ fresh.location.hash='#home';fresh.render();
+ assert(fresh.html().includes('3 Ingredients,<br><em>Endless Inspiration.</em>'));
+});
+check('static brand metadata and service-worker resource versions agree',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+ const sw=fs.readFileSync(path.join(__dirname,'sw.js'),'utf8');
+ assert(html.includes('3 Malzeme, Sınırsız İlham.'));
+ for(const [,asset] of html.matchAll(/(?:src|href)="(\.\/[^"]+\?v=\d+)"/g))assert(sw.includes("'"+asset+"'"),asset);
+});
+const {loadCatalog,audit,assertCatalog}=require('./content-audit.cjs');
+check('catalog audit passes and reports real language coverage',()=>{
+ const result=audit(loadCatalog());assert(result.ok,result.errors.join('; '));
+ assert(result.summary.recipeCount>=122);assert(result.summary.articleCount>=20);
+ assert.deepEqual(result.summary.recipeLocales,['tr','en']);
+ assert.deepEqual(result.summary.articleLocales,['tr']);
+});
+check('audit rejects duplicate IDs, four ingredients, missing translation and invalid article links',()=>{
+ const data=loadCatalog(),r=data.RECIPES[0],a=data.ARTICLES[0];
+ data.RECIPES=[...data.RECIPES];data.ARTICLES=[...data.ARTICLES];
+ data.RECIPES.push({...r,items:[...r.items,'salt'],title:{tr:r.title.tr}});
+ data.ARTICLES.push({...a,recipe:'missing-recipe'});
+ const result=audit(data);assert(!result.ok);
+ for(const message of ['duplicate ID','three distinct','missing en title','unknown linked recipe'])
+ assert(result.errors.some(e=>e.includes(message)),message);
+ assert.throws(()=>assertCatalog(data),/Content validation failed/);
+});
+console.log('All 22 checks passed.');

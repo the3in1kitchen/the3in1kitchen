@@ -5,6 +5,7 @@ const base='https://the3in1kitchen.com';
 const ctx=vm.createContext({});
 for(const f of ['recipes.js','catalog.js','articles.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,f),'utf8'),ctx);
 const {RECIPES,INGREDIENTS,ARTICLES}=vm.runInContext('({RECIPES,INGREDIENTS,ARTICLES})',ctx);
+require('./content-audit.cjs').assertCatalog({RECIPES,INGREDIENTS,ARTICLES});
 const ids=['domatesli-peynirli-yumurta','muzlu-yulaf-pankek','cikolatali-mini-kek','feslegenli-peynirli-makarna','firinda-citir-patates','muzlu-smoothie','elmali-yulaf','muzlu-fistik-ezmesi','avokadolu-tost','salatalik-yogurt','limonlu-nohut','havuclu-yogurt'];
 const e=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const cleanId=id=>/^[a-z0-9-]+$/.test(id);
