@@ -4,10 +4,10 @@
 const CLUB_ORIGIN='https://ishzryylfxlbmlbtfaqi.supabase.co';
 const CLUB_DRAFT_KEY=KEY+'clubDraft';
 const clubState={feed:null,challenges:null,feedError:false,challengeError:false,busy:false,requested:false};
-let clubPhoto='',clubPhotoBusy=false;
+let clubPhoto='',clubPhotoBusy=false,clubSearchOrigin='home';
 const clubRecipeDetail=detail,clubOldResults=results,clubLegacyRender=render,clubLocalProfile=profile;
 TXT.tr.explore='Akış';TXT.tr.homeLabel='Akış';
-TXT.tr.siteDesc='Üç malzemeyle yaratıcılığını göster. Mutfak günlüğü, haftalık meydan okumalar ve tarif ilhamıyla sosyal mutfak kulübüne katıl.';
+TXT.tr.siteDesc='Üç malzeme seç, tarifini bul. Mutfak günlüğü ve haftalık meydan okumalarla sosyal mutfak kulübüne katıl.';
 const clubDate=value=>{const d=new Date(value);return Number.isFinite(d.valueOf())?new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeZone:'Europe/Istanbul'}).format(d):''};
 const clubText=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 const clubIngredients=v=>Array.isArray(v)&&v.length===3&&v.every(i=>clubText(i,60))&&new Set(v.map(normalize)).size===3;
@@ -25,7 +25,7 @@ async function clubGet(resource,filter){
 async function refreshClub(){
   if(clubState.busy)return;
   clubState.busy=true;clubState.requested=true;clubState.feedError=false;clubState.challengeError=false;
-  if(['home','challenge'].includes(currentRoute))render();
+  updateClubSections();
   const [p,c]=await Promise.allSettled([
     clubGet('club_posts',{select:'id,kind,title,story,ingredients,minutes,difficulty,created_at,club_members(nickname)',state:'eq.approved',order:'created_at.desc',limit:'20'}),
     clubGet('club_challenges',{select:'id,slug,title,description,opens_at,closes_at',published:'eq.true',order:'opens_at.desc',limit:'10'})
@@ -35,7 +35,14 @@ async function refreshClub(){
   if(c.status==='fulfilled'&&c.value.every(clubChallengeValid))clubState.challenges=c.value;
   else clubState.challengeError=true;
   clubState.busy=false;
-  if(['home','challenge'].includes(currentRoute))render();
+  updateClubSections();
+}
+function updateClubSections(){
+  if(!['home','challenge'].includes(currentRoute))return;
+  const challenge=document.getElementById('club-challenge-content'),feed=document.getElementById('club-feed-content');
+  if(challenge)challenge.innerHTML=clubChallenge();
+  if(feed)feed.innerHTML=clubFeed();
+  if(!challenge&&!feed)render();
 }
 const clubNav=(route,text,cls='secondary')=>'<button type="button" class="'+cls+'" data-go="'+route+'">'+text+'</button>';
 function clubChallengeCard(c){
@@ -60,12 +67,12 @@ function clubFeed(){
   return '<div class="club-posts">'+clubState.feed.map(clubPost).join('')+'</div>';
 }
 function clubHome(){
-  return '<section class="club-intro"><div><h1>3 Malzeme, <em>Sınırsız İlham.</em></h1><p>Mutfağını paylaş, başkalarından ilham al.</p></div>'+clubNav('compose',icon('plus')+' Taslak hazırla','primary')+'</section><div class="club-layout"><div class="club-main">'+clubChallenge()+'<div class="club-section-head"><div><h2>Mutfak günlüğü</h2><p>Topluluğun gerçek tabakları ve fikirleri.</p></div><button class="club-refresh" type="button" data-club-refresh aria-label="Akışı yenile">'+icon('shuffle')+'</button></div>'+clubFeed()+'</div><aside class="club-aside"><section class="club-side"><h2>Dolabımı kurtar</h2><p>Üç malzeme seç; bir soru ya da kendi tabağınla yaratıcı fikrini kayıt et.</p>'+clubNav('compose','Taslak hazırla','secondary')+'</section><section class="club-side"><h2>Tarif ilhamı</h2><a href="#recipe/domatesli-peynirli-yumurta" class="club-recipe-pick"><img src="./food-1.webp" alt="Domatesli peynirli yumurta, örnek sunum"><span><strong>Domatesli peynirli yumurta</strong><small>12 dakika · 3 malzeme<br>Editörün seçimi</small></span></a>'+clubNav('discover',RECIPES.length+' tarifi keşfet','secondary')+'</section><section class="club-side"><h2>Mutfak kimliğin</h2><p>Takma adın, favorilerin ve kendi denemelerin için profil alanın.</p>'+clubNav('profile','Profilime git','secondary')+'</section></aside></div>';
+  return '<section class="club-intro"><div><h1>3 Malzeme, <em>Sınırsız İlham.</em></h1><p>Mutfağını paylaş, başkalarından ilham al.</p></div>'+clubNav('compose',icon('plus')+' Taslak hazırla','primary')+'</section><section class="club-home-search" aria-label="Üç malzeme ile tarif bul">'+searchForm()+'</section><div class="club-layout"><div class="club-main"><div id="club-challenge-content">'+clubChallenge()+'</div><div class="club-section-head"><div><h2>Mutfak günlüğü</h2><p>Topluluğun gerçek tabakları ve fikirleri.</p></div><button class="club-refresh" type="button" data-club-refresh aria-label="Akışı yenile">'+icon('shuffle')+'</button></div><div id="club-feed-content">'+clubFeed()+'</div></div><aside class="club-aside"><section class="club-side"><h2>Dolabımı kurtar</h2><p>Üç malzeme seç; bir soru ya da kendi tabağınla yaratıcı fikrini kayıt et.</p>'+clubNav('compose','Taslak hazırla','secondary')+'</section><section class="club-side"><h2>Tarif ilhamı</h2><a href="#recipe/domatesli-peynirli-yumurta" class="club-recipe-pick"><img src="./food-1.webp" alt="Domatesli peynirli yumurta, örnek sunum"><span><strong>Domatesli peynirli yumurta</strong><small>12 dakika · 3 malzeme<br>Editörün seçimi</small></span></a>'+clubNav('discover',RECIPES.length+' tarifi keşfet','secondary')+'<a class="secondary club-article-link" href="./mutfak-defteri/">'+ARTICLES.length+' mutfak makalesi</a></section><section class="club-side"><h2>Mutfak kimliğin</h2><p>Takma adın, favorilerin ve kendi denemelerin için profil alanın.</p>'+clubNav('profile','Profilime git','secondary')+'</section></aside></div>';
 }
 function clubDiscover(){
   const filtered=RECIPES.filter(r=>(category==='all'||r.cat===category)&&dietOK(r)).sort((a,b)=>Number(favorites.has(b.id))-Number(favorites.has(a.id)));
   const initial=filtered.slice(0,showAll?Math.max(24,shownRecipes):12);
-  return '<section class="club-discover"><h1>Tarif keşfi</h1><p>Toplulukta paylaşacağın tabağa ilham bul. Arşivde '+RECIPES.length+' üç malzemeli tarif var.</p>'+searchForm()+'</section><section class="recipe-library" id="catalog"><div class="section-head"><h2>Tarif koleksiyonu</h2></div>'+filterBar()+cuisineSelect()+(initial.length?grid(initial):empty('Bu filtreye uygun tarif yok.','Filtrelerini değiştirmeyi dene.',false))+(filtered.length>initial.length?'<div class="catalog-more">'+btn('Daha fazla tarif','catalog-next')+'</div>':'')+'</section><section class="club-archive"><h3>Mutfak defteri</h3><p>Teknikler ve malzeme bilgileri</p><a class="secondary" href="./mutfak-defteri/">Makale arşivi</a></section>';
+  return '<section class="club-discover"><h1>Tarif keşfi</h1><p>Toplulukta paylaşacağın tabağa ilham bul. Arşivde '+RECIPES.length+' üç malzemeli tarif var.</p>'+searchForm()+'</section><section class="recipe-library" id="catalog"><div class="section-head"><h2>Tarif koleksiyonu</h2></div>'+filterBar()+cuisineSelect()+(initial.length?grid(initial):empty('Bu filtreye uygun tarif yok.','Filtrelerini değiştirmeyi dene.',false))+(filtered.length>initial.length?'<div class="catalog-more">'+btn('Daha fazla tarif','catalog-next')+'</div>':'')+'</section><section class="club-archive"><h3>Mutfak defteri</h3><p>Teknikler ve malzeme bilgileri</p><a class="secondary" href="./mutfak-defteri/">Makale arşivi · '+ARTICLES.length+' yazı</a></section>';
 }
 function validClubDraft(d){
   if(!d||!['question','cook'].includes(d.kind)||!clubText(d.title,100)||d.title.trim().length<3||!clubText(d.story,600)||d.story.trim().length<3||!clubIngredients(d.ingredients))return false;
@@ -93,7 +100,7 @@ async function clubCompress(file){
 function clubProfile(){
   return '<section class="club-profile-banner"><div class="club-avatar">'+icon('user')+'</div><div><h1>Mutfak kimliğin</h1><p>E-posta doğrulama altyapısı hazır. Genel profil ve cihazlar arası giriş henüz test aşamasında.</p></div></section>'+(readClubDraft()?'<section class="club-side"><h3>Cihazındaki gönderi taslağı</h3><p>'+esc(readClubDraft().title)+'</p>'+clubNav('compose','Taslağı düzenle')+'</section>':'')+clubLocalProfile().replace('data-go="submit"','data-go="compose"').replace('Kendi tarifimi ekle','Gönderi taslağı hazırla');
 }
-results=function(){return clubOldResults().split('<section class="extra-panel"><h3>İnternetten daha fazla fikir bul</h3>')[0].replace('data-go="home"','data-go="discover"')};
+results=function(){return clubOldResults().split('<section class="extra-panel"><h3>İnternetten daha fazla fikir bul</h3>')[0].replace('data-go="home"','data-go="'+clubSearchOrigin+'"')};
 detail=function(id){return clubRecipeDetail(id)
  .replace(/<label class="secondary">Planlayıcıya ekle[\s\S]*?<\/label>/,'')
  .replace(/<button[^>]*data-extra="market-missing"[^>]*>[\s\S]*?<\/button>/g,'')
@@ -105,10 +112,10 @@ render=function(){
   const supported=['home','discover','challenge','compose','profile','favorites','results','submit'];
   const route=supported.includes(requested)||requested.startsWith('recipe/')?requested:'home';
   if(['favorites','results','submit'].includes(route)||route.startsWith('recipe/')){clubLegacyRender();return}
-  currentRoute=route;if(route==='discover')lastList='discover';
+  currentRoute=route;if(['home','discover'].includes(route))lastList=route;
   applyPageLanguage();
   document.querySelectorAll('nav [data-go]').forEach(el=>el.setAttribute('aria-current',el.dataset.go===route?'page':'false'));
-  const content=route==='home'?clubHome():route==='discover'?clubDiscover():route==='challenge'?'<div class="club-section-head"><h1>Meydan okumalar</h1></div>'+clubChallenge():route==='compose'?clubCompose():clubProfile();
+  const content=route==='home'?clubHome():route==='discover'?clubDiscover():route==='challenge'?'<div class="club-section-head"><h1>Meydan okumalar</h1></div><div id="club-challenge-content">'+clubChallenge()+'</div>':route==='compose'?clubCompose():clubProfile();
   app.innerHTML=content+'<p id="live-status" class="status" role="status">'+esc(notice)+'</p>';
   if(['home','challenge'].includes(route)&&!clubState.requested)void refreshClub();
 };
@@ -123,7 +130,13 @@ document.addEventListener('change',async e=>{
   catch(err){if(status)status.textContent=String(err.message||'Fotoğraf hazırlanamadı.')}
   finally{clubPhotoBusy=false}
 });
+document.addEventListener('input',e=>{
+  if(!['home','discover'].includes(currentRoute)||!e.target.closest('#search-form'))return;
+  const match=/^ingredient([0-2])$/.exec(e.target.name||'');
+  if(match)query[Number(match[1])]=String(e.target.value||'').slice(0,60);
+});
 document.addEventListener('submit',e=>{
+  if(e.target.id==='search-form'){if(['home','discover'].includes(currentRoute))clubSearchOrigin=currentRoute;return}
   if(e.target.id!=='club-compose-form')return;
   e.preventDefault();const f=new FormData(e.target),kind=String(f.get('kind')||''),result=document.getElementById('club-draft-status');
   const d={kind,title:String(f.get('title')||'').trim(),story:String(f.get('story')||'').trim(),ingredients:[0,1,2].map(i=>String(f.get('ingredient'+i)||'').trim()),minutes:kind==='cook'?Number(f.get('minutes')):null,difficulty:kind==='cook'?String(f.get('difficulty')||''):'',photo:kind==='cook'?clubPhoto:''};
