@@ -36,3 +36,6 @@ in GitHub Pages. Supabase Auth handles password hashing and email verification.
 - Browser authentication, public SMTP and cloud sync remain disabled pending the production acceptance gate.
 
 These tests validate the database access rules and snapshot envelope, not end-to-end login or email delivery.
+
+## 29.12.2026 güncelleme
+Frankfurt projesinde özel Resend SMTP bağlandı ve gönderici alt alan adı doğrulandı. İzinli test daveti gerçek posta kutusuna Delivered olarak teslim edildi; doğrulama ve ilk Auth oturumu veritabanında onaylandı. Parola giriş/sıfırlama ve site içi senkronizasyon henüz etkinleştirilmedi. Sosyal kulüp kimliği ayrı ve açık takma ad tablosunda planlandı; auth e-posta adresi genel akışa çıkmaz.
