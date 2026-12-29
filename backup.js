@@ -63,7 +63,7 @@ function backupPanel(){
  '</p><button class="primary" id="backup-export" type="button">'+(tr?'Yedeği indir':'Download backup')+
  '</button><form id="backup-import"><label>'+(tr?'Daha önce indirdiğin yedek (.json)':'Previously downloaded backup (.json)')+
  '<input id="backup-file" type="file" accept=".json,application/json" required></label><button class="secondary" type="submit">'+(tr?'Yedeği birleştir':'Merge backup')+
- '</button></form><p class="notice">'+(tr?'Aktarım mevcut favorileri korur; dolu plan günlerinin üzerine yazmaz. Tercihler birleştirilir. Dosyanı özel tut; hiçbir sunucuya gönderilmez.':'Import preserves existing favorites and does not overwrite occupied plan days. Preferences are merged. Keep your file private; nothing is uploaded.')+
+ '</button></form><p class="notice">'+(tr?'Aktarım mevcut favorileri korur; dolu plan günlerinin üzerine yazmaz. Tercihler birleştirilir. Dosyanı özel tut. Hesapla giriş yaptıysan birleştirdiğin profil verileri hesabına eşitlenir.':'Import preserves existing favorites and does not overwrite occupied plan days. Preferences are merged. Keep your file private. When signed in, merged profile data syncs to your account.')+
  '</p><p class="status" id="backup-status" role="status"></p></section>';
 }
 function liveBackupData(){
@@ -94,9 +94,9 @@ if(typeof document!=='undefined'){
   const file=document.getElementById('backup-file')?.files?.[0];
   if(!file||file.size>BACKUP_LIMIT){backupMessage(lang==='tr'?'En fazla 1 MB geçerli JSON yedeği seç.':'Choose a valid JSON backup up to 1 MB.');return;}
   try{
-   const incoming=validateKitchenBackup(JSON.parse(await file.text()),recipeIds,new Set(Object.keys(INGREDIENTS)));
+   const scope=typeof accountScope==='function'?accountScope():null;const incoming=validateKitchenBackup(JSON.parse(await file.text()),recipeIds,new Set(Object.keys(INGREDIENTS)));if(scope!==null&&scope!==accountScope())return;
    const result=mergeKitchenBackup(liveBackupData(),incoming);
-   persistKitchenBackup(localStorage,KEY,result.data);
+   if(typeof accountActive==='function'&&accountActive())accountPersistBackup(result.data);else persistKitchenBackup(localStorage,KEY,result.data);
    favorites=new Set(result.data.favorites);plan=result.data.plan;cooked=result.data.cooked;
    diet=new Set(result.data.dietPreferences);excluded=new Set(result.data.excludedIngredients);drafts=result.data.drafts;
    render();
