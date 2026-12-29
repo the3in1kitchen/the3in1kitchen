@@ -77,3 +77,21 @@
  .club-home-search .search input{width:100%;min-width:0;min-height:44px;font-size:16px}
  .club-home-search .searchbox{padding:15px}
 }
+
+/* Account flow — same warm kitchen palette, explicit fields and touch targets. */
+.account-card{background:#fffdf8;border:1px solid #ded9ce;border-radius:18px;padding:22px;margin:0 0 16px;max-width:720px}
+.account-card h2{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}
+.account-card p{margin:6px 0 14px;color:var(--muted)}
+.account-card form{display:grid;gap:12px}
+.account-card form label{display:grid;gap:5px;font-size:14px;font-weight:650}
+.account-card input:not([type=checkbox]){padding:10px 12px;border:1px solid #d7d1c4;background:#fff;border-radius:10px;min-height:46px;width:100%;font-size:16px}
+.account-card .account-consent{display:flex;align-items:flex-start;gap:8px;font-weight:400;font-size:13px}
+.account-consent input{margin:4px 0 0}
+.account-card button.primary{min-height:44px}
+.account-link-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.account-privacy{font-size:13px;color:#645d54;border-top:1px solid #e7e1d6;padding-top:12px;margin-top:16px}
+.account-privacy summary{cursor:pointer;font-weight:650}
+.account-privacy a{overflow-wrap:anywhere}
+.account-card [hidden]{display:none!important}
+.account-card .club-profile-banner{margin:0 0 14px;padding:0;border:none;background:transparent}
+@media(max-width:560px){.account-card{padding:16px}.account-link-row button{flex:1 1 100%;min-height:42px}}

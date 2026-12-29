@@ -124,11 +124,11 @@ document.addEventListener('change',async e=>{
   if(e.target.id==='club-kind'){const f=document.getElementById('club-cook-fields');if(f)f.hidden=e.target.value==='question';return}
   if(e.target.id!=='club-photo')return;
   const f=e.target.files?.[0];if(!f)return;const status=document.getElementById('club-photo-status');
-  clubPhotoBusy=true;clubPhoto='';const preview=document.getElementById('club-photo-preview');if(preview){preview.hidden=true;preview.removeAttribute('src')}
+  const scope=typeof accountScope==='function'?accountScope():null;clubPhotoBusy=true;clubPhoto='';const preview=document.getElementById('club-photo-preview');if(preview){preview.hidden=true;preview.removeAttribute('src')}
   if(status)status.textContent='Fotoğraf hazırlanıyor…';
-  try{clubPhoto=await clubCompress(f);if(preview){preview.src=clubPhoto;preview.hidden=false}if(status)status.textContent='Fotoğraf hazır; cihazında kalacak.'}
+  try{const compressed=await clubCompress(f);if(scope!==null&&scope!==accountScope())return;clubPhoto=compressed;if(preview){preview.src=clubPhoto;preview.hidden=false}if(status)status.textContent='Fotoğraf hazır; cihazında kalacak.'}
   catch(err){if(status)status.textContent=String(err.message||'Fotoğraf hazırlanamadı.')}
-  finally{clubPhotoBusy=false}
+  finally{if(scope===null||scope===accountScope())clubPhotoBusy=false}
 });
 document.addEventListener('input',e=>{
   if(!['home','discover'].includes(currentRoute)||!e.target.closest('#search-form'))return;
@@ -141,7 +141,7 @@ document.addEventListener('submit',e=>{
   e.preventDefault();const f=new FormData(e.target),kind=String(f.get('kind')||''),result=document.getElementById('club-draft-status');
   const d={kind,title:String(f.get('title')||'').trim(),story:String(f.get('story')||'').trim(),ingredients:[0,1,2].map(i=>String(f.get('ingredient'+i)||'').trim()),minutes:kind==='cook'?Number(f.get('minutes')):null,difficulty:kind==='cook'?String(f.get('difficulty')||''):'',photo:kind==='cook'?clubPhoto:''};
   if(clubPhotoBusy||!validClubDraft(d)){if(result)result.textContent='Üç farklı malzeme, başlık ve kısa açıklama gir. Tabak taslağında fotoğraf, süre ve zorluk da gerekli.';return}
-  try{localStorage.setItem(CLUB_DRAFT_KEY,JSON.stringify(d));if(result)result.textContent='Taslak bu cihazda kaydedildi. Henüz yayımlanmadı.'}
+  try{if(typeof accountStoreDraft==='function')accountStoreDraft(d);else localStorage.setItem(CLUB_DRAFT_KEY,JSON.stringify(d));if(result)result.textContent='Taslak bu cihazda kaydedildi. Henüz yayımlanmadı.'}
   catch{if(result)result.textContent='Taslak kaydedilemedi. Tarayıcı depolama alanını kontrol et.'}
 });
 const clubNavIcons={home:'home',discover:'search',compose:'plus',challenge:'award',profile:'user'};
