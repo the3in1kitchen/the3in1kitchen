@@ -111,7 +111,7 @@ check('backup persistence writes only selected local keys and rolls back on stor
  failing=false;persistKitchenBackup(storage,'prefix.',d);assert.equal(map.get('prefix.mealPhotos'),'unchanged');assert.deepEqual(JSON.parse(map.get('prefix.favorites')),[r1]);
 });
 check('pilot has exactly 20 new unique three-ingredient recipes and five new articles',()=>{
- const data=loadCatalog(),pilot=data.RECIPES.filter(r=>r.pilot);
+ const data=loadCatalog(),pilot=data.RECIPES.filter(r=>r.pilot&&r.batch!=='v3');
  assert.equal(pilot.length,20);assert(data.RECIPES.length>=142);assert(data.ARTICLES.length>=25);
  assert.equal(audit(data).summary.duplicateCombinationGroupsForReview.length,0);
  for(const r of pilot){assert(r.items.every(i=>i in data.INGREDIENTS));assert.equal(r.items.length,3);}
@@ -120,4 +120,10 @@ check('pilot recipes disclose that kitchen testing is unverified in both languag
  const fresh=load('#recipe/kabak-tahin-limon',new Map());assert(fresh.html().includes('Mutfakta fiziksel deneme henüz doğrulanmadı.'));
  fresh.handlers.change({target:{id:'language',value:'en',dataset:{}}});assert(fresh.html().includes('Physical kitchen testing is not yet verified.'));
 });
-console.log('All 30 checks passed.');
+check('expansion adds 61 distinct recipes and 15 articles, all bilingual and audited',()=>{
+ const data=loadCatalog(),v3=data.RECIPES.filter(r=>r.batch==='v3');
+ assert.equal(data.RECIPES.length,203);assert.equal(data.ARTICLES.length,40);assert.equal(v3.length,61);
+ for(const r of v3){assert.equal(r.items.length,3);assert.equal(new Set(r.items).size,3);assert(r.pilot);assert.equal(r.qty.tr.length,3);assert.equal(r.qty.en.length,3);assert(r.steps.tr.length>=3&&r.steps.en.length>=3);}
+ assert.equal(audit(data).summary.duplicateCombinationGroupsForReview.length,0);
+});
+console.log('All 31 checks passed.');
