@@ -44,7 +44,7 @@ function setup(){
 const settle=()=>new Promise(r=>setImmediate(r));
 (async()=>{
  const s=setup();await settle();
- assert(s.html().includes('Ücretsiz üye ol'));assert(s.html().includes('Misafir mutfağın'));console.log('PASS guest UI and isolated guest state');
+ assert(s.html().includes('Ücretsiz üye ol'));assert(s.html().includes('Sıfırlama kodum var'));assert(s.run("accountPassword('Aa1!bc')"));assert(!s.run("accountPassword('aa1!bc')"));assert(!s.run("accountPassword('AA1!BC')"));assert(!s.run("accountPassword('Aa1234')"));assert(!s.run("accountPassword('Aa1!b')"));assert(s.html().includes('Misafir mutfağın'));console.log('PASS guest UI and isolated guest state');
  s.run("accountSetMode('signup')");await s.submit({email:'test@example.test',password:'123',confirmation:'123',privacy:'on'});assert.equal(s.calls.length,0);console.log('PASS weak password rejected');
  await s.submit({email:'test@example.test',password:'Long-example-1!',confirmation:'Long-example-1!',privacy:'on'});assert.equal(s.run('accountUI.mode'),'verify');assert(!s.run('accountActive()'));assert(s.html().includes('E-postanı doğrula'));console.log('PASS signup requires verification, 8-digit input supported');
  await s.submit({email:'test@example.test',code:'12345678'});assert(s.run('accountActive()'));assert(s.html().includes('E-posta doğrulandı'));assert.equal(s.run('favorites.size'),0);assert.equal(s.rows.size,1);assert.equal(JSON.parse(s.local.get(key+'favorites'))[0],guestFavorite);console.log('PASS verified account creates private blank snapshot; guest untouched');
@@ -57,7 +57,8 @@ const settle=()=>new Promise(r=>setImmediate(r));
  await s.submit({email:'test@example.test',password:'Long-example-1!'});assert(s.run('accountActive()'));assert.equal(s.run('favorites.size'),2);console.log('PASS second login restores cloud favorites');
  await s.action('logout');s.run("accountSetMode('forgot')");await s.submit({email:'test@example.test'});assert.equal(s.run('accountUI.mode'),'recovery');await s.submit({email:'test@example.test',code:'87654321'});assert.equal(s.run('accountUI.mode'),'newpass');assert(!s.run('accountActive()'));await s.submit({password:'New-example-2!',confirmation:'New-example-2!'});assert.equal(s.run('accountUI.mode'),'login');assert(!s.run('accountRecoveryFlag()'));assert(s.calls.some(c=>c[0]==='password-change'));console.log('PASS recovery code, new password, sign out');
  const h=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
- assert(h.includes('Content-Security-Policy'));assert(h.includes('no-referrer'));assert(h.includes('supabase-2.121.0.js?v=17'));assert(sw.includes("'./account.js?v=17'"));assert(sw.includes("if(url.search||!root)return"));
+ assert(h.includes('Content-Security-Policy'));assert(h.includes('no-referrer'));assert(h.includes('supabase-2.121.0.js?v=18'));assert(sw.includes("'./account.js?v=18'"));assert(sw.includes("if(url.search||!root)return"));
  const sha=crypto.createHash('sha256').update(fs.readFileSync('vendor/supabase-2.121.0.js')).digest('hex');assert.equal(sha,'4ec3b7e87b1e41c3b11e62ff3a5a066bb8f35cc18a9f06ea97e03ed58952b782');console.log('PASS pinned SDK checksum and CSP / cache safeguards');
  console.log('All 12 account checks passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
