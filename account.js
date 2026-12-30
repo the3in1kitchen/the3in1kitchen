@@ -13,7 +13,7 @@ const accountBlank=()=>({favorites:[],plan:Array(7).fill(''),cooked:{},dietPrefe
 const accountValidate=data=>validateKitchenBackup(backupEnvelope(data),recipeIds,new Set(Object.keys(INGREDIENTS)));
 const accountClone=value=>JSON.parse(JSON.stringify(value));
 const accountEmail=value=>{const e=String(value||'').trim().toLowerCase();return e.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)?e:''};
-const accountPassword=value=>typeof value==='string'&&value.length>=10&&new TextEncoder().encode(value).length<=72;
+const accountPassword=value=>typeof value==='string'&&Array.from(value).length>=6&&/[A-Z]/.test(value)&&/[a-z]/.test(value)&&/[0-9]/.test(value)&&/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>/?`~]/.test(value)&&new TextEncoder().encode(value).length<=72;
 const accountOTP=value=>/^\d{6,10}$/.test(String(value||'').trim());
 const accountStatus=()=>member.conflict?'Başka bir cihazdaki değişiklik nedeniyle eşitleme durdu.':member.error|| (member.saving?'Hesabına kaydediliyor…':member.dirty?'Kaydedilmemiş değişiklikler var.':'Hesabınla eşitlendi.');
 function accountStatusNow(){
@@ -109,12 +109,12 @@ function accountSetMode(mode,msg=''){accountUI.mode=mode;accountUI.message=msg;a
 const accountSafeError=err=>err?.code==='over_email_send_rate_limit'||err?.status===429?'Çok fazla istek gönderildi. Biraz bekleyip tekrar dene.':err?.code==='email_not_confirmed'?'E-posta adresini doğrula. Doğrulama kodu ekranını kullan.':'İşlem tamamlanamadı. Bilgilerini kontrol edip tekrar dene.';
 const accountBtn=(label,action,primary=false)=>'<button type="button" class="'+(primary?'primary':'secondary')+'" data-account-action="'+action+'">'+esc(label)+'</button>';
 function accountEmailInput(){return '<label>E-posta adresi<input type="email" name="email" autocomplete="email" maxlength="254" required value="'+esc(accountUI.email)+'" placeholder="ornek@eposta.com"></label>'}
-function accountPwInput(newPassword){return '<label>'+ (newPassword?'Yeni şifre':'Şifre')+'<input name="password" type="password" autocomplete="'+(newPassword?'new-password':'current-password')+'" '+(newPassword?'minlength="10"':'')+' maxlength="72" required></label>'}
+function accountPwInput(newPassword){return '<label>'+ (newPassword?'Yeni şifre':'Şifre')+'<input name="password" type="password" autocomplete="'+(newPassword?'new-password':'current-password')+'" '+(newPassword?'minlength="6"':'')+' maxlength="72" required></label>'}
 function accountPrivacy(){return '<details class="account-privacy"><summary>Verilerin nasıl kullanılır?</summary><p>E-posta adresin ve şifrenin güvenli özeti Supabase Auth tarafından hesap doğrulama ve giriş için işlenir. Doğrulama ve sıfırlama e-postaları Resend ile gönderilir. Favorilerin, pişirme geçmişin, takma adın, tercihlerin ve tarif taslakların hesabına özel kaydedilir. Fotoğraflar, kişisel yorumlar ve topluluk taslağı bu cihazda kalır; e-posta adresin topluluğa açıklanmaz. Oturumu tarayıcı sekmesi açık olduğu sürece saklarız. Hesap/veri silme ve destek talepleri için <a href="mailto:the3in1kitchen@gmail.com">the3in1kitchen@gmail.com</a>.</p></details>'}
 function accountForm(){
   const m=accountUI.mode,labels={login:'Giriş yap',signup:'Üye ol',verify:'E-postanı doğrula',forgot:'Şifremi unuttum',recovery:'Sıfırlama kodu',newpass:'Yeni şifre belirle'},code=m==='verify'||m==='recovery';
   if(!accountClient||accountUI.initializing)return '<section class="account-card"><h2>Hesabım</h2><p role="status">'+(accountUI.initializing?'Üyelik bağlantısı hazırlanıyor…':'Üyelik hizmeti şu anda kullanılamıyor. Tarifleri misafir olarak keşfedebilirsin.')+'</p></section>';
-  return '<section class="account-card"><h2>'+labels[m]+'</h2><p>'+ (m==='login'?'Favorilerine her cihazdan ulaş.':m==='signup'?'Ücretsiz mutfak hesabını oluştur. En az 10 karakterli benzersiz şifre seç.':code?'E-postana gönderilen tek kullanımlık kodu gir. Gelen kutusu ve spam klasörünü kontrol et.':m==='forgot'?'E-posta adresine şifre sıfırlama kodu iste.':'Hesabın için en az 10 karakterli yeni bir şifre belirle.')+'</p><form id="account-form" data-mode="'+m+'">'+(m==='newpass'?'':accountEmailInput())+(['login','signup','newpass'].includes(m)?accountPwInput(m!=='login'):'')+(code?'<label>Doğrulama kodu<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required></label>':'')+((m==='signup'||m==='newpass')?'<label>Şifreyi tekrar gir<input name="confirmation" type="password" autocomplete="new-password" minlength="10" maxlength="72" required></label>':'')+(m==='signup'?'<label class="account-consent"><input type="checkbox" name="privacy" required> Verilerimin aşağıda açıklandığı şekilde hesap hizmeti için kullanılacağını anladım.</label>':'')+'<button class="primary" type="submit" '+(accountUI.busy?'disabled':'')+'>'+esc(labels[m])+'</button></form><p class="status" role="status" id="account-message">'+esc(accountUI.message)+'</p><div class="account-link-row">'+(m==='login'?accountBtn('Ücretsiz üye ol','signup')+accountBtn('Şifremi unuttum','forgot')+accountBtn('E-posta kodum var','verify'):m==='verify'?accountBtn('Kodu tekrar gönder','resend')+accountBtn('Giriş ekranı','login'):m==='recovery'?accountBtn('Yeni kod iste','forgot')+accountBtn('Giriş ekranı','login'):m==='newpass'?accountBtn('Vazgeç ve çık','cancel-recovery'):accountBtn('Giriş ekranı','login'))+'</div>'+accountPrivacy()+'</section>';
+  return '<section class="account-card"><h2>'+labels[m]+'</h2><p>'+ (m==='login'?'Favorilerine her cihazdan ulaş.':m==='signup'?'Ücretsiz mutfak hesabını oluştur. En az 6 karakter: büyük harf, küçük harf, rakam ve sembol içeren benzersiz şifre seç.':code?'E-postana gönderilen tek kullanımlık kodu gir. Gelen kutusu ve spam klasörünü kontrol et.':m==='forgot'?'E-posta adresine şifre sıfırlama kodu iste.':'En az 6 karakter: büyük harf, küçük harf, rakam ve sembol içeren yeni şifre belirle.')+'</p><form id="account-form" data-mode="'+m+'">'+(m==='newpass'?'':accountEmailInput())+(['login','signup','newpass'].includes(m)?accountPwInput(m!=='login'):'')+(code?'<label>Doğrulama kodu<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required></label>':'')+((m==='signup'||m==='newpass')?'<label>Şifreyi tekrar gir<input name="confirmation" type="password" autocomplete="new-password" minlength="6" maxlength="72" required></label>':'')+(m==='signup'?'<label class="account-consent"><input type="checkbox" name="privacy" required> Verilerimin aşağıda açıklandığı şekilde hesap hizmeti için kullanılacağını anladım.</label>':'')+'<button class="primary" type="submit" '+(accountUI.busy?'disabled':'')+'>'+esc(labels[m])+'</button></form><p class="status" role="status" id="account-message">'+esc(accountUI.message)+'</p><div class="account-link-row">'+(m==='login'?accountBtn('Ücretsiz üye ol','signup')+accountBtn('Şifremi unuttum','forgot')+accountBtn('E-posta kodum var','verify')+accountBtn('Sıfırlama kodum var','recovery'):m==='verify'?accountBtn('Kodu tekrar gönder','resend')+accountBtn('Giriş ekranı','login'):m==='recovery'?accountBtn('Yeni kod iste','forgot')+accountBtn('Giriş ekranı','login'):m==='newpass'?accountBtn('Vazgeç ve çık','cancel-recovery'):accountBtn('Giriş ekranı','login'))+'</div>'+accountPrivacy()+'</section>';
 }
 function accountProfile(){
  const draft=readClubDraft(),name=String(read('nickname','')||'').slice(0,40),active=accountActive();
@@ -132,7 +132,7 @@ async function accountSubmit(e){
  const f=new FormData(form),email=accountEmail(f.get('email')),password=String(f.get('password')||''),code=String(f.get('code')||'').trim();
  if(mode!=='newpass'&&!email){accountUI.message='Geçerli e-posta adresi gir.';accountRefreshProfile();return}
  if(mode!=='newpass')accountUI.email=email;
- if((mode==='signup'||mode==='newpass')&&(!accountPassword(password)||password!==String(f.get('confirmation')||''))){accountUI.message='Şifre en az 10 karakter olmalı ve iki alan eşleşmeli.';accountRefreshProfile();return}
+ if((mode==='signup'||mode==='newpass')&&(!accountPassword(password)||password!==String(f.get('confirmation')||''))){accountUI.message='Şifre en az 6 karakter, büyük harf, küçük harf, rakam ve sembol içermeli; iki alan eşleşmeli.';accountRefreshProfile();return}
  if(mode==='signup'&&!f.get('privacy'))return;
  if((mode==='verify'||mode==='recovery')&&!accountOTP(code)){accountUI.message='E-postandaki geçerli sayısal kodu gir.';accountRefreshProfile();return}
  accountUI.busy=true;accountUI.message='İşlem sürüyor…';const button=form.querySelector?.('button[type="submit"]');if(button)button.disabled=true;const status=document.getElementById('account-message');if(status)status.textContent=accountUI.message;
@@ -171,7 +171,7 @@ async function accountSubmit(e){
 async function accountAction(e){
  const target=e.target.closest?.('[data-account-action]');if(!target||accountUI.busy||!accountClient)return;
  const a=target.dataset.accountAction;
- if(['login','signup','verify','forgot'].includes(a)){accountSetMode(a);return}
+ if(['login','signup','verify','forgot','recovery'].includes(a)){accountSetMode(a);return}
  accountUI.busy=true;
  try{
   if(a==='resend'){
@@ -218,3 +218,4 @@ async function accountInit(){
  finally{accountUI.initializing=false;accountRefreshProfile()}
 }
 void accountInit();
+
