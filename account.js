@@ -55,7 +55,53 @@ save=function(key,value){
 function accountStoreLocal(key,data){localStorage.setItem(accountActive()?accountLocalKey(key):KEY+key,JSON.stringify(data))}
 function accountStoreDraft(d){accountStoreLocal('clubDraft',d)}
 function accountPersistBackup(data){member.data=accountValidate(data);accountMarkDirty()}
+const clubIdentity={loaded:false,busy:false,row:null,error:'',message:''};
+function resetClubIdentity(){Object.assign(clubIdentity,{loaded:false,busy:false,row:null,error:'',message:''})}
+const clubIdentityFields='id,nickname,bio,state,created_at';
+function validClubIdentity(r){
+ return !!r&&typeof r.id==='string'&&/^[0-9a-f-]{36}$/i.test(r.id)&&typeof r.nickname==='string'&&r.nickname.length>=2&&r.nickname.length<=40&&typeof r.bio==='string'&&r.bio.length<=160&&['pending','approved','rejected'].includes(r.state);
+}
+async function loadClubIdentity(){
+ if(!accountActive()||!accountClient)return;
+ const scope=accountScope();clubIdentity.busy=true;clubIdentity.error='';
+ try{
+  const result=await accountClient.rpc('my_club_member');
+  if(scope!==accountScope())return;
+  if(result.error||!Array.isArray(result.data)||result.data.length>1||result.data.some(r=>!validClubIdentity(r)))throw Error('identity');
+  clubIdentity.row=result.data[0]||null;clubIdentity.loaded=true;
+ }catch{if(scope===accountScope()){clubIdentity.loaded=false;clubIdentity.error='Topluluk profilin yüklenemedi. Tekrar dene.'}}
+ finally{if(scope===accountScope()){clubIdentity.busy=false;accountRefreshProfile()}}
+}
+function clubIdentityPanel(){
+ const row=clubIdentity.row;
+ let content='<h3>Topluluk kimliğin</h3><p>Özel hesabından ayrı, yalnızca onayınla toplulukta kullanılacak takma ad ve kısa açıklama.</p>';
+ if(clubIdentity.busy&&!clubIdentity.loaded)return '<section class="club-side">'+content+'<p role="status">Profil sorgulanıyor…</p></section>';
+ if(!clubIdentity.loaded)return '<section class="club-side">'+content+'<p role="status">'+esc(clubIdentity.error||'Profil henüz yüklenmedi.')+'</p>'+accountBtn('Yenile','club-identity-refresh')+'</section>';
+ if(row&&row.state!=='pending'){
+  const approved=row.state==='approved';
+  return '<section class="club-side">'+content+'<p><strong>'+esc(row.nickname)+'</strong> · '+(approved?'Onaylandı':'Onaylanmadı')+'</p><p>'+esc(row.bio)+'</p><p class="notice">'+(approved?'Topluluk kimliğin görünür. Gönderi paylaşımı henüz açılmadı.':'Yeniden inceleme için destek adresine ulaşabilirsin.')+'</p>'+accountBtn('Durumu yenile','club-identity-refresh')+'</section>';
+ }
+ return '<section class="club-side">'+content+(row?'<p class="notice">Onay bekliyor. Başvurun herkese açık değil.</p>':'')+'<form id="club-identity-form"><label>Topluluk takma adı<input name="nickname" minlength="2" maxlength="40" required value="'+esc(row?.nickname||'')+'"></label><label>Kısa tanıtım (isteğe bağlı)<textarea name="bio" maxlength="160" rows="3">'+esc(row?.bio||'')+'</textarea></label><label class="account-consent"><input type="checkbox" name="consent" required> Bu takma ad ve açıklamanın moderatör onayından sonra herkese açık olmasını istiyorum.</label><button class="primary" type="submit" '+(clubIdentity.busy?'disabled':'')+'>'+(row?'Başvuruyu güncelle':'İncelemeye gönder')+'</button></form><p role="status">'+esc(clubIdentity.error||clubIdentity.message)+'</p>'+accountBtn('Durumu yenile','club-identity-refresh')+'</section>';
+}
+async function submitClubIdentity(e){
+ if(e.target.id!=='club-identity-form')return;e.preventDefault();
+ if(!accountActive()||!clubIdentity.loaded||clubIdentity.busy||clubIdentity.row&&clubIdentity.row.state!=='pending')return;
+ const f=new FormData(e.target),nickname=String(f.get('nickname')||'').trim(),bio=String(f.get('bio')||'').trim();
+ if(!f.get('consent')||nickname.length<2||nickname.length>40||bio.length>160||/[\x00-\x1f\x7f]/.test(nickname)){clubIdentity.error='Geçerli takma ad, açıklama ve paylaşım onayı gerekli.';accountRefreshProfile();return}
+ const scope=accountScope(),row=clubIdentity.row;clubIdentity.busy=true;clubIdentity.error='';clubIdentity.message='';
+ const button=e.target.querySelector?.('button[type="submit"]');if(button)button.disabled=true;
+ try{
+  const q=accountClient.from('club_members');
+  const result=await (row?q.update({nickname,bio}).eq('id',row.id).eq('state','pending'):q.insert({nickname,bio})).select(clubIdentityFields).maybeSingle();
+  if(scope!==accountScope())return;
+  if(result.error||!validClubIdentity(result.data)||result.data.state!=='pending')throw Error('save');
+  clubIdentity.row=result.data;clubIdentity.message='Başvurun kaydedildi. Yayın için moderatör onayı gerekiyor.';
+ }catch{if(scope===accountScope())clubIdentity.error='Başvuru kaydedilemedi. Durumu yenileyip tekrar dene.'}
+ finally{if(scope===accountScope()){clubIdentity.busy=false;accountRefreshProfile()}}
+}
+document.addEventListener('submit',submitClubIdentity);
 function accountResetMember(){
+  resetClubIdentity();
   clearTimeout(member.timer);member.epoch++;member.user=null;member.data=null;member.revision=null;member.dirty=false;member.saving=false;member.conflict=false;member.error='';
   accountLoadGlobals(accountGuestData());accountStatusNow();
 }
@@ -84,7 +130,7 @@ async function accountActivate(){
   if(epoch!==member.epoch)return false;
   if(!Number.isSafeInteger(row.revision)||row.revision<1)throw Error('revision');
   member.user={id:user.id,email:user.email||''};member.data=row.data;member.revision=row.revision;member.dirty=false;member.conflict=false;member.error='';
-  accountLoadGlobals(member.data);accountStatusNow();return true;
+  accountLoadGlobals(member.data);accountStatusNow();resetClubIdentity();void loadClubIdentity();return true;
 }
 async function accountFlush(){
   clearTimeout(member.timer);
@@ -120,7 +166,7 @@ function accountProfile(){
  const draft=readClubDraft(),name=String(read('nickname','')||'').slice(0,40),active=accountActive();
  const summary='<section class="club-side"><h2>'+ (active?'Mutfak kimliğin':'Misafir mutfağın')+'</h2><p>'+ (active?'Bu istatistikler özel hesabına aittir.':'Bu cihazdaki misafir verilerin hesap verilerinden ayrı tutulur.')+'</p><form id="profile-form"><label>Takma ad<input name="nickname" maxlength="40" value="'+esc(name)+'" placeholder="Mutfak adın"></label><button class="secondary">Kaydet</button></form><div class="stat-grid"><div><strong>'+favorites.size+'</strong>Favori</div><div><strong>'+Object.keys(cooked).length+'</strong>Pişirilen</div><div><strong>'+drafts.length+'</strong>Tarif taslağı</div></div><div class="tool-row">'+clubNav('favorites','Favoriler')+clubNav('compose','Gönderi taslağı hazırla')+'</div>'+ (draft?'<p>Cihazındaki gönderi taslağı: '+esc(draft.title)+'</p>':'')+'</section>';
  if(!active)return accountForm()+(accountRecoveryFlag()||accountUI.mode==='newpass'?'':summary+backupPanel());
- return '<section class="account-card"><div class="club-profile-banner"><div class="club-avatar">'+icon('user')+'</div><div><h1>'+esc(name||'Mutfak kimliğin')+'</h1><p>'+esc(member.user.email)+' · E-posta doğrulandı</p></div></div><p id="account-sync-status" role="status">'+esc(accountStatus())+'</p><button class="secondary" id="account-sync-retry" type="button" data-account-action="sync" '+(!member.dirty||member.conflict?'hidden':'')+'>Tekrar eşitle</button><div id="account-conflict" '+(!member.conflict?'hidden':'')+'><p>Bu cihazdaki değişiklikleri yedekleyebilirsin. Daha yeni bulut sürümünü yüklemek bekleyen değişiklikleri kaldırır.</p>'+accountBtn('Bulut sürümünü yükle','reload')+'</div><p class="status" role="status">'+esc(accountUI.message)+'</p><div class="account-link-row">'+accountBtn('Misafir favorilerimi içe aktar','import-guest')+accountBtn('Çıkış yap','logout')+'</div>'+accountPrivacy()+'</section>'+summary+backupPanel()+'<section class="club-side"><h3>Beslenme tercihlerin</h3>'+dietBar()+'</section>';
+ return '<section class="account-card"><div class="club-profile-banner"><div class="club-avatar">'+icon('user')+'</div><div><h1>'+esc(name||'Mutfak kimliğin')+'</h1><p>'+esc(member.user.email)+' · E-posta doğrulandı</p></div></div><p id="account-sync-status" role="status">'+esc(accountStatus())+'</p><button class="secondary" id="account-sync-retry" type="button" data-account-action="sync" '+(!member.dirty||member.conflict?'hidden':'')+'>Tekrar eşitle</button><div id="account-conflict" '+(!member.conflict?'hidden':'')+'><p>Bu cihazdaki değişiklikleri yedekleyebilirsin. Daha yeni bulut sürümünü yüklemek bekleyen değişiklikleri kaldırır.</p>'+accountBtn('Bulut sürümünü yükle','reload')+'</div><p class="status" role="status">'+esc(accountUI.message)+'</p><div class="account-link-row">'+accountBtn('Misafir favorilerimi içe aktar','import-guest')+accountBtn('Çıkış yap','logout')+'</div>'+accountPrivacy()+'</section>'+clubIdentityPanel()+summary+backupPanel()+'<section class="club-side"><h3>Beslenme tercihlerin</h3>'+dietBar()+'</section>';
 }
 clubProfile=accountProfile;
 const accountPreviousRender=render;
@@ -171,6 +217,7 @@ async function accountSubmit(e){
 async function accountAction(e){
  const target=e.target.closest?.('[data-account-action]');if(!target||accountUI.busy||!accountClient)return;
  const a=target.dataset.accountAction;
+ if(a==='club-identity-refresh'){if(!clubIdentity.busy)await loadClubIdentity();return}
  if(['login','signup','verify','forgot','recovery'].includes(a)){accountSetMode(a);return}
  accountUI.busy=true;
  try{
