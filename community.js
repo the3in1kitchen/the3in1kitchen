@@ -166,6 +166,44 @@ clubPost=function(p){
  const answers=p.kind==='question'&&communityUUID(p.id)?'<details class="community-answers" data-question-id="'+esc(p.id)+'"><summary>Yanıtlar ve öneriler</summary><div class="community-answer-content" role="status">Yanıtlar yükleniyor…</div></details>':'';
  return originalCommunityPost(p).replace('</article>',answers+'<a class="community-report" href="mailto:the3in1kitchen@gmail.com?subject='+encodeURIComponent('Topluluk gönderisi bildirimi '+String(p.id||''))+'">İçeriği bildir</a></article>');
 };
+// Real appreciation counts from the private aggregate RPC. No fake or local increments.
+const reactionLabels={thanks:'Eline Sağlık',creative:'Yaratıcı Dokunuş'};
+function communityReactionValid(r){
+ return r&&communityUUID(r.answer_id)&&Number.isSafeInteger(r.thanks)&&r.thanks>=0&&Number.isSafeInteger(r.creative)&&r.creative>=0&&typeof r.can_react==='boolean'&&(r.mine===null||['thanks','creative'].includes(r.mine));
+}
+async function communityReactionSummary(postId){
+ if(!accountClient||!communityUUID(postId))return null;
+ try{
+  const r=await accountClient.rpc('club_answer_reaction_summary',{p_post_id:postId});
+  if(r.error||!Array.isArray(r.data)||r.data.length>20||!r.data.every(communityReactionValid)||new Set(r.data.map(x=>x.answer_id)).size!==r.data.length)return null;
+  return new Map(r.data.map(x=>[x.answer_id,x]));
+ }catch{return null}
+}
+function communityReactionControls(row){
+ if(!communityReactionValid(row))return '<small class="club-small">Tepkiler şu anda yüklenemedi.</small>';
+ const enabled=accountActive()&&communityState.member?.state==='approved'&&row.can_react;
+ return '<div class="community-reaction-row" data-reaction-answer="'+esc(row.answer_id)+'">'+Object.entries(reactionLabels).map(([kind,label])=>enabled?'<button type="button" class="secondary community-reaction" data-reaction-kind="'+kind+'" aria-pressed="'+String(row.mine===kind)+'">'+label+' <strong>'+row[kind]+'</strong></button>':'<span class="community-reaction-count">'+label+' <strong>'+row[kind]+'</strong></span>').join('')+'</div><small data-reaction-status role="status"></small>';
+}
+async function communityReactionAction(e){
+ const b=e.target.closest?.('button[data-reaction-kind]');if(!b)return;
+ const wrap=b.closest('[data-reaction-answer]'),slot=b.closest('[data-reaction-slot]'),details=b.closest('details[data-question-id]');
+ const id=wrap?.dataset.reactionAnswer,postId=details?.dataset.questionId,kind=b.dataset.reactionKind,scope=communityReset();
+ if(!accountActive()||!accountClient||communityState.member?.state!=='approved'||!communityUUID(id)||!communityUUID(postId)||!Object.hasOwn(reactionLabels,kind)||!slot||slot.dataset.busy==='1')return;
+ const desired=b.getAttribute('aria-pressed')==='true'?null:kind;
+ const status=slot.querySelector('[data-reaction-status]');
+ slot.dataset.busy='1';for(const x of slot.querySelectorAll('button'))x.disabled=true;
+ if(status)status.textContent='Kaydediliyor…';
+ try{
+  const r=await accountClient.rpc('club_set_answer_reaction',{p_answer_id:id,p_kind:desired});
+  if(r.error)throw r.error;
+  if(r.data!==(desired||'none'))throw Error('unexpected reaction');
+  if(!communityCurrent(scope)||!slot.isConnected)return;
+  const summary=await communityReactionSummary(postId);
+  if(!communityCurrent(scope)||!slot.isConnected)return;
+  slot.innerHTML=communityReactionControls(summary?.get(id));
+ }catch(error){if(communityCurrent(scope)&&status)status.textContent=error?.code==='P0001'?'Günlük tepki sınırına ulaştın. Mevcut tepkin geri alınabilir.':communityError(error)}
+ finally{slot.dataset.busy='0';for(const x of slot.querySelectorAll('button'))x.disabled=false}
+}
 async function communityExpandAnswers(details){
  const id=details.dataset.questionId,el=details.querySelector('.community-answer-content');if(!communityUUID(id)||!el)return;
  el.textContent='Yanıtlar yükleniyor…';const scope=communityReset();
@@ -175,7 +213,9 @@ async function communityExpandAnswers(details){
   if(accountActive()&&!communityState.loaded)await communityLoad();
   if(scope!==accountScope()||!details.isConnected)return;
   const m=communityState.member,post=clubState.feed?.find(p=>p.id===id);
-  const list=rows.length?rows.map(a=>'<div class="community-record"><strong>'+esc(a.club_members.nickname)+'</strong><p>'+esc(a.body)+'</p><a class="community-report" href="mailto:the3in1kitchen@gmail.com?subject='+encodeURIComponent('Topluluk yanıtı bildirimi '+a.id)+'">Yanıtı bildir</a></div>').join(''):'<p class="club-small">Henüz onaylanmış yanıt yok.</p>';
+  const reactions=rows.length?await communityReactionSummary(id):null;
+  if(scope!==accountScope()||!details.isConnected)return;
+  const list=rows.length?rows.map(a=>'<div class="community-record"><strong>'+esc(a.club_members.nickname)+'</strong><p>'+esc(a.body)+'</p><div data-reaction-slot>'+communityReactionControls(reactions?.get(a.id))+'</div><a class="community-report" href="mailto:the3in1kitchen@gmail.com?subject='+encodeURIComponent('Topluluk yanıtı bildirimi '+a.id)+'">Yanıtı bildir</a></div>').join(''):'<p class="club-small">Henüz onaylanmış yanıt yok.</p>';
   el.innerHTML=list+(rows.length===20?'<p class="club-small">Son 20 onaylı yanıt gösteriliyor.</p>':'')+(!accountActive()?clubNav('profile','Yanıt vermek için giriş yap'):!m||m.state==='rejected'?clubNav('profile','Önce mutfak kimliğini oluştur'):post?.member_id===m.id?'<p class="club-small">Bu soru sana ait.</p>':'<form data-community-answer-form="'+esc(id)+'"><label>Senin fikrin<textarea name="body" required minlength="3" maxlength="600" rows="3" placeholder="Bu malzemelerle ne önerirsin?"></textarea></label><label class="account-consent"><input name="consent" type="checkbox" required> Yanıtım onaylanınca herkese açık olabilir.</label><button class="primary" type="submit">Yanıtı onaya gönder</button><p class="club-small" data-answer-status role="status"></p></form>');
  }catch{if(scope===accountScope()&&details.isConnected)el.textContent='Yanıtlar yüklenemedi. Kapatıp yeniden açarak dene.'}
 }
@@ -198,4 +238,5 @@ document.addEventListener('submit',communityAnswerSubmit);
 render=function(){communityReset();originalCommunityRender();if(['profile','compose'].includes(currentRoute)&&accountActive())void communityLoad()};
 document.addEventListener('submit',communitySubmit);
 document.addEventListener('click',communityAction);
+document.addEventListener('click',communityReactionAction);
 render();
