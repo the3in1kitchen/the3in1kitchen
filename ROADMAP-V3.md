@@ -35,3 +35,10 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - Video arama dış bağlantısı kaldırıldı; onaylı gerçekçi video hazır olana kadar gerçek olmayan video kutusu yok.
 - Yerel otomatik testler başarılı; bu çalıştırma ortamında Chromium ikilisi eksik olduğundan yerel gerçek tarayıcı testi tamamlanamadı, canlı web testi yayın sonrasında yapılır. 500/250 hedefi ve mutfak doğrulaması henüz açık.
 
+
+## V21 içerik teslimi (faz 3)
+- 53 yeni, birbirinden farklı üç malzemeli tarif: 256 tarif/60 makale. Yeni tarifler TR/EN, açık gram miktarları, 1–4 kişilik önerilen temel porsiyon ve üç adım. 20 yeni özgün Türkçe mutfak tekniği yazısı ilgili yeni tarife bağlıdır.
+- Her tarif önerisinin fiziksel mutfak denemesi doğrulanmadığı gösterilir. Tavuk tariflerine FoodSafety.gov güvenli sıcaklık kaynağı eklendi. Bir yeni tarifte mascarpone için enerji verisi bilinemediği için tahmin gösterilmez.
+- 323 sitemap URL'si. 71 otomatik kontrol geçti. 500/250 hedefi ilerliyor; üretim videosu veya profesyonel fiziksel test varmış gibi gösterilmez.
+
+- Canlı V20 kontrolü: kesin üç malzemeli arama, tanınmayan girdiye boş sonuç/yazım önerisi ve statik tarif sayfası başarılı. V21 öneri sıralaması, daha uzak eşanlamlıların ilgisiz öneri göstermesini önleyecek şekilde daraltıldı.

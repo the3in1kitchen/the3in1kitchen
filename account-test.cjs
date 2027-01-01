@@ -57,7 +57,7 @@ const settle=()=>new Promise(r=>setImmediate(r));
  await s.submit({email:'test@example.test',password:'Long-example-1!'});assert(s.run('accountActive()'));assert.equal(s.run('favorites.size'),2);console.log('PASS second login restores cloud favorites');
  await s.action('logout');s.run("accountSetMode('forgot')");await s.submit({email:'test@example.test'});assert.equal(s.run('accountUI.mode'),'recovery');await s.submit({email:'test@example.test',code:'87654321'});assert.equal(s.run('accountUI.mode'),'newpass');assert(!s.run('accountActive()'));await s.submit({password:'New-example-2!',confirmation:'New-example-2!'});assert.equal(s.run('accountUI.mode'),'login');assert(!s.run('accountRecoveryFlag()'));assert(s.calls.some(c=>c[0]==='password-change'));console.log('PASS recovery code, new password, sign out');
  const h=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
- assert(h.includes('Content-Security-Policy'));assert(h.includes('no-referrer'));assert(h.includes('supabase-2.121.0.js?v=20'));assert(sw.includes("'./account.js?v=20'"));assert(sw.includes("if(url.search||!root)return"));
+ assert(h.includes('Content-Security-Policy'));assert(h.includes('no-referrer'));assert(h.includes('supabase-2.121.0.js?v=21'));assert(sw.includes("'./account.js?v=21'"));assert(sw.includes("if(url.search||!root)return"));
  const sha=crypto.createHash('sha256').update(fs.readFileSync('vendor/supabase-2.121.0.js')).digest('hex');assert.equal(sha,'4ec3b7e87b1e41c3b11e62ff3a5a066bb8f35cc18a9f06ea97e03ed58952b782');console.log('PASS pinned SDK checksum and CSP / cache safeguards');
  console.log('All 12 account checks passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});

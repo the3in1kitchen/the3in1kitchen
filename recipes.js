@@ -85,5 +85,6 @@ function ingredientSuggestions(value,index,ingredients,language='tr'){
  const q=ingredientLookupKey(value);if(q.length<2||index.has(q))return [];
  function distance(a,b){let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,p[j]+1,p[j-1]+Number(a[i-1]!==b[j-1]));p=next;}return p[b.length];}
  const options=new Map();for(const [k,id] of index){const d=distance(q,k);if(k.startsWith(q)||d<=Math.min(2,Math.floor(q.length/3)))options.set(id,Math.min(options.get(id)??99,k.startsWith(q)?0.5:d));}
- return [...options.entries()].sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0])).slice(0,3).map(([id])=>ingredients[id][language==='tr'?0:1]);
+ const ranked=[...options.entries()].sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0]));
+ return ranked.filter(x=>x[1]<=ranked[0][1]+0.5).slice(0,3).map(([id])=>ingredients[id][language==='tr'?0:1]);
 }

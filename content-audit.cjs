@@ -30,6 +30,7 @@ function audit({ RECIPES: recipes, INGREDIENTS: ingredients, ARTICLES: articles 
     check(slug(r.id) && !recipeIds.has(r.id), `${prefix}: invalid or duplicate ID`);
     recipeIds.add(r.id);
     check(CATEGORIES.has(r.cat), `${prefix}: unknown category`);
+    if(r.servings!==undefined)check(Number.isInteger(r.servings)&&r.servings>=1&&r.servings<=20, prefix+': invalid explicit portion count');
     check(Number.isSafeInteger(r.min) && r.min > 0, `${prefix}: invalid duration`);
     check(Array.isArray(r.items) && r.items.length === 3 &&
       new Set(r.items).size === 3 && r.items.every(id => ingredientsIds.has(id)),

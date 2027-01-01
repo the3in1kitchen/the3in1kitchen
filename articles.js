@@ -47,3 +47,267 @@ const ARTICLES=[
 {id:'tortilla-durum-katlama',title:'Üç malzemeli dürümü düzgün katlamak',category:'Mutfak teknikleri',image:null,desc:'Dolgunun taşmasını azaltan basit katlama yöntemi.',body:['Tortillayı kuru tavada ambalaj talimatına uygun şekilde ılıtmak katlamayı kolaylaştırabilir. Fazla kurutmadan düz bir tahtaya al.','Dolguyu ortanın biraz altına, kenarlarda boşluk bırakarak yerleştir. Çok sulu dolgu kullanırken önce fazla sıvıyı süz.','Alt kenarı dolgunun üstüne doğru kaldır, yanları içe katla ve sıkmadan sar. Nohut ile avokado ezmesi bu yöntem için pratik bir dolgu örneğidir.'],recipe:'tortilla-avokado-nohut'},
 {id:'kuskus-turleri-ambalaj',title:'Kuskusun türüne göre hazırlık yapmak',category:'Malzemeyi tanı',image:null,desc:'İnce taneli kuskus ve makarna benzeri kuskus aynı yöntemle hazırlanmayabilir.',body:['Kuskus adı farklı boyut ve yapıda ürünler için kullanılabilir. Ambalajdaki tanelerin görünümüne ve üreticinin hazırlama talimatına dikkat etmek en güvenilir başlangıçtır.','Bazı çeşitler sıcak suyla bekletilerek, bazıları ise tencerede haşlanarak hazırlanır. Paket talimatına uygun su ve süre kullanıp tanelerin tamamen yumuşadığını kontrol et.','Pişmiş kuskusa haşlanmış nohut ve limon ekleyerek sade bir tabak oluşturabilir veya mantarlı krema ile daha yumuşak kıvamlı bir yemek hazırlayabilirsin.'],recipe:'kuskus-nohut-limon'}
 ];
+
+// Original editorial batch v4: practical techniques, no medical or weight-loss claims.
+ARTICLES.push(...[
+  {
+    "id": "tavuk-sos-kivami",
+    "title": "Üç malzemeli tavukta sosun kıvamını yönetmek",
+    "category": "Mutfak teknikleri",
+    "desc": "Domates ve tavukla sulu ya da koyu bir tabak hazırlama.",
+    "body": [
+      "Domatesin olgunluğu, doğrama boyutu ve tencerenin kapağı sosun kıvamını belirler. Küçük doğranan domates daha hızlı suyunu bırakır; geniş bir tava bu suyun daha çabuk buharlaşmasını sağlar.",
+      "Tarifte domatesi önce pişirerek bir sos tabanı oluşturabilirsin. Tavuk ekleme aşamasında parçaları benzer büyüklükte kes. Tarifin iç sıcaklık kontrolünü uygula; yalnızca rengin değişmesine bakma.",
+      "Kıyılmış fesleğeni son anda eklemek taze kokusunu korur. Sos fazla koyulaşırsa tencereyi ocaktan alıp kısa süre dinlendir; bir sonraki denemede domates miktarını not et."
+    ],
+    "recipe": "tavuk-domates-feslegen",
+    "batch": "v4"
+  },
+  {
+    "id": "tofu-kup-kesim",
+    "title": "Tofuyu küp kesip dağılmadan çevirmek",
+    "category": "Malzemeyi tanı",
+    "desc": "Farklı tofu dokuları için basit tava hazırlığı.",
+    "body": [
+      "Sert tofu küp biçimini korumaya ve tavada çevrilmeye daha uygundur. Yumuşak tofu ise kaşıkla alınan tabaklarda kullanılabilir. Ambalajdaki türü ve hazırlama talimatını kontrol et.",
+      "Sert tofu paketinden çıkan fazla sıvıyı döküp temiz bir bezle kurula. Küpleri benzer boyutta kes ve yapışmaz tavaya aralıklı diz. İlk yüzeyi ısınmadan sürekli karıştırmak yerine spatulayla nazikçe çevir.",
+      "Soya sosunu veya domatesli karışımı son aşamada ekleyerek tofu parçalarının tüm yüzeyine lezzet dağıtabilirsin. Bir sonraki denemede küp boyutunu değiştirip dokuyu karşılaştır."
+    ],
+    "recipe": "tofu-domates-feslegen",
+    "batch": "v4"
+  },
+  {
+    "id": "patates-ezmesi-doku",
+    "title": "Patates ezmesinde çatal mı, blender mı?",
+    "category": "Mutfak teknikleri",
+    "desc": "Dokusunu koruyan sade patates ezmesi.",
+    "body": [
+      "Patatesi doğrudan güçlü bir blenderdan geçirmek yerine haşlanmış parçaları önce çatal veya eziciyle ezmek daha kontrollü bir doku sağlar. Büyük taneler kalıyorsa küçük hareketlerle ezmeye devam et.",
+      "Patatesleri benzer büyüklükte doğrayarak haşla. Yumuşadıklarında süz ve sıcaklığını çok kaybetmeden ez. Ekleyeceğin üçüncü malzeme örneğin limon suyuysa miktarı birden değil azar azar ayarla.",
+      "Tahinli bir ezmede tahinin kendi yoğunluğu değişebilir. Bir tarif denemesinde tarttığın miktarı ve seçtiğin patates çeşidini kaydet. Böylece sonraki sefer daha kolay benzer bir sonuç alırsın."
+    ],
+    "recipe": "patates-tahin-limon",
+    "batch": "v4"
+  },
+  {
+    "id": "kabak-rende-suyu",
+    "title": "Rendelenmiş kabağın fazla suyunu yönetmek",
+    "category": "Mutfak teknikleri",
+    "desc": "Yumurta ve makarna gibi tabaklarda kabakla daha dengeli doku.",
+    "body": [
+      "Kabak rendelediğinde geniş yüzeyi sayesinde su bırakır. Bu, bazı yemeklerde istenen bir sos olurken yumurtalı tariflerde karışımın gevşek kalmasına yol açabilir.",
+      "Bir kabağın suyunu tarife göre yönet: yapışmaz tavada kısa süre karıştırıp fazla sıvının buharlaşmasını bekle veya süzgeçte hafifçe bastır. Yumurtayı eklemeden önce tavanın tabanında biriken fazla sıvıyı gözle kontrol et.",
+      "Kabaktan çıkan sıvının tamamını otomatik olarak çöpe atmak gerekmez; tarifin kendi sosunda kullanmaya uygunsa birlikte pişirebilirsin. Aynı malzemeyi farklı kesimlerle deneyip sonucu not etmek iyi bir mutfak alışkanlığıdır."
+    ],
+    "recipe": "yumurta-kabak-feta",
+    "batch": "v4"
+  },
+  {
+    "id": "patlican-firin-ic",
+    "title": "Patlıcanın fırından çıkan yumuşak içini kullanmak",
+    "category": "Mutfak teknikleri",
+    "desc": "Ezme ve yoğurtlu tabaklar için fırın tekniği.",
+    "body": [
+      "Patlıcanı boyuna ikiye kesmek, fırında iç kısmının kolayca yumuşamasını sağlar. Pişirme kâğıdı serilmiş bir tepsiye kesik yüzü aşağı gelecek şekilde koyarsan içi doğrudan tepsiye temas eder.",
+      "Tarifin süre önerisinin yanında patlıcanın gerçekten yumuşak olup olmadığını bir çatalla kontrol et. Çeşit ve kalınlık fırın süresini değiştirebilir. Tepsiyi çıkarırken ısıya dayanıklı eldiven kullan.",
+      "Ilıyan patlıcanı kaşıkla kabuğundan ayır. Yoğurtlu tabakta parçalı bir doku istersen çatalla ez, daha bütün bir sunum için kaşıkla parçalar halinde bırak."
+    ],
+    "recipe": "patlican-yogurt-nane",
+    "batch": "v4"
+  },
+  {
+    "id": "konserve-ton-suzme",
+    "title": "Konserve ton balığını hangi tarifte nasıl süzmeli?",
+    "category": "Malzemeyi tanı",
+    "desc": "Dürüm ve kâselerde paket sıvısını kontrol et.",
+    "body": [
+      "Ton balığı konserve ürünlerde su, yağ veya farklı soslarla paketlenebilir. Tarifte yazan miktarın süzülmüş ağırlık mı yoksa toplam paket ağırlığı mı olduğunu kontrol et. Ambalajdaki içerik listesi de satın aldığın ürüne göre değişir.",
+      "Dürümde fazla sıvı ekmeği yumuşatabileceğinden balığı süzgeçte bekletmek yararlıdır. Salatada parça dokusunu korumak için balığı ezmeden büyük parçalar halinde ayırabilirsin.",
+      "Bir 3in1Kitchen tarifinde balık, avokado ve tortilla öneriliyorsa başka bir sos eklemek zorunlu değildir. Avokadonun olgunluğuna göre ezme kıvamı dolgunun tamamını bir araya getirir."
+    ],
+    "recipe": "ton-avokado-tortilla",
+    "batch": "v4"
+  },
+  {
+    "id": "beyaz-fasulye-kase",
+    "title": "Haşlanmış beyaz fasulyeyi kâseye dönüştürmek",
+    "category": "Malzemeyi tanı",
+    "desc": "Taze, ezilmiş ve parçalı sunum seçenekleri.",
+    "body": [
+      "Haşlanmış fasulye, üç malzemeli salatalarda taban görevi görebilir. Hazır haşlanmış ürün kullanıyorsan ambalajını kontrol et ve tarifte belirtilen süzülmüş miktarı tart.",
+      "Fasulyenin bir bölümünü çatalla ezip kalanını bütün bırakmak, aynı kâsede iki farklı doku sağlar. Avokadoya eklediğinde karışımı nazikçe çevir, olgun avokadonun tamamen kaybolmasını istemiyorsan fazla karıştırma.",
+      "Taze limonun suyunu en son ekleyerek karışımın kıvamına göre hareket et. Tabağı tamamladığında hangi fasulye çeşidini kullandığını not al; iri ve küçük taneler farklı bir ağız hissi bırakır."
+    ],
+    "recipe": "fasulye-avokado-limon",
+    "batch": "v4"
+  },
+  {
+    "id": "nohut-avokado-ezme",
+    "title": "Nohut ve avokado ezmesinde doku seçimi",
+    "category": "Mutfak teknikleri",
+    "desc": "Bir kâse, bir çatal ve üç malzemeyle hazırlık.",
+    "body": [
+      "Haşlanmış nohut ve avokadoyu ayrı ayrı hazırlamak doku kontrolünü kolaylaştırır. Nohudu süz, avokadonun çekirdeğini ve kabuğunu ayır. Çatal kullanırsan iri taneli bir ezme elde edersin.",
+      "Daha pürüzsüz bir kıvam için nohutları önce ez, sonra avokadoyu ekle. Limon suyu tarifte hem tat hem kıvam oluşturur; belirtilen miktarı birkaç seferde karıştır.",
+      "Ezmeni tost, sebze kâsesi veya tek başına bir atıştırmalık fikri olarak değerlendirebilirsin. Başka malzeme eklersen artık orijinal üç malzemeli tarifi değiştirdiğini not et."
+    ],
+    "recipe": "nohut-avokado-limon",
+    "batch": "v4"
+  },
+  {
+    "id": "mercimek-ezme-kasesi",
+    "title": "Mercimekle ezme kâsesi hazırlamak",
+    "category": "Mutfak teknikleri",
+    "desc": "Tane dokusundan yumuşak ezmeye geçiş.",
+    "body": [
+      "Mercimeğin türüne göre sonuç değişir: bazı türler daha kolay dağılır, bazıları tane dokusunu korur. Pişirmeden önce ambalaj talimatına uygun şekilde yıka ve haşla.",
+      "Suyla haşlanan mercimeği ezme için hazırlarken fazla suyunu süz. Çok kuru olmadığından emin olmak için önce çatalla küçük bir kısmı ez. Havucu buharda ayrı hazırlayıp mercimekle karıştırabilirsin.",
+      "Limon suyunu küçük eklemelerle karıştır. Porsiyon sayısını değiştirdiğinde her ana malzemenin ölçüsünü aynı oranda artır, ancak tencere ve pişme süresini otomatik olarak aynı oranda büyütme."
+    ],
+    "recipe": "havuclu-mercimek-kremasi",
+    "batch": "v4"
+  },
+  {
+    "id": "kinoa-tabaklama",
+    "title": "Kinoayı sıcak mı, ılık mı tabaklamalı?",
+    "category": "Mutfak teknikleri",
+    "desc": "Domates ve peynir gibi malzemeler için uygun zaman.",
+    "body": [
+      "Kinoa pişince tanelerin ayrılmasını ve fazla buharın çıkmasını beklemek salata benzeri tabaklarda işe yarar. Pirinç veya makarnadan farklı bir dokusu olabilir; paketindeki talimatı öncelikli kabul et.",
+      "Sıcak bir tabakta kinoayı sebzeyle hemen karıştırabilirsin. Domates ve beyaz peynir kullanıyorsan kinoayı kısa süre ılıtıp malzemeleri daha az ezerek karıştırmak ayrı dokuların görünmesini sağlar.",
+      "Tabakta üç malzemenin renk ve biçimini göstermek için kinoayı taban, domatesi küçük taneler ve beyaz peyniri iri ufalanmış parçalar halinde eklemeyi dene."
+    ],
+    "recipe": "kinoa-domates-feta",
+    "batch": "v4"
+  },
+  {
+    "id": "makarna-kabak-sos",
+    "title": "Rendelenmiş kabakla makarnaya sos hazırlamak",
+    "category": "Mutfak teknikleri",
+    "desc": "Kabağın kendi nemini ve makarna suyunu birlikte kullanmak.",
+    "body": [
+      "Rendelenmiş kabak, kabak dilimlerinden daha kısa sürede yumuşar ve makarnanın yüzeyine kolayca tutunur. Tavaya almadan önce kabağın boyutunu ve tarifte yazan ağırlığını kontrol et.",
+      "Makarnayı haşlarken tarifte belirtilen kadar işlem suyu ayır. Kabağı yapışmaz tavada pişir, makarnayı eklediğinde gerekirse ayırdığın sudan küçük miktarlarla karıştır.",
+      "Limonlu bir tarifte limon suyunu son aşamada ekleyerek taze bir tat yakalayabilirsin. Tuz veya başka sos eklemeyi tercih edersen bunun üç malzemeli orijinal fikirden bir uyarlama olduğunu bil."
+    ],
+    "recipe": "makarna-kabak-limon",
+    "batch": "v4"
+  },
+  {
+    "id": "makarna-peynir-kivam",
+    "title": "Beyaz peynirle makarna sosu oluşturmak",
+    "category": "Mutfak teknikleri",
+    "desc": "Ufalanan peyniri makarnanın suyuyla birleştirmek.",
+    "body": [
+      "Beyaz peynir, eriyen kaşar gibi uzun iplikler oluşturmak yerine ufalanıp dağılabilir. Bunu tarifin dokusu olarak benimsemek, erimeyi zorlamaktan daha iyi bir yaklaşım olabilir.",
+      "Sıcak haşlanmış makarnaya küçük bir miktar ayrılmış işlem suyu ekle. Peyniri önce ufala, ardından makarnayı nazikçe karıştır. Sıvı miktarını makarnanın yüzeyini kaplayacak kadar ayarla.",
+      "Köz biberli versiyonda biberi şeritler halinde bırakabilir veya küçük doğrayabilirsin. Her ikisi aynı üç malzemeyle farklı bir tabak görünümü sunar."
+    ],
+    "recipe": "makarna-feta-kirmizi-biber",
+    "batch": "v4"
+  },
+  {
+    "id": "tortilla-katli-tost",
+    "title": "Tortillayı katlayarak tavada kızartmak",
+    "category": "Mutfak teknikleri",
+    "desc": "Mantarlı ve peynirli dolguyu taşırmadan ısıt.",
+    "body": [
+      "Bir tortilla düz olarak ısıtılıp sonra doldurulabilir veya yarısı dolgu için kullanılıp katlanabilir. İkinci yöntemde, büyük dolgu parçalarını küçültmek katlamayı kolaylaştırır.",
+      "Mantar gibi sıvı bırakan malzemeleri önce tavada pişir ve fazla suyunu çektir. Peynirle birlikte tortillanın yarısına yay, kenarlardan biraz boşluk bırak.",
+      "Kuru yapışmaz tavada orta ateşte her iki yüzü çevirerek ısıt. Peynirin erimesi, dış yüzeyin yanmasından önce hedeflediğin sonuçtur; gerekirse ateşi düşür."
+    ],
+    "recipe": "tortilla-mantar-peynir",
+    "batch": "v4"
+  },
+  {
+    "id": "tost-farkli-dokular",
+    "title": "Tostta çıtır ekmek ve yumuşak dolgu dengesi",
+    "category": "Mutfak teknikleri",
+    "desc": "Muz ve fıstık ezmesiyle açık tost örneği.",
+    "body": [
+      "Ekmek dilimlerinin kalınlığını benzer seçmek kızarma süresini tahmin etmeyi kolaylaştırır. Çok ince dilimler ağır bir dolguyla daha kolay kırılabilir; kalın dilimler ise içten yumuşak kalabilir.",
+      "Fıstık ezmesini kavanozdan alırken ürünün kıvamına göre karıştırıp sür. Muzu dilimle ve ekmeği kızarttıktan sonra üstüne yerleştir. Bu yöntem meyveyi tavada pişirmeden açık bir tost hazırlar.",
+      "Üç malzemeli tostlarda her ürünü ayrı aşamada hazırlamak dokuları belirgin tutar. Ekmeğin rengini, muzun kesimini ve sürülen ezme miktarını not ederek kendine uygun sunumu bulabilirsin."
+    ],
+    "recipe": "ekmek-muz-fistik-ezmesi",
+    "batch": "v4"
+  },
+  {
+    "id": "hurma-bar-bastirma",
+    "title": "Fırın kullanmadan hurma barı şekillendirmek",
+    "category": "Mutfak teknikleri",
+    "desc": "Kuruyemiş ve yulaf karışımını düzgün dilimle.",
+    "body": [
+      "Hurmalar çeşidine ve nemine göre kolay ya da zor ezilebilir. Çekirdeklerini tamamen ayırdıktan sonra küçük parçalara kesmek mutfak robotunda daha eşit sonuç sağlar.",
+      "Yulaf ve bademi hurmayla karıştırırken robotu aralıklı çalıştır. Hedef tamamen un gibi bir toz değil, bastırıldığında bir arada kalabilen bir karışım olabilir.",
+      "Küçük bir kaba pişirme kâğıdı serip karışımı aynı kalınlıkta bastır. Düz bir kaşığın arkasını kullanabilirsin. Şekillendirme ve dilimleme aşaması, üç malzemeli bar tarifinin en önemli kısmıdır."
+    ],
+    "recipe": "hurma-badem-yulaf",
+    "batch": "v4"
+  },
+  {
+    "id": "cikolata-benmari-kase",
+    "title": "Benmari usulü çikolatayı kontrollü eritmek",
+    "category": "Mutfak teknikleri",
+    "desc": "Küçük miktardaki çikolatada nazik ısı kullanımı.",
+    "body": [
+      "Çikolata doğrudan yüksek ateşte kolayca dengesiz ısınabilir. Benmari için ısıya dayanıklı bir kâseyi sıcak su bulunan tencerenin üstüne yerleştir; kâsenin tabanını suya değdirme.",
+      "Çikolatayı benzer boyutta küçük parçalara ayır. Eritirken spatulayla yavaşça karıştır, kâseye su ve buhar damlası kaçmasını önlemeye çalış. Eriyen çikolatayı gereksiz yere ocakta tutma.",
+      "Elma dilimi gibi bir malzemeyi çikolataya batırmadan önce yüzeyinin çok ıslak olmamasını sağla. Çikolatayı kaplama olarak kullandıktan sonra badem parçalarını henüz yumuşakken serp."
+    ],
+    "recipe": "elmali-cikolata-badem",
+    "batch": "v4"
+  },
+  {
+    "id": "mascarpone-kase",
+    "title": "Mascarpone ile soğuk tatlı kâsesi",
+    "category": "Malzemeyi tanı",
+    "desc": "Çilek ve çikolatayla katmanlı sunum.",
+    "body": [
+      "Mascarpone yumuşak ve yoğun bir süt ürünüdür. Tatlı kâsesinde bir taban oluşturabilir; hazır bir krema yapmak için başka malzemeleri otomatik olarak eklemeye gerek yoktur.",
+      "Çilekleri yıkayıp saplarını ayırdıktan sonra benzer boyutta kes. Mascarponeyi kâsede kaşıkla yumuşat ve üzerine meyve dilimlerini katman halinde yerleştir.",
+      "Çikolatayı iri rendeler veya ince kırarsan kâsenin üstünde farklı bir doku oluşturur. Kâse ölçüsünü porsiyon sayısına göre seç ve kullandığın ürünlerin etiketini kontrol et."
+    ],
+    "recipe": "cilek-mascarpone-cikolata",
+    "batch": "v4"
+  },
+  {
+    "id": "meyve-icecegi-blender",
+    "title": "Meyve içeceğinde blender sıralaması",
+    "category": "Ekipman",
+    "desc": "Sulu ve lifli malzemeleri daha düzenli karıştır.",
+    "body": [
+      "Blender haznesinin kapasitesini ve sıcak sıvıya uygunluğunu üreticinin talimatından kontrol et. Soğuk meyve içeceğinde önce sıvı malzemeyi, ardından küçük doğranmış meyveleri yerleştirmek karışımı kolaylaştırabilir.",
+      "Çekirdekleri, kalın kabukları ve sert sapları ayır. Havuç gibi sert bir malzemeyi önce rendelemek daha küçük parçalar sağlar. Motoru zorlamamak için cihazının önerdiği çalışma aralıklarına uy.",
+      "İçeceğin süzülüp süzülmemesi hedeflediğin dokuya bağlıdır. Tarifteki miktarlarla başla, blenderdan sonra kendi kıvam tercihlerini not et."
+    ],
+    "recipe": "portakal-havuc-elma",
+    "batch": "v4"
+  },
+  {
+    "id": "porsiyon-olcegi-tava",
+    "title": "Porsiyon büyüdüğünde aynı tavayı kullanmalı mısın?",
+    "category": "Planlama ve alışveriş",
+    "desc": "Ölçüleri ve ekipman kapasitesini ayrı düşün.",
+    "body": [
+      "Bir tarifin bir kişilik miktarını dört kişilik yapmak genellikle malzemelerin miktarını artırmayı gerektirir. Ancak aynı tava hacminin dört kat büyüdüğü anlamına gelmez. Hazırlığa başlamadan önce tava veya tepsi boyutunu değerlendir.",
+      "Yapışmaz tavada fazla malzeme üst üste yığılırsa kapalı alanın nemi artabilir. Parçaları eşit boyutta kesmek ve gerekiyorsa birkaç parti halinde pişirmek daha kontrollü bir yöntemdir.",
+      "Sitedeki porsiyon seçici malzeme miktarlarını ölçeklemek için bir yardımcıdır. Pişirme sürelerini aynı çarpanla artırmaz. Bir sonraki denemende kullandığın tava boyutunu ve süreyi not al."
+    ],
+    "recipe": "patates-sogan-peynir",
+    "batch": "v4"
+  },
+  {
+    "id": "tabak-sunumu-uc-renk",
+    "title": "Üç malzemeli tabakta malzemeleri görünür kılmak",
+    "category": "Sunum",
+    "desc": "Renk, doku ve servis sırası ile sade bir tabak.",
+    "body": [
+      "Görsel sunum, tarifi değiştirmeden iyileştirilebilir. Üç malzemeyi bütünüyle karıştırmak yerine birini taban, birini parça doku ve birini son dokunuş olarak düşünebilirsin.",
+      "Tabaktaki boş alan sunumu daha derli toplu gösterebilir. Brokoli, patates ve yoğurt örneğinde yoğurdu taban olarak yayabilir, iki sebzeyi üstüne farklı boyutlarda dizebilirsin.",
+      "Fotoğrafını çekerken doğal ışık ve sade bir tabak seç. Gerçekten pişirdiğin yemeği paylaşman, tarifin nasıl sonuçlandığını başkalarının görmesine yardımcı olur."
+    ],
+    "recipe": "brokoli-patates-yogurt",
+    "batch": "v4"
+  }
+]);
