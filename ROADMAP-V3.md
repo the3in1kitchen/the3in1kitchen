@@ -55,3 +55,8 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - Son dosya özellikleri ffprobe ile denetlenebilir. Gerçekçi hareket, fiziksel süreklilik, malzeme ve güvenli pişirme, sahip onayı, ticari hak/ses ve sentetik içerik açıklaması insan incelemesiyle teyit edilir; doğrulanmış herkese açık YouTube videosu olmadan yayın kaydı kabul edilmez. Aynı video iki tarife bağlanamaz. Tarif sürümü değişirse inceleme tekrarlanır.
 - Statik tarif için tıklama sonrası gizlilik geliştirilmiş embed kodu hazır, varsayılan kapalı. Onaylı video yok, dış oynatıcı isteği yok; gizlilik ve canlı oynatma testi sonrası açılır. Gerçek sağlayıcı, ticari hak/kota ve sosyal yayın erişimi bekleniyor. Gerçek video sayısı **0** (sahte ID ve slayt yok).
 - 9 video birim kontrolü başarılı; teknik ffprobe komutu hazır, gerçek medya dosyası olmadığından dosya ve oynatma testi henüz yapılmadı.
+
+## V24 — İngilizce tarif koleksiyonu (faz 7, ilk teslim)
+- Mevcut 256 tarifin İngilizce başlıkları, malzeme ve miktarları, adımları, pişirme süresi/porsiyon tahmini, alerjen uyarısı ve İngilizce mutfak esintisiyle 256 ayrı okunabilir İngilizce sayfa. Tarif arşivinde 1–3 malzeme ve mutfak filtresi; seçilen her malzeme eşleşmeli, kartta üç malzeme açıkça gösterilir.
+- Tam 256 Türkçe ve 256 İngilizce tarifte karşılıklı canonical/hreflang ve dil geçişi; arşivler de eşleştirildi. 580 sitemap URL. İngilizce arşiv ayrı, makale ve hesap/topluluk deneyimi henüz Türkçe. EN dilini bütün platformun tamamlanmış çevirisi olarak sunmaz; ES/PT sonraki aşama. Arama konsolu indeks onayı beklenir.
+- 5 İngilizce otomatik doğrulama ve mevcut regresyon testleri başarılı. Fiziksel mutfak denemesi halen doğrulanmadı; İngilizce arşivinin gerçek tarayıcı kontrolü dağıtım sonrası.

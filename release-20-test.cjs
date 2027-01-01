@@ -38,7 +38,7 @@ c('all article pages have current trust links and canonical URL',()=>{
 c('sitemap includes all recipes, articles, four trust pages and no duplicate URLs',()=>{
  const xml=fs.readFileSync('sitemap.xml','utf8');
  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,RECIPES.length+ARTICLES.length+7);
+ assert.equal(urls.length,RECIPES.length*2+ARTICLES.length+8);
  assert.equal(urls.length,new Set(urls).size);
  for(const u of urls){const rel=u.replace('https://the3in1kitchen.com/','');assert(fs.existsSync(rel.endsWith('/')||!rel?rel+'index.html':rel),u);}
 });
