@@ -33,6 +33,7 @@ write('mutfak-defteri/index.html',shell({title:'Mutfak defteri',desc:'Pratik mut
 urls.push(...buildEnglish({RECIPES,INGREDIENTS,suggestedServings,recipeAllergenLabels},ids,write));
 urls.push(...buildLocalized({RECIPES,suggestedServings,recipeAllergenLabels},ids,write));
 require('./seo.cjs').enhanceSEO({RECIPES,ARTICLES,INGREDIENTS,suggestedServings},ids,urls,file=>fs.readFileSync(path.join(__dirname,file),'utf8'),write);
+require('./analytics-build.cjs').buildAnalytics(urls,file=>fs.readFileSync(path.join(__dirname,file),'utf8'),write);
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+base+e(u)+'</loc></url>').join('\n')+'\n</urlset>');
 console.log(RECIPES.length+' recipe pages, '+ARTICLES.length+' articles, '+urls.length+' sitemap URLs.');
