@@ -1,0 +1,70 @@
+{
+  "recipeId": "domatesli-peynirli-yumurta",
+  "recipeFingerprint": "51aab5b1d683b33c36998e5dafc79c434ccfb34eeb44a71109ab3dbfa4fe5b68",
+  "state": "awaiting_video_provider",
+  "format": {
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "targetSeconds": 32
+  },
+  "titleTR": "Domatesli peynirli yumurta",
+  "titleEN": "Tomato & cheese eggs",
+  "ingredients": [
+    {
+      "id": "egg",
+      "tr": "Yumurta",
+      "en": "Egg",
+      "amountTR": "2 adet",
+      "amountEN": "2"
+    },
+    {
+      "id": "cheese",
+      "tr": "Peynir",
+      "en": "Cheese",
+      "amountTR": "50 g",
+      "amountEN": "50 g"
+    },
+    {
+      "id": "tomato",
+      "tr": "Domates",
+      "en": "Tomato",
+      "amountTR": "1 adet",
+      "amountEN": "1"
+    }
+  ],
+  "actualRecipeMinutes": 12,
+  "shots": [
+    {
+      "durationSeconds": 4,
+      "action": "Establish exact three ingredients on a clean counter. Use moving hands; no extra food, garnish, spices or oil unless specified."
+    },
+    {
+      "durationSeconds": 8,
+      "action": "Dice tomato, cook in a non-stick pan for 4 minutes until its liquid reduces.",
+      "captionTR": "Domatesi küçük küpler halinde doğra, yapışmaz tavada suyunu çekene kadar 4 dakika pişir.",
+      "captionEN": "Dice tomato, cook in a non-stick pan for 4 minutes until its liquid reduces."
+    },
+    {
+      "durationSeconds": 8,
+      "action": "Beat eggs and add crumbled cheese.",
+      "captionTR": "Yumurtaları çırp ve ufalanmış peyniri ekle.",
+      "captionEN": "Beat eggs and add crumbled cheese."
+    },
+    {
+      "durationSeconds": 8,
+      "action": "Pour into the pan and cook over low heat until eggs are fully set.",
+      "captionTR": "Karışımı tavaya dök, kısık ateşte yumurta tamamen pişene kadar karıştır veya omlet gibi pişir.",
+      "captionEN": "Pour into the pan and cook over low heat until eggs are fully set."
+    },
+    {
+      "durationSeconds": 4,
+      "action": "Show the actual finished dish from this same preparation; motion such as a real cut, lift, or serving movement. No additional toppings."
+    }
+  ],
+  "providerPrompt": "Photorealistic realistic moving cooking demonstration, vertical 9:16. Consistent same countertop, hands, cookware, food and proportions across all shots. Each action must visibly happen in time; no static image zoom, slideshow or template animation. No extra ingredients. Process water only where recipe explicitly uses it. Show safe food handling and fully cooked result whenever required. Never substitute ingredients or make unsafe shortcuts. Follow recipe measurements, steps and time. Represent long cooking with an explicit edit and accurate on-screen time; do not imply a 30-second cooking time. No baked-in text or logos; captions added in post. No generated or existing music unless rights are cleared.\nIngredients: 2 Egg; 50 g Cheese; 1 Tomato\nDice tomato, cook in a non-stick pan for 4 minutes until its liquid reduces.\nBeat eggs and add crumbled cheese.\nPour into the pan and cook over low heat until eggs are fully set.",
+  "disclosureTR": "Yapay zekâ ile oluşturulmuş temsili pişirme videosu. Fiziksel mutfak denemesi doğrulanmadı.",
+  "disclosureEN": "AI-generated illustrative cooking video. Physical kitchen testing has not been verified.",
+  "recipeURL": "https://the3in1kitchen.com/tarif/domatesli-peynirli-yumurta.html"
+}

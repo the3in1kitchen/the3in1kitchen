@@ -1,0 +1,10 @@
+# Tarif videosu üretim ve yayın kontrolü
+Bu araç gerçek video üretmez; 256 tarifin özgün çekim planını ve doğrulama kapısını hazırlar. Yayındaki gerçek video sayısı registry.json üzerinden hesaplanır (ilk durumda 0). 3 pilot çekim planı ekte.
+- node video/workflow.cjs plan TARIF_ID: İngilizce model istemi, TR/EN miktarlar, sahne listesi ve katalog parmak izi.
+- node video/workflow.cjs queue: mevcut bütün onaysız tariflerin üretim planı.
+- node video/inspect-media.cjs DOSYA.mp4: ffprobe ile dikey 1080×1920, 24–60 FPS, 20–45 saniye özellikleri ve SHA-256. Bu kontrol hareketi veya tarifin doğruluğunu ispatlamaz.
+- İnsan incelemesi: gerçekçi hareketli AI çekimleri, aynı malzeme ve fiziksel devamlılık, ekstra malzeme yok, gerçek pişirme süresi altyazıda, riskli gıda adımları güvenli, her tarif ayrı video. Sabit slayt/pan-zoom kesinlikle kabul edilmez.
+- Sağlayıcı ve model, ticari video/ses kullanım hakları, sentetik içerik açıklaması, sahibin onayı ve doğrulanmış YouTube kanalındaki herkese açık video gereklidir. Gerekirse Instagram Reels, Pinterest, Facebook ayrı doğrulanır. Platform hesap erişimi ve ücretsiz kota henüz doğrulanmadı; hiçbir ücretli işlem yok.
+- Yayın kaydı yalnız gerçek videonun geçerli kimliği ve insan incelemesi tamamlandığında registry.json'a girilir. node video/workflow.cjs validate. Tarif değişirse parmak izi değişir, yeniden inceleme gerekir. Bir video başka bir tarife bağlanamaz.
+- Doğrulanmış ilk video sonrasında gizlilik metni ve oynatım testi tamamlanır, embed-config.json etkinleştirilir. Önceden hiçbir YouTube bağlantısı kurulmaz. Oynatıcı yalnız tıklama ile youtube-nocookie.com üzerinden yüklenir; kaynaklar: https://support.google.com/youtube/answer/171780 ; https://developers.google.com/youtube/iframe_api_revision_history . Tarayıcı testinden sonra video ID'ye ait gerçek oynatım ve üçüncü taraf veri aktarımı tekrar değerlendirilir. Dinamik SPA video entegrasyonu sonraki adım; bu kod statik tarif sayfaları içindir.
+- Test kayıtları sentetiktir, gerçek video değildir ve registry.json'a eklenmez.
