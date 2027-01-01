@@ -107,3 +107,7 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - V32'de eklenen 12 özgün tarife ayrı 620×620 WebP görselleri; her biri 100 KB altında. Tarif malzemeleriyle görsel karşılaştırma yapıldı, gerçek mutfak denemesi doğrulanmadı.
 - 24 özgün tarifin toplam 72 dil sayfasında eşleşen Recipe image alanı; yeni Türkçe/İngilizce sayfalarda yapay zekâ temsili sunum açıklaması, Open Graph ve katalog görseli. İlgili makaleler de bu görsellere erişir.
 - 130 otomatik kontrol başarılı. 768 sitemap URL korunuyor. Hareketli video veya sosyal medya paylaşımı bu sürümde yok.
+
+## V34 — İspanyolca ve Brezilya Portekizcesi genişletme
+- V32'nin 12 tarifinin ölçüleri, üç adımlı hazırlığı, malzeme ve alerjen adları ayrı ES/PT sayfalarında. Her dilde 36 tarif, TR ve EN 312 tarif. Dört dilli tariflerde karşılıklı hreflang ve gerçek görsel bulunur.
+- 792 sitemap URL; 696 tarif dil sayfası, 96 görselli Recipe şeması. Çeviri fiziksel mutfak denemesi veya profesyonel dil incelemesi değildir. Arayüz ve hesap/topluluk tam dört dilde değildir.
