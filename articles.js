@@ -311,3 +311,267 @@ ARTICLES.push(...[
     "batch": "v4"
   }
 ]);
+
+// Twenty original technique and presentation articles: editorial batch v5.
+ARTICLES.push(...[
+  {
+    "id": "pirinc-nori-sekillendirme",
+    "title": "Pirincin şeklini koruyan nori lokmaları",
+    "category": "Mutfak teknikleri",
+    "desc": "Üç malzemeyle küçük ve taşınabilir lokmalar hazırlama.",
+    "body": [
+      "Pirinç seçimi ve kıvamı lokmanın şeklini belirler. Paketin pişirme talimatıyla başla; taneleri bir arada tutacak kadar yumuşak ama ezilecek kadar sulu olmayan bir kıvam hedefle.",
+      "Pişmiş pirinci çok sıkıştırmak dokusunu ağırlaştırabilir. Hafifçe nemlendirilmiş temiz ellerle küçük porsiyonlar halinde şekillendirmek, büyük bir kütleye göre daha kolaydır.",
+      "Nori yaprağı nemle yumuşar. Lokmayı hazırladıktan sonra nori parçalarını ekleyerek çıtır kısımları koruyabilirsin. Yumurtayı ayrı pişirip eşit dağıt."
+    ],
+    "recipe": "pirinc-nori-yumurta",
+    "batch": "v5"
+  },
+  {
+    "id": "mantarin-suyunu-cektirmek",
+    "title": "Mantarı sosun içinde sulandırmadan pişirmek",
+    "category": "Mutfak teknikleri",
+    "desc": "Tava boyutu ve dilim kalınlığı ile kontrollü sonuç.",
+    "body": [
+      "Mantarın doğal suyu, pişirmenin ilk kısmında tavada birikebilir. Dilimleri eşit tut ve çok küçük bir tavaya sıkıştırma; geniş yüzey sıvının buharlaşmasına yardımcı olur.",
+      "Soya sosu veya makarna sosunu mantar suyunun büyük bölümü çekildikten sonra eklemeyi dene. Böylece hazır sosun kıvamını gözlemlemek ve kontrol etmek daha kolay olur.",
+      "Yapışmaz tava kullanıyorsan üreticinin önerdiği ısıyı aşma. Mantar küçüldüğünde yapı ve rengini gözlemle, tarifinde belirtilen diğer malzemeyi ekle."
+    ],
+    "recipe": "pirinc-mantar-soya",
+    "batch": "v5"
+  },
+  {
+    "id": "yumurtayi-pirince-eklemek",
+    "title": "Yumurta ve pirinci aynı tabakta birleştirmek",
+    "category": "Mutfak teknikleri",
+    "desc": "Karışım sırasıyla iki dokuyu koru.",
+    "body": [
+      "Yumurtayı doğrudan pirincin üzerine kırmak yerine önce ayrı bir bölümde çırpıp pişirmek, yumurta parçalarının kıvamını görmeni sağlar. Tamamen katılaşan yumurta daha sonra pirince eklenebilir.",
+      "Pişmiş pirinçte topaklar oluştuysa ezmek yerine spatulayla hafifçe aç. Haşlanmış bezelyeyi süzüp en son ilave etmek tane yapısını korur.",
+      "Bir porsiyonu büyütürken tavayı çok doldurmamaya çalış. Birkaç küçük parti hazırlamak, özellikle küçük bir yapışmaz tavada hareket alanı sağlar."
+    ],
+    "recipe": "pirinc-bezelye-yumurta",
+    "batch": "v5"
+  },
+  {
+    "id": "rendelenmis-kabak-dokusu",
+    "title": "Rendelenmiş kabağın fazla nemini yönetmek",
+    "category": "Mutfak teknikleri",
+    "desc": "Pirinç ve makarnayı sulandırmadan kabak ekleme.",
+    "body": [
+      "Kabak rendelendikten sonra tavanın yüzeyine ince bir tabaka halinde yayıldığında çıkan sıvıyı gözlemlemek kolaylaşır. Kapağı açık bırakmak buharlaşmayı hızlandırabilir.",
+      "Kabağı tamamen kurutmaya çalışma; amaç sebzenin kendine özgü yumuşaklığını koruyarak tabaktaki serbest sıvıyı azaltmaktır.",
+      "Pirinç veya makarnayı kabağın içine en sonunda ekle. Doğal suyun bir bölümü kalmışsa bunu sos kıvamına katkı olarak kullanabilirsin."
+    ],
+    "recipe": "pirinc-kabak-peynir",
+    "batch": "v5"
+  },
+  {
+    "id": "kinoa-renkli-taneler",
+    "title": "Kinoayı hazırlarken süzgeç seçimi neden önemli?",
+    "category": "Mutfak teknikleri",
+    "desc": "Küçük taneleri kaybetmeden durulama ve servis.",
+    "body": [
+      "Kinoa taneleri geniş delikli sıradan bir süzgeçten geçebilir. İnce gözenekli süzgeç kullanarak paketin önerdiği durulama işlemini yapabilirsin.",
+      "Pişirme sıvısının miktarında başka bir tahıldan ezberlediğin oranı değil, elindeki ürünün ambalajındaki tarifi esas al. Ürün ve tane yapısı farklı sonuç verebilir.",
+      "Piştikten sonra kinoayı hafifçe kabart ve sebzelerle karıştır. Pancar gibi renkli malzemeleri üst katmanda bırakmak sunumdaki renk ayrımını korur."
+    ],
+    "recipe": "kinoa-pancar-tahin",
+    "batch": "v5"
+  },
+  {
+    "id": "ceviz-kinoa-dokusu",
+    "title": "Kinoada çıtır ve yumuşak dokuyu dengelemek",
+    "category": "Sunum",
+    "desc": "Tek tahıl kasesinde üç ayrı doku.",
+    "body": [
+      "Tahin ve yoğurt gibi kremamsı öğeler yerine ceviz kullandığında, tane dokusuna çıtır bir kontrast ekleyebilirsin. Cevizi çok ince öğütmek yerine iri parçalar halinde kırmayı dene.",
+      "Havucu eşit küçük küplere ayırıp buharda yumuşatmak, tanelerle benzer ölçekte parçalar oluşturur. Pişirme süresini boyuta göre gözlemle.",
+      "Kinoayı bir tabağa yay, havucu karıştır ve cevizleri en son ekle. Böylece sunumda üç malzeme de ayrı ayrı görülebilir."
+    ],
+    "recipe": "kinoa-havuc-ceviz",
+    "batch": "v5"
+  },
+  {
+    "id": "naneli-bulgur-sunum",
+    "title": "Taze nane ile bulgurun aromasını öne çıkarmak",
+    "category": "Malzemeyi tanı",
+    "desc": "Yeşil yaprakların tabaktaki rolü.",
+    "body": [
+      "Taze nane küçük bir miktarla bile belirgin bir aroma sağlar. Yaprakları yıkayıp kurut ve sert sapları ayır; ihtiyacın olan kadarını ince kıy.",
+      "Nane yapraklarını uzun süre ısıtmak yerine pişmesi bitmiş bulgura ilave etmek, taze kokuyu daha belirgin bırakabilir.",
+      "Kabaklı bulgurda ikinci bir sos eklemek zorunda değilsin. İyi pişmiş kabağın nemi ve nanenin kokusu üç malzemeli tarifte bütünlüğü sağlar."
+    ],
+    "recipe": "bulgur-kabak-nane",
+    "batch": "v5"
+  },
+  {
+    "id": "kus-kus-turleri",
+    "title": "Kuskus paketlerinin neden farklı pişirme talimatı var?",
+    "category": "Malzemeyi tanı",
+    "desc": "İnce taneli ve iri taneli ürünleri ayırt et.",
+    "body": [
+      "Marketlerde kuskus adıyla farklı boy ve yapıda ürünler bulunabilir. Bazıları sıcak suyla bekletilirken bazıları makarna gibi haşlanmaya ihtiyaç duyabilir.",
+      "Bu nedenle ölçülü işlem suyu miktarı ve süre için paketin üzerinde yazan talimatı kontrol et. Benzer görünüme sahip ürünlerin aynı şekilde pişeceğini varsayma.",
+      "Kuskus hazır olduğunda çatalla hafifçe kabart ve mısır ya da köz biber gibi tarifte bulunan diğer malzemeleri ekle."
+    ],
+    "recipe": "kuskus-misir-limon",
+    "batch": "v5"
+  },
+  {
+    "id": "makarna-haslama-suyu",
+    "title": "Makarna haşlama suyunu tarifte nasıl kullanabiliriz?",
+    "category": "Mutfak teknikleri",
+    "desc": "Sosun kıvamını az işlem suyuyla ayarlamak.",
+    "body": [
+      "Makarna süzülmeden önce küçük bir miktar haşlama suyunu ayırmak, yemeğin son aşamasında kıvamı ayarlamana yardımcı olabilir. Tüm suyu sosun içine dökmek gerekmez.",
+      "Ispanak ve beyaz peynirli makarnada önce ıspanak suyunu çektir, ardından süzülmüş makarnayı ekle. Peynirle birleşim çok kuru kalırsa ayırdığın sudan azar azar ilave et.",
+      "Sitemizde sadece pişirme ve haşlama için kullanılan işlem suyu üç ana malzeme sayısına eklenmez. Ancak tarife yeni bir yağ, baharat veya sos eklemek farklı bir malzeme seçimidir."
+    ],
+    "recipe": "makarna-ispanak-beyaz-peynir",
+    "batch": "v5"
+  },
+  {
+    "id": "hazir-sos-uc-malzeme",
+    "title": "Üç malzemeli tarifte hazır makarna sosunu kullanmak",
+    "category": "Malzemeyi tanı",
+    "desc": "Bileşik ürünleri tek girdi olarak anlamak.",
+    "body": [
+      "Hazır makarna sosu bir ürün olarak tarif listesinde yer alabilir, fakat ambalajının kendi içinde birden fazla bileşen bulunabilir. Bu nedenle üç malzeme kavramı üç mutfak girdisini ifade eder.",
+      "Ürünün içeriğini ve alerjen etiketlerini kontrol et. Farklı soslar farklı yoğunluk ve tuzlulukta olabilir; tarife doğrudan başka bir ek malzeme koymadan önce tadına ve dokusuna dikkat et.",
+      "Mantarlı makarnada önce mantarı pişirip sosu sonra eklemek, ürünün kıvamını daha doğru değerlendirmene yardımcı olur."
+    ],
+    "recipe": "makarna-sos-mantar",
+    "batch": "v5"
+  },
+  {
+    "id": "pancar-yogurt-renkleri",
+    "title": "Pancar ve yoğurt aynı tabakta nasıl görünür?",
+    "category": "Sunum",
+    "desc": "Renk ve dokuyu karıştırma sırasında kontrol et.",
+    "body": [
+      "Haşlanmış pancarın rengi yoğurdu hızlı biçimde renklendirir. Tek tonlu pembe bir tabak istiyorsan malzemeleri iyice karıştır; renklerin ayrı durmasını istiyorsan karıştırmayı sınırlı tut.",
+      "Mercimek tanelerini parçalayıp ezmemek için geniş bir kaşıkla nazikçe harmanla. Pancar parçalarını eşit küplere ayırmak düzenli bir görünüm sağlar.",
+      "Fotoğraf çekmek için tabağa yeni malzeme eklemek gerekmez. İçindeki üç ana malzemeden birkaç parçayı görünür şekilde en üste ayırabilirsin."
+    ],
+    "recipe": "mercimek-pancar-yogurt",
+    "batch": "v5"
+  },
+  {
+    "id": "nohut-karnabahar-tabagi",
+    "title": "Nohut ve karnabaharı aynı tabakta pişirme",
+    "category": "Mutfak teknikleri",
+    "desc": "İki farklı dokuyu hazırlama sırasına göre birleştir.",
+    "body": [
+      "Haşlanmış nohut zaten yumuşak, karnabahar ise pişirme gerektiren bir malzemedir. Önce karnabaharı küçük çiçeklere ayırıp buharda yumuşat, nohudu son aşamada ekle.",
+      "Nohudu süzdükten sonra sebzeyle ısıtmak iki malzemenin birbiriyle uyumlu bir sıcaklığa ulaşmasını kolaylaştırır. Kimyonu azar azar ilave ederek aromanın baskınlaşmasını önleyebilirsin.",
+      "Karnabahar çiçeklerini tamamen ezilmeden pişirmek tabakta doku çeşitliliği sağlar. Porsiyonları eşit dağıtmak için nohut ve karnabaharı ayrı ayrı gözlemle."
+    ],
+    "recipe": "nohut-karnabahar-kimyon",
+    "batch": "v5"
+  },
+  {
+    "id": "tahin-gezdirme-teknigi",
+    "title": "Tahini tabakta sos gibi kullanmak",
+    "category": "Mutfak teknikleri",
+    "desc": "Kıvamı ve dağılımı doğru ayarlama.",
+    "body": [
+      "Tahin kavanozunda beklerken yağ ve yoğun kısım ayrılabilir. Temiz bir kaşıkla karıştırıp homojen kıvam sağladıktan sonra tarife belirtilen miktarı ölç.",
+      "Sıcak sebzenin üzerine geniş bir tabaka halinde dökmek yerine ince şeritler halinde gezdirmeyi dene. Böylece her lokmada tahin miktarını kontrol edebilirsin.",
+      "Nohut ve ıspanak örneğinde tahin son dokunuştur; başka bir sos eklemeden kremsi doku sağlar. Susam alerjisi olanlar tahin içeren tarifleri değerlendirmemelidir."
+    ],
+    "recipe": "nohut-ispanak-tahin",
+    "batch": "v5"
+  },
+  {
+    "id": "fasulye-salata-katlama",
+    "title": "Fasulye salatasını ezmeden karıştırmak",
+    "category": "Mutfak teknikleri",
+    "desc": "Haşlanmış bakliyatta bütün tane görünümünü koru.",
+    "body": [
+      "Haşlanmış fasulyeyi süzdüğünde fazla sıvının salata dibinde birikmesini engelleyebilirsin. Aynı işlemi haşlanmış mısırla da yapmak tanelerin görünümünü korur.",
+      "Domatesi çok küçük doğramak, fazla su çıkmasına neden olabilir. Fasulye tanelerine yakın boyutta küplerle başlamak iyi bir sunum sağlar.",
+      "Derin bir kasede geniş bir kaşıkla dipten yukarı hareket ederek karıştır. Birkaç hareket genellikle malzemeleri dağıtmaya yeterlidir."
+    ],
+    "recipe": "fasulye-misir-domates",
+    "batch": "v5"
+  },
+  {
+    "id": "tofu-suzme",
+    "title": "Tofuyu küp doğramadan önce süzmek",
+    "category": "Malzemeyi tanı",
+    "desc": "Tofu türleri ve tava dokusu.",
+    "body": [
+      "Tofunun türü ve nem oranı doğrama şeklini etkileyebilir. Sert tofu küp kesmeye uygun olabilirken daha yumuşak türler tavada kolay parçalanabilir; ambalajındaki kullanım önerisini kontrol et.",
+      "Fazla sıvıyı almak için temiz bir bez veya kağıtla yüzeyini nazikçe kurula. Küpleri küçük ama eşit keserek pişirme sırasında aynı ölçüde hareket ettir.",
+      "Mantarı önce pişirip tofu ve soya sosunu son aşamaya bırakmak, küpleri gereksiz yere karıştırmadan ısıtma imkanı sağlar."
+    ],
+    "recipe": "tofu-mantar-soya",
+    "batch": "v5"
+  },
+  {
+    "id": "hindistan-cevizi-sutu-sos",
+    "title": "Hindistan cevizi sütüyle üç malzemeli sos",
+    "category": "Malzemeyi tanı",
+    "desc": "Kıvam ve baharatın tabakta dengesi.",
+    "body": [
+      "Hindistan cevizi sütü ürünleri farklı yoğunluklarda satılabilir. Ambalajdaki içeriği ve kıvamı kontrol et; içecek olarak satılan ürün ile yemeklik ürün her tarifte aynı sonucu vermez.",
+      "Zerdeçal gibi renkli bir baharatı önce sütün bir kısmına karıştırmak topakların dağılmasını kolaylaştırır. Sosu kısık ateşte tutarak kıvamını gözlemle.",
+      "Tofu küplerini ekledikten sonra nazik hareketlerle karıştır. Üç malzemeli yapıyı korumak için tarife farklı bir sos veya garnitür eklemek zorunda değilsin."
+    ],
+    "recipe": "tofu-hindistan-cevizi-kurkuma",
+    "batch": "v5"
+  },
+  {
+    "id": "pirasa-yikama-dilim",
+    "title": "Pırasayı katları arasında kum kalmadan hazırlamak",
+    "category": "Mutfak teknikleri",
+    "desc": "Katmanları açarak yıkama ve eşit dilimleme.",
+    "body": [
+      "Pırasa kat kat yapısı nedeniyle dış yüzeyi temiz görünse bile yapraklarının arasında toprak barındırabilir. Kök ve sert kısımları ayırıp katları açarak su altında yıka.",
+      "İnce ve eşit dilimler, yapışmaz tavada daha düzenli yumuşamaya yardımcı olur. Pırasayı yumurtadan önce tavada hazırlamak pişme süresi farkını yönetmeni sağlar.",
+      "Yumurta ve peyniri en son ekle. Pırasa iyice yumuşadığında karışımın kıvamını gözlemleyip yumurta tamamen pişene kadar bekle."
+    ],
+    "recipe": "kasarli-pirasa-yumurta",
+    "batch": "v5"
+  },
+  {
+    "id": "tortilla-katlama-pratik",
+    "title": "Tortillayı yırtmadan katlamak",
+    "category": "Mutfak teknikleri",
+    "desc": "Dolguyu ve katlama yerini doğru ayarla.",
+    "body": [
+      "Tortillayı kısa süre kuru tavada ılıtmak, ürünün esnekliğini artırabilir. Çok uzun ısıtmak ise kenarlarını sertleştirebilir; ambalajdaki tavsiyeye dikkat et.",
+      "Yumurtalı peynirli içi merkezde bırak ve tortillanın kenarlarında katlamak için boşluk oluştur. Gereğinden fazla dolgu kullanmak katlama sırasında yırtılmaya neden olabilir.",
+      "Katladığın tortillayı kapanan kenarı aşağı gelecek şekilde kısaca ısıtabilirsin. Peyniri eritmek için tarife yeni yağ veya sos eklemen gerekmez."
+    ],
+    "recipe": "tortilla-yumurta-peynir",
+    "batch": "v5"
+  },
+  {
+    "id": "armut-cikolata-kaplama",
+    "title": "Meyvenin üzerine çikolata gezdirirken nelere dikkat etmeli?",
+    "category": "Mutfak teknikleri",
+    "desc": "Çikolata ve meyvenin dokusunu koruma.",
+    "body": [
+      "Armudu yıkadıktan sonra yüzeyindeki fazla suyu al. Çikolatanın meyve yüzeyine daha kontrollü dağılması için dilimleri eşit kalınlıkta kes.",
+      "Çikolatayı benmari usulü eritirken suyun çikolata kabına girmemesine dikkat et. Kabın sıcaklığını aşırı yükseltmeden karıştırarak erimesini sağla.",
+      "Eriyen çikolatayı küçük miktarlarda meyvenin üzerine gezdir ve tarife dahil olan cevizi ekle. Sertleşme süresi kullanılan çikolataya ve ortam sıcaklığına göre değişebilir."
+    ],
+    "recipe": "armut-cikolata-ceviz",
+    "batch": "v5"
+  },
+  {
+    "id": "meyve-blender-doku",
+    "title": "Ananas ve portakal içeceğinde lifli dokuyu yönetmek",
+    "category": "Mutfak teknikleri",
+    "desc": "Meyve parçalarını ve sıvıyı uygun sırayla birleştir.",
+    "body": [
+      "Ananasın kabuğunu temizleyip lifli ve sert kısımlarını ayır. Küçük parçalar kesmek, özellikle güç kapasitesi sınırlı bir blenderda işlemi kolaylaştırır.",
+      "Portakal suyunu hazneye önce koyup ananas ve az miktarda zencefili üzerine ekle. Zencefilin aromasını baskın bulmamak için tarife yazılan miktardan başla.",
+      "Blenderın üretici tarafından bildirilen süre ve doluluk sınırlarına uy. İçeceğin dokusu tercihine göre pürüzsüz veya hafif lifli kalabilir."
+    ],
+    "recipe": "ananas-portakal-zencefil",
+    "batch": "v5"
+  }
+]);

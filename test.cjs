@@ -129,7 +129,7 @@ check('expansion adds 61 distinct recipes and 15 articles, all bilingual and aud
 console.log('All 31 checks passed.');
 
 
-check('catalog contains approximate calorie data where supported; unknown values are not treated as zero',()=>{assert.equal(s.run('RECIPES.filter(r=>recipeKcal(r)!==null).length'),255);assert.equal(s.run("recipeKcal(RECIPES.find(r=>r.id==='cilek-mascarpone-cikolata'))"),null);assert.equal(s.run("recipeKcal(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'))"),330)});
+check('catalog contains approximate calorie data where supported; unknown values are not treated as zero',()=>{assert.equal(s.run('RECIPES.filter(r=>recipeKcal(r)!==null).length'),298);assert.equal(s.run("recipeKcal(RECIPES.find(r=>r.id==='cilek-mascarpone-cikolata'))"),null);assert.equal(s.run("recipeKcal(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'))"),330)});
 check('calorie thresholds combine with dietary and cuisine filters',()=>{s.run("kcalTarget=400;kcalMode='max';cuisine='all';diet.clear();excluded.clear()");assert(s.run('RECIPES.filter(dietOK).length')>0);assert(s.run('RECIPES.filter(dietOK).every(r=>recipeKcal(r)/basePortions(r)<=400)'));s.run("kcalMode='min'");assert(s.run('RECIPES.filter(dietOK).every(r=>recipeKcal(r)/basePortions(r)>=400)'));s.run("kcalMode='near';cuisine=origins.it");assert(s.run('RECIPES.filter(dietOK).every(r=>r.origin===origins.it&&Math.abs(recipeKcal(r)/basePortions(r)-400)<=60)'));s.run("kcalTarget=null;cuisine='all'")});
 check('portion scaling works for one, two, four, six and custom counts',()=>{s.run("lang='tr';people=4");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),1)"),'200 g');s.run("people=6");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),0)"),'12 adet');s.run("people=1");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),1)"),'50 g');s.run("people=12");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),0)"),'24 adet');s.run("people=1");});
 check('search form and recipe details expose serving controls, cuisine and kcal',()=>{s.location.hash='#home';s.render();assert(s.html().includes('data-people'));assert(s.html().includes('search-cuisine'));assert(s.html().includes('data-kcal-target'));s.location.hash='#recipe/domatesli-peynirli-yumurta';s.render();assert(s.html().includes('data-base-portions'));assert(s.html().includes('330 kcal'));});
@@ -150,8 +150,21 @@ check('portion buttons and pantry explain the rules without requiring a user acc
 
 check('editorial v4: 53 new recipes with explicit portions and 20 related technique articles',()=>{
  const d=loadCatalog(),rs=d.RECIPES.filter(r=>r.batch==='v4'),as=d.ARTICLES.filter(a=>a.batch==='v4');
- assert.equal(rs.length,53);assert.equal(as.length,20);assert.equal(d.RECIPES.length,256);assert.equal(d.ARTICLES.length,60);
+ assert.equal(rs.length,53);assert.equal(as.length,20);assert.equal(d.RECIPES.length,300);assert.equal(d.ARTICLES.length,80);
  for(const r of rs){assert(Number.isInteger(r.servings)&&r.servings>=1);assert(r.pilot);assert(r.qty.tr.every(q=>/^\d+ g/.test(q)));assert.equal(r.steps.tr.length,3);assert.equal(r.steps.en.length,3);if(r.items.includes('chicken'))assert(r.steps.tr.join(' ').includes('74°C'));}
  assert.equal(audit(d).summary.duplicateCombinationGroupsForReview.length,0);
  for(const a of as){assert(rs.some(r=>r.id===a.recipe));assert(a.body.join(' ').length>330)}
+});
+
+check('editorial v5: 44 new unique recipes and 20 original technique articles',()=>{
+ const d=loadCatalog(),rs=d.RECIPES.filter(r=>r.batch==='v5'),as=d.ARTICLES.filter(a=>a.batch==='v5');
+ assert.equal(rs.length,44);assert.equal(as.length,20);assert.equal(d.RECIPES.length,300);assert.equal(d.ARTICLES.length,80);
+ for(const r of rs){assert(r.pilot&&Number.isInteger(r.servings));assert(r.qty.tr.every(q=>/^\d+ g/.test(q)));assert.equal(r.steps.tr.length,3);assert.equal(r.steps.en.length,3);if(r.items.includes('chicken'))assert(r.steps.tr.join(' ').includes('74°C'));}
+ assert.equal(audit(d).summary.duplicateCombinationGroupsForReview.length,0);
+ for(const a of as){assert(rs.some(r=>r.id===a.recipe));assert(a.body.join(' ').length>330)}
+});
+check('unknown prepared sauce excludes strict ingredient filters and nutrition estimate',()=>{
+ const r="RECIPES.find(r=>r.id==='makarna-sos-mantar')";
+ assert.equal(s.run('recipeKcal('+r+')'),null);assert(s.run('recipeAllergenLabels('+r+').some(x=>x.includes("etiketi"))'));
+ s.run("diet=new Set(['vegan']);kcalTarget=null;excluded.clear()");assert.equal(s.run('dietOK('+r+')'),false);s.run('diet.clear()');
 });

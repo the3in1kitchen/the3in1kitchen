@@ -48,6 +48,7 @@ const RECIPE_ALLERGENS=Object.freeze({
  bread:['Buğday; diğer içerikleri kontrol et','Wheat; check other ingredients'],
  tortilla:['Buğday içerebilir','May contain wheat'],bulgur:['Buğday','Wheat'],couscous:['Buğday','Wheat'],
  oats:['Yulaf; etiketi kontrol et','Oats; check label'],oatmilk:['Yulaf; etiketi kontrol et','Oats; check label'],
+ pasta_sauce:['Hazır sos; içerik ve alerjen etiketi gerekli','Prepared sauce; check ingredients and allergen label'],
  tuna:['Balık','Fish'],soy:['Soya; buğday içerebilir','Soy; may contain wheat'],tofu:['Soya','Soy'],
  peanutbutter:['Yer fıstığı','Peanut'],walnut:['Ceviz','Walnut'],almond:['Badem','Almond'],
  almondmilk:['Badem','Almond'],hazelnut:['Fındık','Hazelnut'],pistachio:['Antep fıstığı','Pistachio'],

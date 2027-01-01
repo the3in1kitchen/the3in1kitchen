@@ -1,5 +1,5 @@
 # Tarif videosu üretim ve yayın kontrolü
-Bu araç gerçek video üretmez; 256 tarifin özgün çekim planını ve doğrulama kapısını hazırlar. Yayındaki gerçek video sayısı registry.json üzerinden hesaplanır (ilk durumda 0). 3 pilot çekim planı ekte.
+Bu araç gerçek video üretmez; katalogdaki tüm tariflerin özgün çekim planını ve doğrulama kapısını hazırlar. Yayındaki gerçek video sayısı registry.json üzerinden hesaplanır (ilk durumda 0). 3 pilot çekim planı ekte.
 - node video/workflow.cjs plan TARIF_ID: İngilizce model istemi, TR/EN miktarlar, sahne listesi ve katalog parmak izi.
 - node video/workflow.cjs queue: mevcut bütün onaysız tariflerin üretim planı.
 - node video/inspect-media.cjs DOSYA.mp4: ffprobe ile dikey 1080×1920, 24–60 FPS, 20–45 saniye özellikleri ve SHA-256. Bu kontrol hareketi veya tarifin doğruluğunu ispatlamaz.
