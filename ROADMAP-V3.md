@@ -28,3 +28,10 @@ Onay: 1 Ocak 2027. Marka: **3 Malzeme, Sınırsız İlham.**
 ## Video yayın süreci
 İçerik reçetesi → senaryo/çekim listesi → gerçekçi hareketli AI video sahneleri → tarif tutarlılığı ve fiziksel süreklilik kontrolü → orijinal/lisanslı ses veya sessiz altyazı → FFmpeg kurgu ve teknik kalite kontrolü → insan onayı → platform yayın izni → yayın bağlantısı doğrulama → tarif sayfasında isteğe bağlı oynatıcı.
 Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kotası tüketebilir. Upload-Post resmi ücretsiz planı araştırma tarihinde 10 yükleme/ay; hesap bağlantısı ve kullanılabilir haklar ayrıca doğrulanır. 203 tarifin tümünü dört kanala ücretsiz sınırsız yüklemek bu kota ile mümkün değildir. Alternatif: YouTube/Meta yerel yayın araçları veya yetkili doğrudan API entegrasyonları; Pinterest ve Facebook ikinci dalga. Yapay zekâ üretimi, özellikle gerçekçi sentetik görüntüler, gerektiğinde platformun AI açıklama alanında belirtilir. 
+
+## V20 teslimi (faz 2–4)
+- 203 tarif ve 40 makalenin tamamının statik sayfaları güncellendi. Tarifin süre/porsiyon tahmini, alerjen etiketi kontrolü, dürüst fiziksel deneme açıklaması ve güven sayfaları dinamik içerikle uyumlu. 250 URL sitemap yapısal doğrulaması.
+- Bilinen malzeme adları öncelikli, beyaz peynir ile genel peynir ayrı; yazım önerileri otomatik malzeme ikamesi değildir. Tanınmayan girdiye sahte eşleşme gösterilmez. Kuskus buğday kontrolüne ve bazı işlenmiş ürünler ihtiyatlı etiket kontrolüne dahil.
+- Video arama dış bağlantısı kaldırıldı; onaylı gerçekçi video hazır olana kadar gerçek olmayan video kutusu yok.
+- Yerel otomatik testler başarılı; bu çalıştırma ortamında Chromium ikilisi eksik olduğundan yerel gerçek tarayıcı testi tamamlanamadı, canlı web testi yayın sonrasında yapılır. 500/250 hedefi ve mutfak doğrulaması henüz açık.
+

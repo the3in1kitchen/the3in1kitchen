@@ -5,7 +5,7 @@ Object.assign(INGREDIENTS,{
  beans:['Fasulye','Beans','haşlanmış fasulye','white beans'], bulgur:['Bulgur','Bulgur'], quinoa:['Kinoa','Quinoa'], eggplant:['Patlıcan','Eggplant','aubergine'],
  pear:['Armut','Pear'], orange:['Portakal','Orange'], kiwi:['Kivi','Kiwi'], blueberry:['Yaban mersini','Blueberries','blueberry'], pineapple:['Ananas','Pineapple'], mango:['Mango','Mango'],
  raisin:['Kuru üzüm','Raisins'], almond:['Badem','Almonds','almond'], hazelnut:['Fındık','Hazelnuts','hazelnut'], pistachio:['Antep fıstığı','Pistachios'],
- feta:['Beyaz peynir','Feta','feta cheese'], tofu:['Tofu','Tofu'], redcabbage:['Mor lahana','Red cabbage'], lettuce:['Marul','Lettuce'], parsley:['Maydanoz','Parsley'], broccoli:['Brokoli','Broccoli'], cauliflower:['Karnabahar','Cauliflower'],
+ feta:['Beyaz peynir','Feta','feta cheese','beyaz peynirler'], tofu:['Tofu','Tofu'], redcabbage:['Mor lahana','Red cabbage'], lettuce:['Marul','Lettuce'], parsley:['Maydanoz','Parsley'], broccoli:['Brokoli','Broccoli'], cauliflower:['Karnabahar','Cauliflower'],
  soy:['Soya sosu','Soy sauce'], tortilla:['Tortilla','Tortilla','lavaş','wrap'], cocoa_sweet:['Kakaolu fındık kreması','Chocolate hazelnut spread'], jam:['Reçel','Jam'], mascarpone:['Mascarpone','Mascarpone'],
  watermelon:['Karpuz','Watermelon'], mint:['Nane','Mint'], garlic:['Sarımsak','Garlic'], sesame:['Susam','Sesame'], coconutmilk:['Hindistan cevizi sütü','Coconut milk'], oatmilk:['Yulaf sütü','Oat milk'], almondmilk:['Badem sütü','Almond milk'],
  greenapple:['Yeşil elma','Green apple'], pumpkin:['Bal kabağı','Pumpkin'], beets:['Pancar','Beetroot'], peas:['Bezelye','Peas'], tahini:['Tahin','Tahini']
