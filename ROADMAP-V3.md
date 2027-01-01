@@ -42,3 +42,10 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - 323 sitemap URL'si. 71 otomatik kontrol geçti. 500/250 hedefi ilerliyor; üretim videosu veya profesyonel fiziksel test varmış gibi gösterilmez.
 
 - Canlı V20 kontrolü: kesin üç malzemeli arama, tanınmayan girdiye boş sonuç/yazım önerisi ve statik tarif sayfası başarılı. V21 öneri sıralaması, daha uzak eşanlamlıların ilgisiz öneri göstermesini önleyecek şekilde daraltıldı.
+
+## V22 — Moderasyonlu ilk sosyal özellik (faz 6)
+- E-posta doğrulamalı üyelerin ayrı herkese açık mutfak takma adı, üç malzemeli soru ve metin yanıtı oluşturması. Kullanıcı onayı ön koşul; sunucu durumu pending, sadece yetkili moderatör yayımlayabilir. Kendi soru/yanıt/kimliğini kaldırma kontrolleri, içerik bildirim bağlantısı ve gizlilik açıklaması.
+- Fotoğraf yükleme, herkese açık pişirdim gönderisi, oylama ve takip henüz etkin değil. Cihaz taslağı ayrı bir seçenek. Başlangıçta gerçek boş topluluk gösterilir.
+- Hosted veritabanında rol simülasyonlu soru ve cevap kabul testleri geçti (soru testinin bu tekrarında yıkıcı DELETE atlandı, cevap testinde geri alınan silme testi geçti). İki hesap profilinin ve gerçek verilerin korunması; test sonunda kamu profili/soru/yanıt yok. Yetkili işletmeci moderatör var. Anonim kullanıcı bekleyen içeriği göremez.
+- 78 otomatik kontrol; üye kayıt/giriş akışının özel profil ve konumdan bağımsız topluluk kimliği ile uyumu mock SDK testinde doğrulandı. Gerçek kullanıcının ilk soru/yanıtının uçtan uca tarayıcı testi işletmecinin erişimiyle yapılacaktır.
+- Supabase güvenlik uyarısı: sızdırılmış parola koruması ücretsiz hesapta kapalı; özel RLS tablosunda politikaların olmaması bilinçli erişim reddidir. Çoklu izin politikaları performans uyarısı; kullanıcı sayısı arttıkça yeniden değerlendirilecek. Hukuki uzman teyidi ve moderasyon sorumlusu halen gereklidir.

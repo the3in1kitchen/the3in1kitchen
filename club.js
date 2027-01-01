@@ -27,7 +27,7 @@ async function refreshClub(){
   clubState.busy=true;clubState.requested=true;clubState.feedError=false;clubState.challengeError=false;
   updateClubSections();
   const [p,c]=await Promise.allSettled([
-    clubGet('club_posts',{select:'id,kind,title,story,ingredients,minutes,difficulty,created_at,club_members(nickname)',state:'eq.approved',order:'created_at.desc',limit:'20'}),
+    clubGet('club_posts',{select:'id,member_id,kind,title,story,ingredients,minutes,difficulty,created_at,club_members(nickname)',state:'eq.approved',order:'created_at.desc',limit:'20'}),
     clubGet('club_challenges',{select:'id,slug,title,description,opens_at,closes_at',published:'eq.true',order:'opens_at.desc',limit:'10'})
   ]);
   if(p.status==='fulfilled'&&p.value.every(clubPostValid))clubState.feed=p.value;
@@ -63,7 +63,7 @@ function clubPost(p){
 function clubFeed(){
   if(clubState.feedError&&!clubState.feed)return '<section class="club-empty"><h3>Akışa bağlanılamadı</h3><p>Tarif keşfi ve cihazındaki taslaklar çalışmaya devam eder.</p><button type="button" class="secondary" data-club-refresh>Tekrar dene</button></section>';
   if(!clubState.feed)return '<section class="club-empty" role="status">Mutfak günlüğü yükleniyor…</section>';
-  if(!clubState.feed.length)return '<section class="club-empty club-welcome"><div class="club-empty-icon">'+icon('chef')+'</div><h3>İlk tabak seninki olabilir.</h3><p>Henüz yayımlanmış gönderi yok. Dilersen fotoğrafını ve üç malzemeni cihazında taslak olarak hazırla. Henüz herkese açık paylaşım yapılamıyor.</p>'+clubNav('compose','Gönderi taslağı oluştur','primary')+'</section>';
+  if(!clubState.feed.length)return '<section class="club-empty club-welcome"><div class="club-empty-icon">'+icon('chef')+'</div><h3>İlk soru seninki olabilir.</h3><p>Henüz yayımlanmış gönderi yok. Üç malzemenle bir soru sor; onaylanan fikirler burada görünür.</p>'+clubNav('compose','Üç malzemeyle soru sor','primary')+'</section>';
   return '<div class="club-posts">'+clubState.feed.map(clubPost).join('')+'</div>';
 }
 function clubHome(){
@@ -72,7 +72,7 @@ function clubHome(){
   '<section class="club-home-search" aria-label="Üç malzeme ile tarif bul">'+searchForm()+'</section>'+
   '<section class="home-picks"><div class="section-head"><div><h2>Bugün ne pişirelim?</h2><p>Editörün seçimi · temsili yemek görselleri</p></div>'+clubNav('discover',RECIPES.length+' tarifi keşfet','secondary')+'</div>'+grid(picks)+'</section>'+
   articleTeaser()+'<p class="home-archive-link"><a href="./mutfak-defteri/">'+ARTICLES.length+' mutfak makalesi</a></p>'+
-  '<section class="home-community"><div class="club-section-head"><div><h2>Mutfak günlüğü</h2><p>Topluluğun gerçek tabakları ve fikirleri. Paylaşım testleri sürüyor.</p></div><button class="club-refresh" type="button" data-club-refresh aria-label="Akışı yenile">'+icon('shuffle')+'</button></div><div id="club-feed-content">'+clubFeed()+'</div><div class="home-challenge-teaser"><div><h3>Haftanın meydan okuması</h3><p>Yeni temayı keşfet. Katılım ve oylama henüz açık değil.</p></div>'+clubNav('challenge','Meydan okumayı gör','secondary')+'</div></section>';
+  '<section class="home-community"><div class="club-section-head"><div><h2>Mutfak günlüğü</h2><p>Üç malzemenle soru sor, topluluktan ilham al. Sorular ve yanıtlar yayın öncesi incelenir.</p></div><button class="club-refresh" type="button" data-club-refresh aria-label="Akışı yenile">'+icon('shuffle')+'</button></div><div id="club-feed-content">'+clubFeed()+'</div><div class="home-challenge-teaser"><div><h3>Haftanın meydan okuması</h3><p>Yeni temayı keşfet. Katılım ve oylama henüz açık değil.</p></div>'+clubNav('challenge','Meydan okumayı gör','secondary')+'</div></section>';
 }
 function clubDiscover(){
   const filtered=RECIPES.filter(r=>(category==='all'||r.cat===category)&&dietOK(r)).sort((a,b)=>Number(favorites.has(b.id))-Number(favorites.has(a.id)));

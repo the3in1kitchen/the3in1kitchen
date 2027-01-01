@@ -166,3 +166,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  .portion-step{grid-template-columns:48px minmax(0,1fr) 48px;gap:6px}
  .portion-btn{min-width:44px}
 }
+
+/* Moderated community: same form rhythm and typography as accounts. */
+.community-live{margin-block:16px}.community-live h2,.community-moderator h2{font-size:clamp(21px,3vw,28px);margin-block:0 9px}
+.community-live form,.community-answer-content form{display:grid;gap:12px;margin-block:14px}
+.community-live label:not(.account-consent),.community-answer-content label:not(.account-consent){display:flex;flex-direction:column;gap:6px;font-weight:650}
+.community-live input:not([type=checkbox]),.community-live textarea,.community-answer-content textarea{font:inherit;color:inherit;min-width:0;width:100%;border:1px solid var(--line,#dedbd2);border-radius:9px;padding:12px;background:#fffdf8}
+.community-live .account-consent,.community-answer-content .account-consent{display:flex;align-items:flex-start;gap:9px;line-height:1.5;font-size:13px}
+.community-live .account-consent input,.community-answer-content .account-consent input{flex:none;width:18px;height:18px;margin-top:2px}
+.community-record{padding:14px;border:1px solid var(--line,#dedbd2);border-radius:11px;background:#fffdf8;margin:10px 0;min-width:0;overflow-wrap:anywhere}
+.community-record-head{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.community-state{font-size:12px;font-weight:650;color:#4d6344;background:#e9eddf;padding:4px 8px;border-radius:5px;white-space:nowrap}
+.community-record p{margin:8px 0;white-space:pre-wrap}.community-report{display:inline-block;font-size:12px;color:var(--orange,#b94d28);padding:8px 0;text-decoration:underline}
+.community-moderator{border:1px solid #cbd5c4;background:#f0f3ea;border-radius:14px;padding:18px;margin:16px 0}
+.community-moderator h3,.community-live h3{margin:18px 0 6px}.community-answers{margin-top:12px;border-top:1px solid var(--line,#dedbd2);padding:10px 0}.community-answers summary,.local-draft summary{cursor:pointer;font-weight:700;padding:8px 0}
+.community-answer-content{margin-top:12px}.local-draft .club-compose{margin:0;padding:0}.community-live .account-link-row{gap:8px;flex-wrap:wrap}.community-live button,.community-moderator button,.community-answer-content button{min-height:44px}
+@media(max-width:440px){.community-live .club-form-grid.ingredients{grid-template-columns:1fr}.community-moderator{padding:12px}.community-record{padding:10px}}
