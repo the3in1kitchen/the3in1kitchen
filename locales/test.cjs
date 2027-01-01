@@ -38,11 +38,11 @@ check('reciprocal exact-language canonical/hreflang only for translated recipes'
 check('localized filters preserve exact matching, distinct ingredients, cuisine and reset',()=>{
  for(const lang of ['es','pt']){
   const t=strings[lang],cards=[{dataset:{ingredients:'egg cheese tomato',cuisine:t.origins[0]}},{dataset:{ingredients:'egg banana oats',cuisine:t.origins[1]}}],fields=[{value:''},{value:''},{value:''}],status={},cuisine={value:''},events={},group={querySelectorAll:()=>cards};
-  const filter={dataset:{distinct:t.distinct,empty:t.empty,match:t.match},querySelectorAll:()=>fields,addEventListener:(n,fn)=>events[n]=fn};
+  const filter={dataset:{distinct:t.distinct,empty:t.empty,match:t.match,one:t.one},querySelectorAll:()=>fields,addEventListener:(n,fn)=>events[n]=fn};
   vm.runInNewContext(get('locales/search.js'),{document:{getElementById:id=>({'locale-filter':filter,'locale-cuisine':cuisine,'locale-results':status}[id]),querySelectorAll:s=>s==='.en-recipe-link'?cards:[group]},queueMicrotask:f=>f()});
   const submit=()=>events.submit({preventDefault(){}});
   fields[0].value='egg';submit();assert.equal(status.textContent,'2 '+t.match);
-  fields[1].value='cheese';fields[2].value='tomato';submit();assert(!cards[0].hidden&&cards[1].hidden);
+  fields[1].value='cheese';fields[2].value='tomato';submit();assert(!cards[0].hidden&&cards[1].hidden);assert.equal(status.textContent,t.one);
   cuisine.value=t.origins[1];submit();assert.equal(status.textContent,t.empty);
   fields[2].value='egg';submit();assert.equal(status.textContent,t.distinct);
   fields.forEach(f=>f.value='');cuisine.value='';events.reset();assert(cards.every(c=>!c.hidden)&&!group.hidden);

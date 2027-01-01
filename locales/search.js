@@ -8,7 +8,7 @@ if(form){
   let count=0;
   for(const card of cards){const ids=card.dataset.ingredients.split(' ');const match=!duplicate&&selected.every(id=>ids.includes(id))&&(!cuisine.value||cuisine.value===card.dataset.cuisine);card.hidden=!match;if(match)count++}
   for(const group of groups)group.hidden=![...group.querySelectorAll('.en-recipe-link')].some(card=>!card.hidden);
-  status.textContent=duplicate?form.dataset.distinct:count?count+' '+form.dataset.match:form.dataset.empty;
+  status.textContent=duplicate?form.dataset.distinct:count===1?form.dataset.one:count?count+' '+form.dataset.match:form.dataset.empty;
  }
  form.addEventListener('submit',e=>{e.preventDefault();apply()});
  form.addEventListener('reset',()=>queueMicrotask(apply));
