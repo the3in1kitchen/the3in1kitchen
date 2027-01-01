@@ -102,3 +102,8 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 ## V32 — Tarif ve mutfak tekniği koleksiyonu
 - 12 yeni Türkçe ve İngilizce tarif, altı Türkçe rehber. 312 ayrı tarif, 86 makale, 768 kanonik URL. Kinoa miktarı kuru ağırlıkla belirtilir. İki yeni tarifte enerji tahmini bulunmadığından kalori değeri gösterilmez.
 - 129 otomatik kontrol geçti. Tariflerin fiziksel mutfak denemesi doğrulanmadı. Bu sürümde yeni video, fotoğraf veya sosyal platform paylaşımı yok.
+
+## V33 — Tarife özel yapay zekâ görselleri
+- V32'de eklenen 12 özgün tarife ayrı 620×620 WebP görselleri; her biri 100 KB altında. Tarif malzemeleriyle görsel karşılaştırma yapıldı, gerçek mutfak denemesi doğrulanmadı.
+- 24 özgün tarifin toplam 72 dil sayfasında eşleşen Recipe image alanı; yeni Türkçe/İngilizce sayfalarda yapay zekâ temsili sunum açıklaması, Open Graph ve katalog görseli. İlgili makaleler de bu görsellere erişir.
+- 130 otomatik kontrol başarılı. 768 sitemap URL korunuyor. Hareketli video veya sosyal medya paylaşımı bu sürümde yok.
