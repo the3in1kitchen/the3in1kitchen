@@ -1,0 +1,11 @@
+[hidden]{display:none!important}
+.en-filter{margin:28px 0;padding:22px;background:#fff;border:1px solid #dedbd1;border-radius:18px}
+.en-filter h2{margin:0 0 8px}
+.en-filter p{line-height:1.5}
+.en-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.en-fields label{display:grid;gap:7px;font-size:.92rem;font-weight:650}
+.en-fields select{font:inherit;color:inherit;min-width:0;width:100%;min-height:46px;border:1px solid #bdb9ad;border-radius:9px;background:#fff;padding:8px}
+.en-filter button{font:inherit;cursor:pointer}
+#en-results{min-height:1.5em;font-weight:600}
+@media(max-width:700px){.en-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.en-filter{padding:16px}}
+@media(max-width:350px){.en-fields{grid-template-columns:1fr}}

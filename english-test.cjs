@@ -1,0 +1,22 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {loadCatalog}=require('./content-audit.cjs');
+const {RECIPES,INGREDIENTS}=loadCatalog();
+const check=(name,fn)=>{fn();console.log('PASS',name)};
+const get=p=>fs.readFileSync(p,'utf8'),base='https://the3in1kitchen.com';
+check('English archive covers all 256 existing recipes without fake translations or new recipe count',()=>{const index=get('en/recipes/index.html');assert(index.includes('256 recipes'));assert.equal((index.match(/class="en-recipe-link"/g)||[]).length,RECIPES.length);for(const r of RECIPES){const h=get('en/recipes/'+r.id+'.html');assert(h.includes('<html lang="en">'));assert(h.includes('Physical kitchen testing has not been verified'));for(const i of r.items)assert(h.includes(INGREDIENTS[i][1].replace(/&/g,'&amp;')),r.id);assert(h.includes('Suggested servings'));assert(h.includes('Check labels:'));assert(!h.includes('<iframe'));assert(!h.includes('Giriş yap'));assert(!/[ğışçöüİĞŞÇÖÜ]/.test(JSON.stringify([r.title.en,r.qty.en,r.steps.en])),r.id)}});
+check('canonical and reciprocal hreflang for English/Turkish archive and each recipe',()=>{for(const p of ['index.html',...RECIPES.map(r=>r.id+'.html')]){const tr=get('tarif/'+p),en=get('en/recipes/'+p),suffix=p==='index.html'?'':p;const enUrl=base+'/en/recipes/'+suffix,trUrl=base+'/tarif/'+suffix;assert(en.includes('rel="canonical" href="'+enUrl+'"'));assert(tr.includes('rel="canonical" href="'+trUrl+'"'));for(const h of [tr,en]){assert(h.includes('hreflang="tr" href="'+trUrl+'"'));assert(h.includes('hreflang="en" href="'+enUrl+'"'));assert(h.includes('hreflang="x-default" href="'+trUrl+'"'))}}});
+check('English archive has truthful limited language scope and root link',()=>{const h=get('en/recipes/index.html');assert(h.includes('Community, account and cooking tools are currently available in the Turkish website only.'));assert(h.includes('Privacy (Turkish)'));assert(!h.includes('lang="es"'));assert(!h.includes('lang="pt"'));assert(get('index.html').includes('href="./en/recipes/" lang="en"'))});
+check('English filter exact, missing, duplicate and cuisine cases',()=>{
+ const cards=[{dataset:{ingredients:'egg cheese tomato',cuisine:'Turkish-inspired'}},{dataset:{ingredients:'egg banana oats',cuisine:'American-inspired'}}],fields=[{value:''},{value:''},{value:''}],status={},cuisine={value:''},events={},category={querySelectorAll:()=>cards};
+ const filter={querySelectorAll:()=>fields,addEventListener:(n,fn)=>events[n]=fn};
+ const context={document:{getElementById:id=>({'en-filter':filter,'en-cuisine':cuisine,'en-results':status}[id]),querySelectorAll:s=>s==='.en-recipe-link'?cards:[category]},queueMicrotask:f=>f()};
+ vm.runInNewContext(get('en/search.js'),context);
+ const submit=()=>events.submit({preventDefault(){}});
+ fields[0].value='egg';submit();assert.equal(status.textContent,'2 matching recipes.');
+ fields[1].value='cheese';fields[2].value='tomato';submit();assert.equal(cards[0].hidden,false);assert.equal(cards[1].hidden,true);
+ cuisine.value='American-inspired';submit();assert(cards.every(x=>x.hidden));assert(status.textContent.startsWith('No recipes'));
+ cuisine.value='';fields[2].value='egg';submit();assert(cards.every(x=>x.hidden));assert(status.textContent.includes('different'));
+ fields.forEach(x=>x.value='');events.reset();assert(cards.every(x=>!x.hidden));assert.equal(category.hidden,false);
+});
+check('English sitemap includes actual archive and all individual pages, unique URLs',()=>{const s=get('sitemap.xml');const urls=[...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.filter(u=>u.includes('/en/recipes/')).length,RECIPES.length+1);assert.equal(urls.length,new Set(urls).size)});
