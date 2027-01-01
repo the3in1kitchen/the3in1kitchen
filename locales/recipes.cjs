@@ -27,9 +27,121 @@ const rows=[
 ['muz-dondurma','Helado de plátano y cacao','2 congelados|1 cucharada|2 cucharadas','Pon las rodajas de plátano congelado en una batidora.|Añade el cacao y la leche.|Tritura a pulsos hasta que quede cremoso y sirve de inmediato.','Sorvete de banana e cacau','2 congeladas|1 colher de sopa|2 colheres de sopa','Coloque rodelas de banana congelada no liquidificador.|Adicione o cacau e o leite.|Bata em pulsos até ficar cremoso e sirva imediatamente.'],
 ['peynirli-domates-tost','Sándwich tostado de tomate y queso','2 rebanadas|1 pequeño|50 g','Corta el tomate en rodajas finas.|Coloca el queso y el tomate entre las rebanadas de pan.|Tuesta hasta que el queso se derrita y el pan esté dorado.','Sanduíche tostado de tomate e queijo','2 fatias|1 pequeno|50 g','Corte o tomate em fatias finas.|Coloque o queijo e o tomate entre as fatias de pão.|Toste até o queijo derreter e o pão dourar.']
 ];
+rows.push(...[
+ [
+  "tahinli-fistikli-armut",
+  "Pera en abanico con tahini y pistachos",
+  "300 g|30 g|20 g",
+  "Lava las peras, pártelas por la mitad y retira el corazón.|Corta láminas finas sin separar el extremo del tallo y ábrelas en abanico.|Remueve el tahini, viértelo en hilos y reparte los pistachos picados.",
+  "Pera em leque com tahine e pistache",
+  "300 g|30 g|20 g",
+  "Lave as peras, corte ao meio e retire os miolos.|Fatie sem separar a extremidade do cabo e abra em leque.|Misture o tahine, regue as peras e distribua o pistache picado."
+ ],
+ [
+  "elmali-havuc-seritleri",
+  "Tiras de manzana y zanahoria con nueces",
+  "160 g|120 g|30 g",
+  "Corta la zanahoria lavada en cintas largas con un pelador.|Quita el corazón a la manzana lavada, córtala en bastones y mezcla enseguida.|Trocea las nueces, mezcla la mitad y añade el resto al servir.",
+  "Fitas de maçã e cenoura com nozes",
+  "160 g|120 g|30 g",
+  "Corte a cenoura lavada em fitas longas com um descascador.|Retire o miolo da maçã lavada, corte em palitos e misture logo com a cenoura.|Quebre as nozes, misture metade e espalhe o restante ao servir."
+ ],
+ [
+  "kimyonlu-pancar-ezmesi",
+  "Crema de remolacha y yogur con comino",
+  "200 g cocida|120 g|1 g",
+  "Ralla la remolacha cocida y fría y escurre el exceso de líquido.|Remueve el yogur con el comino hasta que esté uniforme.|Reserva un cuarto de la remolacha, mezcla el resto con el yogur y dibuja remolinos con la porción reservada.",
+  "Pasta de beterraba e iogurte com cominho",
+  "200 g cozida|120 g|1 g",
+  "Rale a beterraba cozida e fria e escorra o excesso de líquido.|Misture o iogurte com o cominho até ficar uniforme.|Reserve um quarto da beterraba, misture o restante ao iogurte e faça desenhos com a parte reservada."
+ ],
+ [
+  "bademli-limonlu-brokoli",
+  "Brócoli con limón y almendras tostadas",
+  "300 g|35 g|50 g",
+  "Lava el brócoli, divide en ramilletes iguales y corta fino el tallo tierno.|Cocina al vapor 5–7 minutos hasta que esté tierno pero firme; mientras, tuesta las almendras picadas en una sartén seca.|Exprime el limón sobre el brócoli templado y añade las almendras al servir.",
+  "Brócolis com limão e amêndoas tostadas",
+  "300 g|35 g|50 g",
+  "Lave o brócolis, separe em floretes iguais e fatie o talo tenro.|Cozinhe no vapor por 5–7 minutos até ficar macio, mas firme; enquanto isso, toste as amêndoas picadas na frigideira seca.|Esprema o limão sobre o brócolis morno e adicione as amêndoas na hora de servir."
+ ],
+ [
+  "zencefilli-kabak-corbasi",
+  "Sopa de calabaza con jengibre y leche de coco",
+  "450 g|6 g|300 g",
+  "Corta la calabaza pelada en dados de 2 cm y cocina al vapor 15–20 minutos hasta ablandar.|Machaca en una olla, añade el jengibre rallado y poco a poco la leche de coco.|Bate a fuego bajo y deja hervir suavemente 5 minutos; reparte en cuencos.",
+  "Sopa de abóbora com gengibre e leite de coco",
+  "450 g|6 g|300 g",
+  "Corte a abóbora descascada em cubos de 2 cm e cozinhe no vapor por 15–20 minutos até amaciar.|Amasse na panela, acrescente o gengibre ralado e adicione aos poucos o leite de coco.|Mexa com um batedor em fogo baixo por 5 minutos em fervura suave e distribua em tigelas."
+ ],
+ [
+  "findikli-karnabahar-puresi",
+  "Puré de coliflor con mantequilla y avellanas",
+  "500 g|25 g|40 g",
+  "Cocina los ramilletes lavados al vapor unos 15 minutos hasta que estén muy tiernos.|Derrite la mantequilla a fuego bajo y añade las avellanas picadas hasta que desprendan aroma.|Machaca la coliflor con una cucharada de mantequilla de la sartén y vierte el resto con las avellanas por encima.",
+  "Purê de couve-flor com manteiga e avelãs",
+  "500 g|25 g|40 g",
+  "Cozinhe os floretes lavados no vapor por cerca de 15 minutos até ficarem bem macios.|Derreta a manteiga em fogo baixo e misture as avelãs picadas até ficarem aromáticas.|Amasse a couve-flor com uma colher da manteiga e regue com o restante e as avelãs."
+ ],
+ [
+  "pirasali-kremali-mantar",
+  "Champiñones y puerro a la crema",
+  "300 g|200 g|120 g",
+  "Abre el puerro a lo largo, lava entre las capas y corta fino; limpia y lamina los champiñones.|Cocina los champiñones en sartén antiadherente amplia a fuego medio hasta que suelten líquido. Añade el puerro, tapa y cocina 7–9 minutos.|Añade la nata y cocina destapado a fuego bajo hasta que los champiñones estén hechos y espese la salsa.",
+  "Cogumelos e alho-poró ao creme",
+  "300 g|200 g|120 g",
+  "Corte o alho-poró ao meio, lave entre as camadas e fatie; limpe e fatie os cogumelos.|Cozinhe os cogumelos em frigideira antiaderente larga em fogo médio até soltarem líquido. Junte o alho-poró, tampe e cozinhe 7–9 minutos.|Acrescente o creme de leite e cozinhe destampado em fogo baixo até os cogumelos estarem cozidos e o molho engrossar."
+ ],
+ [
+  "bezelyeli-peynirli-makarna",
+  "Pasta con guisantes machacados y feta",
+  "160 g|160 g|80 g",
+  "Hierve la pasta en agua según el envase y los guisantes en otra olla hasta que estén tiernos.|Escurre los guisantes y machaca la mitad con un tenedor. Desmenuza el feta.|Mezcla la pasta caliente escurrida con todos los guisantes y añade el queso fuera del fuego.",
+  "Macarrão com ervilhas amassadas e feta",
+  "160 g|160 g|80 g",
+  "Cozinhe o macarrão em água conforme a embalagem e as ervilhas em outra panela até amaciarem.|Escorra as ervilhas e amasse metade com um garfo. Esfarele o feta.|Misture a massa quente escorrida com todas as ervilhas e acrescente o queijo fora do fogo."
+ ],
+ [
+  "naneli-salatalikli-kinoa",
+  "Ensalada de quinoa con pepino y menta",
+  "80 g seca|180 g|8 g",
+  "Enjuaga la quinoa seca, cuece en agua según el envase y deja templar en un plato amplio.|Corta el pepino lavado en dados; reserva la parte acuosa con semillas en un cuenco.|Machaca la parte reservada y mézclala con la quinoa; añade el pepino y la menta fresca picada fina.",
+  "Salada de quinoa com pepino e hortelã",
+  "80 g seca|180 g|8 g",
+  "Lave a quinoa seca, cozinhe em água conforme a embalagem e deixe amornar em um prato amplo.|Corte o pepino lavado em cubos; reserve a parte aquosa com sementes em uma tigela.|Amasse a parte reservada e misture à quinoa; junte o pepino em cubos e a hortelã fresca picada."
+ ],
+ [
+  "cilekli-bademli-yulaf",
+  "Gachas de avena con fresas y leche de almendras",
+  "120 g|220 g|45 g",
+  "Lava las fresas, quita los tallos, machaca la mitad y lamina el resto.|Cuece la avena con la leche de almendras a fuego bajo, removiendo 6–8 minutos hasta espesar.|Retira del fuego, mezcla ligeramente con las fresas machacadas y coloca las rodajas encima.",
+  "Mingau de aveia com morangos e leite de amêndoas",
+  "120 g|220 g|45 g",
+  "Lave os morangos, retire os cabinhos, amasse metade e fatie o restante.|Cozinhe a aveia com o leite de amêndoas em fogo baixo, mexendo por 6–8 minutos até engrossar.|Retire do fogo, misture levemente os morangos amassados e disponha as fatias por cima."
+ ],
+ [
+  "susamli-hurma-lokmalari",
+  "Bocaditos de dátiles y cacao con sésamo",
+  "160 g|30 g|12 g",
+  "Quita los huesos a los dátiles blandos y pésalos sin hueso.|Pícalos y machácalos con el cacao hasta obtener una pasta pegajosa.|Forma ocho bolitas iguales y presiónalas suavemente sobre las semillas de sésamo.",
+  "Docinhos de tâmaras e cacau com gergelim",
+  "160 g|30 g|12 g",
+  "Retire os caroços das tâmaras macias e pese sem os caroços.|Pique e amasse com o cacau até formar uma pasta pegajosa.|Modele oito bolinhas iguais e pressione levemente no gergelim para cobrir."
+ ],
+ [
+  "mor-lahana-portakal-susam",
+  "Ensalada de lombarda con naranja y sésamo",
+  "220 g|200 g|20 g",
+  "Retira el corazón duro de la lombarda lavada y corta las hojas en tiras finas.|Exprime media naranja sobre la lombarda y masajea suavemente un minuto. Pela y corta la otra mitad.|Deja reposar cinco minutos, incorpora los trozos de naranja y espolvorea el sésamo.",
+  "Salada de repolho roxo com laranja e gergelim",
+  "220 g|200 g|20 g",
+  "Retire o miolo duro do repolho lavado e fatie as folhas bem finas.|Esprema metade da laranja e massageie o repolho delicadamente por um minuto. Descasque e corte a outra metade.|Deixe descansar cinco minutos, misture os pedaços de laranja e salpique o gergelim."
+ ]
+]);
 const data=Object.fromEntries(rows.map(([id,et,eq,es,pt,pq,ps])=>[id,{es:{title:et,qty:eq.split('|'),steps:es.split('|')},pt:{title:pt,qty:pq.split('|'),steps:ps.split('|')}}]));
 const names={egg:['Huevo','Ovo'],cheese:['Queso','Queijo'],tomato:['Tomate','Tomate'],banana:['Plátano','Banana'],oats:['Avena','Aveia'],chocolate:['Chocolate','Chocolate'],flour:['Harina','Farinha de trigo'],pasta:['Pasta','Macarrão'],basil:['Albahaca','Manjericão'],potato:['Patata','Batata'],oil:['Aceite de oliva','Azeite'],salt:['Sal','Sal'],yogurt:['Yogur','Iogurte'],honey:['Miel','Mel'],apple:['Manzana','Maçã'],cinnamon:['Canela','Canela'],peanutbutter:['Crema de cacahuete','Pasta de amendoim'],avocado:['Aguacate','Abacate'],bread:['Pan','Pão'],lemon:['Limón','Limão'],cucumber:['Pepino','Pepino'],chickpea:['Garbanzos','Grão-de-bico'],carrot:['Zanahoria','Cenoura'],zucchini:['Calabacín','Abobrinha'],mushroom:['Champiñones','Cogumelos'],butter:['Mantequilla','Manteiga'],spinach:['Espinacas','Espinafre'],strawberry:['Fresas','Morangos'],milk:['Leche','Leite'],dates:['Dátiles','Tâmaras'],cocoa:['Cacao','Cacau'],walnut:['Nueces','Nozes'],tahini:['Tahini','Tahine'],lentil:['Lentejas','Lentilha'],onion:['Cebolla','Cebola'],corn:['Maíz','Milho'],pepper:['Pimiento','Pimentão']};
 const allergen={Egg:['Huevo','Ovo'],Milk:['Leche','Leite'],Wheat:['Trigo','Trigo'],'Wheat; may contain egg':['Trigo; puede contener huevo','Trigo; pode conter ovo'],'Wheat; check other ingredients':['Trigo; revisa los demás ingredientes','Trigo; confira os demais ingredientes'],'Oats; check label':['Avena; revisa la etiqueta','Aveia; confira o rótulo'],'May contain milk/nuts':['Puede contener leche o frutos secos','Pode conter leite ou castanhas'],Peanut:['Cacahuete','Amendoim'],Walnut:['Nueces','Nozes'],Sesame:['Sésamo','Gergelim']};
+Object.assign(names,{"pear": ["Pera", "Pera"], "pistachio": ["Pistachos", "Pistache"], "beets": ["Remolacha", "Beterraba"], "cumin": ["Comino", "Cominho"], "broccoli": ["Brócoli", "Brócolis"], "almond": ["Almendras", "Amêndoas"], "pumpkin": ["Calabaza", "Abóbora"], "ginger": ["Jengibre", "Gengibre"], "coconutmilk": ["Leche de coco", "Leite de coco"], "cauliflower": ["Coliflor", "Couve-flor"], "hazelnut": ["Avellanas", "Avelãs"], "leek": ["Puerro", "Alho-poró"], "cream": ["Nata", "Creme de leite"], "peas": ["Guisantes", "Ervilhas"], "feta": ["Queso feta", "Queijo feta"], "quinoa": ["Quinoa", "Quinoa"], "mint": ["Menta", "Hortelã"], "almondmilk": ["Leche de almendras", "Leite de amêndoas"], "sesame": ["Sésamo", "Gergelim"], "redcabbage": ["Lombarda", "Repolho roxo"], "orange": ["Naranja", "Laranja"]});
+Object.assign(allergen,{"Pistachio": ["Pistachos", "Pistache"], "Almond": ["Almendras", "Amêndoas"], "Hazelnut": ["Avellanas", "Avelãs"]});
 const dirs={es:'/es/recetas/',pt:'/pt/receitas/'};
 const url=(lang,id)=>dirs[lang]+(id?id+'.html':'');
 const alternates=id=>data[id]?['es','pt'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="https://the3in1kitchen.com'+url(l,id)+'">').join(''):'';
