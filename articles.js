@@ -575,3 +575,84 @@ ARTICLES.push(...[
     "batch": "v5"
   }
 ]);
+
+ARTICLES.push(...[
+  {
+    "id": "armut-yelpazesi",
+    "title": "Armut dilimlerini koparmadan yelpaze gibi açmak",
+    "desc": "Olgunluk, kesim yönü ve tahinin kıvamı sunumu nasıl değiştirir?",
+    "category": "Mutfak teknikleri",
+    "body": [
+      "Sapın hemen altı hafifçe esneyen ve gövdesi hâlâ diri bir armut seç. Çok yumuşak bir armudun dilimleri yana bastırdığında ezilir. Böyle bir meyveyi küp kesip aynı malzemelerle kasede sunabilirsin.",
+      "Armudu ikiye bölüp çekirdekleri kaşıkla çıkar. Kesik yüzeyi tahtaya oturt. Sap tarafında yaklaşık bir santimlik bölümü bütün bırakarak diğer uca doğru paralel kesikler aç.",
+      "Armudu geniş bir spatulayla tabağa taşı. Dilimleri geniş uçtan hafifçe yana it. Tahini kavanozun dibinden başlayarak karıştırırsan ilk kaşıkta yalnızca yüzeydeki yağ gelmez. Tahini ince gezdir ve fıstığı dilimlerin arasına serpiştir."
+    ],
+    "recipe": "tahinli-fistikli-armut",
+    "batch": "v6"
+  },
+  {
+    "id": "pancar-yogurt-desen",
+    "title": "Yoğurtlu pancarda iki tonlu desen nasıl yapılır?",
+    "desc": "Pancarın suyunu ve karıştırma sırasını kullanarak tek kasede iki ayrı ton oluştur.",
+    "category": "Mutfak teknikleri",
+    "body": [
+      "Rendelenmiş pancarı süzgeçte birkaç dakika beklet. Altına bir kase koyarak suyunu ayır. Yoğurdun yüzeyinde biriken sıvıyı da ayrı tut. Böylece karışımın son kıvamını seçmek kolaylaşır.",
+      "Kimyonu önce sade yoğurda karıştır. Pancarın büyük bölümünü ekleyip eşit pembe bir taban hazırla. Kaşıkla çizdiğin iz hemen kapanıyorsa ayırdığın sıvıyı geri ekleme.",
+      "Kalan pancarı üç küçük küme halinde yüzeye bırak. Kaşığın sapıyla kümelerin içinden tek seferde geç. Fazla karıştırırsan renkler birleşir. Daha keskin çizgiler için ayırdığın pancar suyundan birkaç damlayı en son kullan."
+    ],
+    "recipe": "kimyonlu-pancar-ezmesi",
+    "batch": "v6"
+  },
+  {
+    "id": "brokoli-sapini-degerlendir",
+    "title": "Brokolinin sapı ve çiçeği aynı anda nasıl pişer?",
+    "desc": "Sapın sert dış kısmını ayırıp kesim kalınlığıyla pişme süresini dengele.",
+    "category": "Mutfak teknikleri",
+    "body": [
+      "Brokolinin kesik ucundan ince bir parça al. Sapın dış çeperinde iplik gibi sert lifler görüyorsan soyacakla bu katmanı kaldır. Ortada daha açık renkli ve kolay kesilen bölüm kalır.",
+      "Sapı birkaç milimetrelik ince dilimlere ayır. Çiçeklerin iri olanlarını sapından ikiye böl. Buhar sepetine önce sapları, üstüne çiçekleri yerleştir ve buharın dolaşması için aralık bırak.",
+      "En kalın sap dilimiyle bir çiçeğin birleşme yerine çatalla ayrı ayrı bak. Çiçekler istediğin kıvama önce geldiyse onları tabağa alıp saplara biraz daha süre ver. Bademi buhardan uzak tutarak servis anında eklersen çıtırlığını korur."
+    ],
+    "recipe": "bademli-limonlu-brokoli",
+    "batch": "v6"
+  },
+  {
+    "id": "kabak-corbasi-kivami",
+    "title": "Bal kabağı çorbasında kıvamı kaşıkla ayarlamak",
+    "desc": "Lifli ya da sulu çıkan kabaklarda Hindistan cevizi sütünü ne zaman eklemeli?",
+    "category": "Mutfak teknikleri",
+    "body": [
+      "Bir parça pişmiş kabağı çatalla tabağa bastır. Ortasında sert bir çekirdek kalıyorsa birkaç dakika daha buharda pişir. Sert parçalar sonradan çırpıcıyla kolayca dağılmaz.",
+      "Kabağı ezip tencerenin bir kenarına doğru it. Dipte sıvı birikiyorsa sütü eklemeden önce kısa süre karıştırarak fazla nemin uçmasını bekle. Hindistan cevizi sütünü kendi kabında iyice karıştır.",
+      "Sütü birkaç seferde ekle. Kaşığı çorbaya daldırıp kaldırdığında arkasında ince ve düzgün bir tabaka kalması akışkan bir kıvama işaret eder. Sütün tamamını ekledikten sonra çorba fazla inceyse kapağı açık tutarak kısık ateşte biraz daha çektir."
+    ],
+    "recipe": "zencefilli-kabak-corbasi",
+    "batch": "v6"
+  },
+  {
+    "id": "bezelyeyi-iki-dokuda-kullanmak",
+    "title": "Bir avuç bezelyeden hem sos hem tane elde etmek",
+    "desc": "Bezelyenin bir bölümünü ezerek makarna üzerinde tutunan bir katman oluştur.",
+    "category": "Mutfak teknikleri",
+    "body": [
+      "Bezelyeyi haşladıktan sonra bir taneyi çatalla kontrol et. İç kısmı kolayca eziliyor ve kabuk ayrılıyorsa sos için uygun kıvama gelmiştir. Bezelyeleri süzüp henüz sıcakken ikiye ayır.",
+      "Bir yarısını geniş ve sığ bir tabakta çatalla merkezden kenarlara doğru bastırarak ez. Küçük kabuk parçaları kalabilir. Makarnanın oluklarına yerleşen bu pütürlü doku, her lokmaya bezelye tadı taşır.",
+      "Önce ezmeyi sıcak makarnayla karıştır. Ardından bütün bezelyeleri ekle ve kaşıkla alttan üste katla. Ufalanmış beyaz peyniri tencereyi ocaktan aldıktan sonra serpersen parçalar tabakta daha belirgin kalır."
+    ],
+    "recipe": "bezelyeli-peynirli-makarna",
+    "batch": "v6"
+  },
+  {
+    "id": "mor-lahana-ince-kesim",
+    "title": "Mor lahana salatasında sertliği kesimle azaltmak",
+    "desc": "Portakalın suyunu ve dilimlerini farklı aşamalarda kullanarak dokuyu koru.",
+    "category": "Mutfak teknikleri",
+    "body": [
+      "Lahanadan bir kama ayır ve sert beyaz göbeği çıkar. Kesik yüzeyi tahtaya oturt. Geniş yaprakları birkaç kat üst üste serip ince şeritler halinde kıymak, kalın damarları da küçük parçalara böler.",
+      "Portakal suyunu lahanaya ekledikten sonra şeritleri parmak uçlarınla hafifçe ov. Bir şeridi ikiye katladığında kırılmadan bükülüyor ve bıraktığında biraz açılıyorsa hâlâ diri bir dokusu vardır.",
+      "Portakal dilimlerini ovma işleminden sonra kat. Böylece parçalar ezilip kasenin dibinde fazla su bırakmaz. Salatayı önceden hazırlıyorsan susamı ayrı tut ve sofraya götürürken üzerine serp."
+    ],
+    "recipe": "mor-lahana-portakal-susam",
+    "batch": "v6"
+  }
+]);

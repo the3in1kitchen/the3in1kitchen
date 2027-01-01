@@ -98,3 +98,7 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - TR/EN/ES/PT içerik sayfalarında açık izinli, geri alınabilir ilk taraf ölçüm. Hesap/özel sayfa, arama, tam URL ve profil verisi sayılmaz. Güven sayfaları scriptsiz kalır. Yalnız İstanbul günü, dil, genel sayfa ve kaynak grubu, tahmini ziyaret başlangıcı ve görüntüleme toplamı saklanır.
 - Supabase özel tablo, RLS ve yalnız sunucuya açık yazma fonksiyonu. Günlük 2.000 kabul edilen olay sınırı, kişisel tanımlayıcı yok; herkese açık rapor yok. Hosted SQL rollback kabul testi, JWT doğrulaması açık aktif uç nokta, canlı test isteğiyle 204 ve dış kökenle 403 doğrulandı; yalnız sentetik test satırı yayından önce kaldırıldı.
 - Geçmiş trafik ve tekil kişi sayısı bilinmiyor. İzin veren kullanıcılar için ölçüm dağıtım sonrasında başlar. İlk kısmi gün günlük ortalamaya dahil edilmez. Sayılar yalnız sahibinin yetkili özel SQL raporuyla görülebilir. Limit ve ölçüm kısıtları TRAFFIC-MEASUREMENT.md içinde.
+
+## V32 — Tarif ve mutfak tekniği koleksiyonu
+- 12 yeni Türkçe ve İngilizce tarif, altı Türkçe rehber. 312 ayrı tarif, 86 makale, 768 kanonik URL. Kinoa miktarı kuru ağırlıkla belirtilir. İki yeni tarifte enerji tahmini bulunmadığından kalori değeri gösterilmez.
+- 129 otomatik kontrol geçti. Tariflerin fiziksel mutfak denemesi doğrulanmadı. Bu sürümde yeni video, fotoğraf veya sosyal platform paylaşımı yok.
