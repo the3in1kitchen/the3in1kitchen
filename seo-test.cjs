@@ -10,7 +10,7 @@ const schema=h=>JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]
 const getTag=(h,k,kind='name')=>h.match(new RegExp('<meta '+kind+'="'+k+'" content="([^"]*)"'))?.[1];
 const title=h=>h.match(/<title>([^<]+)<\/title>/)?.[1];
 const ctx=vm.createContext({});for(const f of ['recipes.js','catalog.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);const servings=vm.runInContext('suggestedServings',ctx),energy=energyEstimator();
-const images=['domatesli-peynirli-yumurta','muzlu-yulaf-pankek','cikolatali-mini-kek','feslegenli-peynirli-makarna','firinda-citir-patates','muzlu-smoothie','elmali-yulaf','muzlu-fistik-ezmesi','avokadolu-tost','salatalik-yogurt','limonlu-nohut','havuclu-yogurt'];
+const images=['domatesli-peynirli-yumurta','muzlu-yulaf-pankek','cikolatali-mini-kek','feslegenli-peynirli-makarna','firinda-citir-patates','muzlu-smoothie','elmali-yulaf','muzlu-fistik-ezmesi','avokadolu-tost','salatalik-yogurt','limonlu-nohut','havuclu-yogurt','tahinli-fistikli-armut','elmali-havuc-seritleri','kimyonlu-pancar-ezmesi','bademli-limonlu-brokoli','zencefilli-kabak-corbasi','findikli-karnabahar-puresi','pirasali-kremali-mantar','bezelyeli-peynirli-makarna','naneli-salatalikli-kinoa','cilekli-bademli-yulaf','susamli-hurma-lokmalari','mor-lahana-portakal-susam'];
 check('all sitemap paths are unique self-canonical static pages with unique nonempty titles/descriptions and Open Graph',()=>{
  const titles=new Set(),descs=new Set();
  for(const u of paths){
@@ -37,7 +37,7 @@ check('all 672 distinct translated recipe pages provide exact JSON-LD title, ing
   else assert(!j.image,'False image '+u);
   assert(!j.aggregateRating&&!j.review&&!j.video,'Invented optional metadata '+u);
  }
- assert.equal(count,672);assert.equal(withImage,48);assert.equal(withNutrition,664);
+ assert.equal(count,672);assert.equal(withImage,72);assert.equal(withNutrition,664);
 });
 check('all separate recipes and articles reachable with ordinary HTML anchors from their public archive',()=>{
  for(const [index,paths] of [['/tarif/',RECIPES.map(r=>'/tarif/'+r.id+'.html')],['/en/recipes/',RECIPES.map(r=>'/en/recipes/'+r.id+'.html')],['/es/recetas/',Object.keys(data).map(id=>url('es',id))],['/pt/receitas/',Object.keys(data).map(id=>url('pt',id))],['/mutfak-defteri/',ARTICLES.map(a=>'/mutfak-defteri/'+a.id+'.html')]]){
@@ -48,3 +48,18 @@ check('all separate recipes and articles reachable with ordinary HTML anchors fr
  const home=get('/');assert(home.includes('href="./tarif/"')&&home.includes('href="./mutfak-defteri/"'));assert.equal(schema(home)['@type'],'WebSite');
 });
 check('robots allows critical URLs and references only the canonical sitemap',()=>{const r=fs.readFileSync('robots.txt','utf8');assert(r.includes('User-agent: *')&&r.includes('Allow: /'));assert(!/^Disallow:\s*\S+/m.test(r));assert(r.includes('Sitemap: '+base+'/sitemap.xml'));});
+check('new AI images have accurate attribution, correct files and recipe-specific markup',()=>{
+ const ids=images.slice(12);assert.equal(ids.length,12);
+ const hashes=new Set();
+ const crypto=require('node:crypto');
+ for(const [i,id] of ids.entries()){
+  const file='food-'+(i+13)+'.webp',bytes=fs.readFileSync(file);
+  assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  assert(bytes.length<150000&&bytes.length>1000);
+  hashes.add(crypto.createHash('sha256').update(bytes).digest('hex'));
+  const tr=get('/tarif/'+id+'.html'),en=get('/en/recipes/'+id+'.html');
+  assert(tr.includes('Yapay zekâ ile oluşturulmuş temsili yemek sunumu'));assert(en.includes('AI-generated illustrative food presentation'));
+  for(const h of [tr,en]){assert(h.includes('src="/'+file+'"'));assert.equal(getTag(h,'og:image','property'),base+'/'+file);}
+ }
+ assert.equal(hashes.size,12);
+});
