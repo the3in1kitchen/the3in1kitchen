@@ -1,6 +1,6 @@
 // All recipes contain three listed ingredients. Water used only for boiling is not included.
 const INGREDIENTS = {
- egg:['Yumurta','Egg','yumurtalar','eggs'], cheese:['Peynir','Cheese','kaşar','beyaz peynir','feta','cheddar'], tomato:['Domates','Tomato','domatesler','tomatoes'],
+ egg:['Yumurta','Egg','yumurtalar','eggs'], cheese:['Peynir','Cheese','kaşar','kaşar peyniri','cheddar'], tomato:['Domates','Tomato','domatesler','tomatoes'],
  chocolate:['Çikolata','Chocolate','bitter çikolata','dark chocolate'], flour:['Un','Flour','buğday unu','wheat flour'], pasta:['Makarna','Pasta','spagetti','spaghetti'],
  basil:['Fesleğen','Basil'], potato:['Patates','Potato','potatoes'], oil:['Zeytinyağı','Olive oil','yağ','sıvı yağ','oil'], salt:['Tuz','Salt'],
  banana:['Muz','Banana','bananas'], yogurt:['Yoğurt','Yogurt','süzme yoğurt','yoghurt'], honey:['Bal','Honey'], oats:['Yulaf','Oats','yulaf ezmesi','rolled oats'],
@@ -9,7 +9,7 @@ const INGREDIENTS = {
  carrot:['Havuç','Carrot','carrots'], zucchini:['Kabak','Zucchini','courgette'], butter:['Tereyağı','Butter'], rice:['Pirinç','Rice'], mushroom:['Mantar','Mushroom','mushrooms'],
  spinach:['Ispanak','Spinach'], strawberry:['Çilek','Strawberry','strawberries'], milk:['Süt','Milk'], dates:['Hurma','Dates','date'], cocoa:['Kakao','Cocoa','cocoa powder'],
  lentil:['Mercimek','Lentils','kırmızı mercimek','red lentils'], onion:['Soğan','Onion','onions'], vanilla:['Vanilya','Vanilla'], coconut:['Hindistan cevizi','Coconut','rendelenmiş hindistan cevizi','shredded coconut'],
- corn:['Mısır','Corn','sweetcorn','haşlanmış mısır'], pepper:['Biber','Pepper','kapya biber','bell pepper'], walnut:['Ceviz','Walnut','walnuts'], tahini:['Tahin','Tahini']
+ corn:['Mısır','Corn','sweetcorn','haşlanmış mısır'], pepper:['Biber','Bell pepper','kapya biber','sweet pepper'], walnut:['Ceviz','Walnut','walnuts'], tahini:['Tahin','Tahini']
 };
 const R=(id,tr,en,cat,min,emoji,items,qtyTr,qtyEn,stepsTr,stepsEn)=>({id,title:{tr,en},cat,min,emoji,items,qty:{tr:qtyTr,en:qtyEn},steps:{tr:stepsTr,en:stepsEn}});
 const RECIPES=[
@@ -38,3 +38,52 @@ R('elmali-ceviz','Fırınlanmış cevizli elma','Baked walnut apple','dessert',2
 R('muz-dondurma','Muzlu kakao dondurması','Banana cocoa ice cream','dessert',10,'🍨',['banana','cocoa','milk'],['2 adet önceden dondurulmuş','1 yemek kaşığı','2 yemek kaşığı'],['2 frozen','1 tbsp','2 tbsp'],['Önceden dondurulmuş muz dilimlerini blendera al.','Kakao ve sütü ekle.','Kremamsı olana kadar aralıklı çek; hemen servis et.'],['Place frozen banana slices in a blender.','Add cocoa and milk.','Pulse until creamy and serve immediately.']),
 R('peynirli-domates-tost','Domatesli peynirli tost','Tomato cheese toast','breakfast',10,'🥪',['bread','tomato','cheese'],['2 dilim','1 küçük','50 g'],['2 slices','1 small','50 g'],['Domatesi ince dilimle.','Ekmek arasına kaşar peyniri ve domatesi katla.','Tost makinesinde peynir eriyene ve ekmek kızarana kadar pişir.'],['Thinly slice the tomato.','Layer cheese and tomato between bread slices.','Toast until cheese melts and bread is golden.'])
 ];
+
+// Shared editorial metadata, used by the interactive and indexed recipe pages.
+// These are possible label allergens, not an assurance against cross-contact.
+const RECIPE_ALLERGENS=Object.freeze({
+ egg:['Yumurta','Egg'],milk:['Süt','Milk'],cheese:['Süt','Milk'],feta:['Süt','Milk'],
+ yogurt:['Süt','Milk'],cream:['Süt','Milk'],butter:['Süt','Milk'],mascarpone:['Süt','Milk'],
+ flour:['Buğday','Wheat'],pasta:['Buğday; yumurta içerebilir','Wheat; may contain egg'],
+ bread:['Buğday; diğer içerikleri kontrol et','Wheat; check other ingredients'],
+ tortilla:['Buğday içerebilir','May contain wheat'],bulgur:['Buğday','Wheat'],couscous:['Buğday','Wheat'],
+ oats:['Yulaf; etiketi kontrol et','Oats; check label'],oatmilk:['Yulaf; etiketi kontrol et','Oats; check label'],
+ tuna:['Balık','Fish'],soy:['Soya; buğday içerebilir','Soy; may contain wheat'],tofu:['Soya','Soy'],
+ peanutbutter:['Yer fıstığı','Peanut'],walnut:['Ceviz','Walnut'],almond:['Badem','Almond'],
+ almondmilk:['Badem','Almond'],hazelnut:['Fındık','Hazelnut'],pistachio:['Antep fıstığı','Pistachio'],
+ cocoa_sweet:['Fındık; süt içerebilir','Hazelnut; may contain milk'],chocolate:['Süt/kuruyemiş içerebilir','May contain milk/nuts'],
+ tahini:['Susam','Sesame'],sesame:['Susam','Sesame']
+});
+function suggestedServings(r) {
+ if(Number.isInteger(r.servings)&&r.servings>=1&&r.servings<=20)return r.servings;
+ if(r.cat==='dessert'&&/kek|bites|lokma|kurabiye|cookie/.test(r.id))return 4;
+ if(r.cat==='main'&&r.items.some(id=>['pasta','rice','lentil','quinoa','bulgur','couscous'].includes(id)))return 2;
+ if(['klasik-krep','firinda-citir-patates'].includes(r.id))return 2;
+ return 1;
+}
+function recipeAllergenLabels(r,language='tr'){
+ return [...new Set(r.items.filter(id=>RECIPE_ALLERGENS[id]).map(id=>RECIPE_ALLERGENS[id][language==='tr'?0:1]))];
+}
+function ingredientLookupKey(s){
+ return String(s??'').trim().replace(/ı/g,'i').replace(/İ/g,'I').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ');
+}
+// Canonical ingredient labels take precedence over synonyms. This avoids
+// generic "peynir" and specific "beyaz peynir" silently collapsing into one ID.
+function createIngredientIndex(ingredients){
+ const result=new Map(),canonical=new Map(),ambiguous=new Set();
+ for(const [id,names] of Object.entries(ingredients)){
+  for(const n of names.slice(0,2)){const k=ingredientLookupKey(n);if(canonical.has(k)&&canonical.get(k)!==id)ambiguous.add(k);else canonical.set(k,id);}
+  for(const n of names){const k=ingredientLookupKey(n);if(result.has(k)&&result.get(k)!==id)ambiguous.add(k);else result.set(k,id);}
+ }
+ for(const k of ambiguous)result.delete(k);
+ for(const [k,id] of canonical)result.set(k,id);
+ // "Pepper" may mean black pepper or a vegetable in English. The vegetable
+ // is identified by its label / synonyms; never map black pepper to it.
+ return result;
+}
+function ingredientSuggestions(value,index,ingredients,language='tr'){
+ const q=ingredientLookupKey(value);if(q.length<2||index.has(q))return [];
+ function distance(a,b){let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,p[j]+1,p[j-1]+Number(a[i-1]!==b[j-1]));p=next;}return p[b.length];}
+ const options=new Map();for(const [k,id] of index){const d=distance(q,k);if(k.startsWith(q)||d<=Math.min(2,Math.floor(q.length/3)))options.set(id,Math.min(options.get(id)??99,k.startsWith(q)?0.5:d));}
+ return [...options.entries()].sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0])).slice(0,3).map(([id])=>ingredients[id][language==='tr'?0:1]);
+}

@@ -110,6 +110,7 @@ detail=function(id){return clubRecipeDetail(id)
  .replace(/<label class="secondary">Planlayıcıya ekle[\s\S]*?<\/label>/,'')
  .replace(/<button[^>]*data-extra="market-missing"[^>]*>[\s\S]*?<\/button>/g,'')
  .replace(/<button[^>]*data-go="markets"[^>]*>[\s\S]*?<\/button>/g,'')
+ .replace(/<a[^>]*href="https:\/\/www\.youtube\.com\/results[^"]*"[^>]*>[\s\S]*?<\/a>/g,'')
  .replace('Malzemeler ve alışveriş','Malzemeler ve paylaşım')};
 render=function(){
   lang='tr';
