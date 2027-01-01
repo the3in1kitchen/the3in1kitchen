@@ -14,7 +14,7 @@ c('exact canonical labels distinguish cheese and feta; black pepper is not bell 
 });
 c('misspelled ingredients receive suggestions, not silent matches',()=>{
  assert.equal(run('createIngredientIndex(INGREDIENTS).has("domats")'),false);
- assert(run('ingredientSuggestions("domats",createIngredientIndex(INGREDIENTS),INGREDIENTS).includes("Domates")'));
+ assert.deepEqual(Array.from(run('ingredientSuggestions("domats",createIngredientIndex(INGREDIENTS),INGREDIENTS)')),["Domates"]);
  assert.equal(run('ingredientSuggestions("<script>alert(1)</script>",createIngredientIndex(INGREDIENTS),INGREDIENTS).length'),0);
 });
 c('shared portions and allergens cover all recipes',()=>{

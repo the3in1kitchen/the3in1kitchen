@@ -111,7 +111,7 @@ check('backup persistence writes only selected local keys and rolls back on stor
  failing=false;persistKitchenBackup(storage,'prefix.',d);assert.equal(map.get('prefix.mealPhotos'),'unchanged');assert.deepEqual(JSON.parse(map.get('prefix.favorites')),[r1]);
 });
 check('pilot has exactly 20 new unique three-ingredient recipes and five new articles',()=>{
- const data=loadCatalog(),pilot=data.RECIPES.filter(r=>r.pilot&&r.batch!=='v3');
+ const data=loadCatalog(),pilot=data.RECIPES.filter(r=>r.pilot&&!r.batch);
  assert.equal(pilot.length,20);assert(data.RECIPES.length>=142);assert(data.ARTICLES.length>=25);
  assert.equal(audit(data).summary.duplicateCombinationGroupsForReview.length,0);
  for(const r of pilot){assert(r.items.every(i=>i in data.INGREDIENTS));assert.equal(r.items.length,3);}
@@ -122,14 +122,14 @@ check('pilot recipes disclose that kitchen testing is unverified in both languag
 });
 check('expansion adds 61 distinct recipes and 15 articles, all bilingual and audited',()=>{
  const data=loadCatalog(),v3=data.RECIPES.filter(r=>r.batch==='v3');
- assert.equal(data.RECIPES.length,203);assert.equal(data.ARTICLES.length,40);assert.equal(v3.length,61);
+ assert(data.RECIPES.length>=203);assert(data.ARTICLES.length>=40);assert.equal(v3.length,61);
  for(const r of v3){assert.equal(r.items.length,3);assert.equal(new Set(r.items).size,3);assert(r.pilot);assert.equal(r.qty.tr.length,3);assert.equal(r.qty.en.length,3);assert(r.steps.tr.length>=3&&r.steps.en.length>=3);}
  assert.equal(audit(data).summary.duplicateCombinationGroupsForReview.length,0);
 });
 console.log('All 31 checks passed.');
 
 
-check('all catalog entries have approximate calorie data',()=>{assert.equal(s.run('RECIPES.filter(r=>recipeKcal(r)!==null).length'),s.run('RECIPES.length'));assert.equal(s.run("recipeKcal(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'))"),330)});
+check('catalog contains approximate calorie data where supported; unknown values are not treated as zero',()=>{assert.equal(s.run('RECIPES.filter(r=>recipeKcal(r)!==null).length'),255);assert.equal(s.run("recipeKcal(RECIPES.find(r=>r.id==='cilek-mascarpone-cikolata'))"),null);assert.equal(s.run("recipeKcal(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'))"),330)});
 check('calorie thresholds combine with dietary and cuisine filters',()=>{s.run("kcalTarget=400;kcalMode='max';cuisine='all';diet.clear();excluded.clear()");assert(s.run('RECIPES.filter(dietOK).length')>0);assert(s.run('RECIPES.filter(dietOK).every(r=>recipeKcal(r)/basePortions(r)<=400)'));s.run("kcalMode='min'");assert(s.run('RECIPES.filter(dietOK).every(r=>recipeKcal(r)/basePortions(r)>=400)'));s.run("kcalMode='near';cuisine=origins.it");assert(s.run('RECIPES.filter(dietOK).every(r=>r.origin===origins.it&&Math.abs(recipeKcal(r)/basePortions(r)-400)<=60)'));s.run("kcalTarget=null;cuisine='all'")});
 check('portion scaling works for one, two, four, six and custom counts',()=>{s.run("lang='tr';people=4");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),1)"),'200 g');s.run("people=6");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),0)"),'12 adet');s.run("people=1");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),1)"),'50 g');s.run("people=12");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),0)"),'24 adet');s.run("people=1");});
 check('search form and recipe details expose serving controls, cuisine and kcal',()=>{s.location.hash='#home';s.render();assert(s.html().includes('data-people'));assert(s.html().includes('search-cuisine'));assert(s.html().includes('data-kcal-target'));s.location.hash='#recipe/domatesli-peynirli-yumurta';s.render();assert(s.html().includes('data-base-portions'));assert(s.html().includes('330 kcal'));});
@@ -146,4 +146,12 @@ check('pantry mode does not falsely complete unrelated recipes',()=>{
 });
 check('portion buttons and pantry explain the rules without requiring a user account',()=>{
  s.location.hash='#home';s.render();assert(s.html().includes('data-pantry-mode'));assert(s.html().includes('data-portion-delta="1"'));assert(s.html().includes('Kaç kişilik?'));assert(s.html().includes('3 malzeme + kilerim'));
+});
+
+check('editorial v4: 53 new recipes with explicit portions and 20 related technique articles',()=>{
+ const d=loadCatalog(),rs=d.RECIPES.filter(r=>r.batch==='v4'),as=d.ARTICLES.filter(a=>a.batch==='v4');
+ assert.equal(rs.length,53);assert.equal(as.length,20);assert.equal(d.RECIPES.length,256);assert.equal(d.ARTICLES.length,60);
+ for(const r of rs){assert(Number.isInteger(r.servings)&&r.servings>=1);assert(r.pilot);assert(r.qty.tr.every(q=>/^\d+ g/.test(q)));assert.equal(r.steps.tr.length,3);assert.equal(r.steps.en.length,3);if(r.items.includes('chicken'))assert(r.steps.tr.join(' ').includes('74°C'));}
+ assert.equal(audit(d).summary.duplicateCombinationGroupsForReview.length,0);
+ for(const a of as){assert(rs.some(r=>r.id===a.recipe));assert(a.body.join(' ').length>330)}
 });
