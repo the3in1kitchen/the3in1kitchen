@@ -6,7 +6,7 @@ const CLUB_DRAFT_KEY=KEY+'clubDraft';
 const clubState={feed:null,challenges:null,feedError:false,challengeError:false,busy:false,requested:false};
 let clubPhoto='',clubPhotoBusy=false,clubSearchOrigin='home';
 const clubRecipeDetail=detail,clubOldResults=results,clubLegacyRender=render,clubLocalProfile=profile;
-TXT.tr.explore='Akış';TXT.tr.homeLabel='Akış';
+TXT.tr.explore='Ana sayfa';TXT.tr.homeLabel='Ana sayfa';
 TXT.tr.siteDesc='Üç malzeme seç, tarifini bul. Mutfak günlüğü ve haftalık meydan okumalarla sosyal mutfak kulübüne katıl.';
 const clubDate=value=>{const d=new Date(value);return Number.isFinite(d.valueOf())?new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeZone:'Europe/Istanbul'}).format(d):''};
 const clubText=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
@@ -47,7 +47,7 @@ function updateClubSections(){
 const clubNav=(route,text,cls='secondary')=>'<button type="button" class="'+cls+'" data-go="'+route+'">'+text+'</button>';
 function clubChallengeCard(c){
   const now=Date.now(),future=Date.parse(c.opens_at)>now,closed=Date.parse(c.closes_at)<=now;
-  return '<article class="club-challenge"><div class="club-challenge-copy"><span class="club-pill">'+icon('award')+' '+(future?'Sıradaki meydan okuma':closed?'Geçmiş meydan okuma':'Haftanın meydan okuması')+'</span><h2>'+esc(c.title)+'</h2><p>'+esc(c.description)+'</p><div class="club-challenge-date">'+icon('calendar')+' '+esc(clubDate(c.opens_at))+' – '+esc(clubDate(c.closes_at))+'</div><p class="club-small">Katılım ve oylama, paylaşım testleri tamamlanınca açılacak.</p></div><img src="./food-2.webp" alt="Muzlu yulaf pankek sunumu; editoryal ilham görseli"></article>';
+  return '<article class="club-challenge"><div class="club-challenge-copy"><span class="club-pill">'+icon('award')+' '+(future?'Planlanan tema':closed?'Geçmiş tema':'Planlanan tema')+'</span><h2>'+esc(c.title)+'</h2><p>'+esc(c.description)+'</p><div class="club-challenge-date">'+icon('calendar')+' '+esc(clubDate(c.opens_at))+' – '+esc(clubDate(c.closes_at))+'</div><p class="club-small">Katılım ve oylama henüz açık değil. Başlangıç duyurusu ayrıca yapılacak.</p></div><img src="./food-2.webp" alt="Muzlu yulaf pankek sunumu; editoryal ilham görseli"></article>';
 }
 function clubChallenge(){
   if(clubState.challengeError&&!clubState.challenges)return '<section class="club-empty"><h3>Meydan okuma yüklenemedi</h3><p>Bağlantını kontrol edip tekrar dene.</p><button class="secondary" data-club-refresh>Yenile</button></section>';
@@ -63,11 +63,16 @@ function clubPost(p){
 function clubFeed(){
   if(clubState.feedError&&!clubState.feed)return '<section class="club-empty"><h3>Akışa bağlanılamadı</h3><p>Tarif keşfi ve cihazındaki taslaklar çalışmaya devam eder.</p><button type="button" class="secondary" data-club-refresh>Tekrar dene</button></section>';
   if(!clubState.feed)return '<section class="club-empty" role="status">Mutfak günlüğü yükleniyor…</section>';
-  if(!clubState.feed.length)return '<section class="club-empty club-welcome"><div class="club-empty-icon">'+icon('chef')+'</div><h3>İlk tabak seninki olabilir.</h3><p>Henüz yayımlanmış gönderi yok. Fotoğrafını ve üç malzemeni hazırla; paylaşım açıldığında topluluğa ilham ver.</p>'+clubNav('compose','Gönderi taslağı oluştur','primary')+'</section>';
+  if(!clubState.feed.length)return '<section class="club-empty club-welcome"><div class="club-empty-icon">'+icon('chef')+'</div><h3>İlk tabak seninki olabilir.</h3><p>Henüz yayımlanmış gönderi yok. Dilersen fotoğrafını ve üç malzemeni cihazında taslak olarak hazırla. Henüz herkese açık paylaşım yapılamıyor.</p>'+clubNav('compose','Gönderi taslağı oluştur','primary')+'</section>';
   return '<div class="club-posts">'+clubState.feed.map(clubPost).join('')+'</div>';
 }
 function clubHome(){
-  return '<section class="club-intro"><div><h1>3 Malzeme, <em>Sınırsız İlham.</em></h1><p>Mutfağını paylaş, başkalarından ilham al.</p></div>'+clubNav('compose',icon('plus')+' Taslak hazırla','primary')+'</section><section class="club-home-search" aria-label="Üç malzeme ile tarif bul">'+searchForm()+'</section><div class="club-layout"><div class="club-main"><div id="club-challenge-content">'+clubChallenge()+'</div><div class="club-section-head"><div><h2>Mutfak günlüğü</h2><p>Topluluğun gerçek tabakları ve fikirleri.</p></div><button class="club-refresh" type="button" data-club-refresh aria-label="Akışı yenile">'+icon('shuffle')+'</button></div><div id="club-feed-content">'+clubFeed()+'</div></div><aside class="club-aside"><section class="club-side"><h2>Dolabımı kurtar</h2><p>Üç malzeme seç; bir soru ya da kendi tabağınla yaratıcı fikrini kayıt et.</p>'+clubNav('compose','Taslak hazırla','secondary')+'</section><section class="club-side"><h2>Tarif ilhamı</h2><a href="#recipe/domatesli-peynirli-yumurta" class="club-recipe-pick"><img src="./food-1.webp" alt="Domatesli peynirli yumurta, örnek sunum"><span><strong>Domatesli peynirli yumurta</strong><small>12 dakika · 3 malzeme<br>Editörün seçimi</small></span></a>'+clubNav('discover',RECIPES.length+' tarifi keşfet','secondary')+'<a class="secondary club-article-link" href="./mutfak-defteri/">'+ARTICLES.length+' mutfak makalesi</a></section><section class="club-side"><h2>Mutfak kimliğin</h2><p>Takma adın, favorilerin ve kendi denemelerin için profil alanın.</p>'+clubNav('profile','Profilime git','secondary')+'</section></aside></div>';
+  const picks=['domatesli-peynirli-yumurta','muzlu-yulaf-pankek','feslegenli-peynirli-makarna'].map(id=>RECIPES.find(r=>r.id===id)).filter(Boolean);
+  return '<section class="club-intro home-intro"><div><h1>3 Malzeme, <em>Sınırsız İlham.</em></h1><p>Elindeki malzemelerle bugün ne pişireceğini keşfet.</p></div><div class="home-intro-count"><strong>'+RECIPES.length+'</strong> tarif <span aria-hidden="true">·</span> <strong>'+ARTICLES.length+'</strong> makale</div></section>'+
+  '<section class="club-home-search" aria-label="Üç malzeme ile tarif bul">'+searchForm()+'</section>'+
+  '<section class="home-picks"><div class="section-head"><div><h2>Bugün ne pişirelim?</h2><p>Editörün seçimi · temsili yemek görselleri</p></div>'+clubNav('discover',RECIPES.length+' tarifi keşfet','secondary')+'</div>'+grid(picks)+'</section>'+
+  articleTeaser()+'<p class="home-archive-link"><a href="./mutfak-defteri/">'+ARTICLES.length+' mutfak makalesi</a></p>'+
+  '<section class="home-community"><div class="club-section-head"><div><h2>Mutfak günlüğü</h2><p>Topluluğun gerçek tabakları ve fikirleri. Paylaşım testleri sürüyor.</p></div><button class="club-refresh" type="button" data-club-refresh aria-label="Akışı yenile">'+icon('shuffle')+'</button></div><div id="club-feed-content">'+clubFeed()+'</div><div class="home-challenge-teaser"><div><h3>Haftanın meydan okuması</h3><p>Yeni temayı keşfet. Katılım ve oylama henüz açık değil.</p></div>'+clubNav('challenge','Meydan okumayı gör','secondary')+'</div></section>';
 }
 function clubDiscover(){
   const filtered=RECIPES.filter(r=>(category==='all'||r.cat===category)&&dietOK(r)).sort((a,b)=>Number(favorites.has(b.id))-Number(favorites.has(a.id)));

@@ -133,3 +133,17 @@ check('all catalog entries have approximate calorie data',()=>{assert.equal(s.ru
 check('calorie thresholds combine with dietary and cuisine filters',()=>{s.run("kcalTarget=400;kcalMode='max';cuisine='all';diet.clear();excluded.clear()");assert(s.run('RECIPES.filter(dietOK).length')>0);assert(s.run('RECIPES.filter(dietOK).every(r=>recipeKcal(r)/basePortions(r)<=400)'));s.run("kcalMode='min'");assert(s.run('RECIPES.filter(dietOK).every(r=>recipeKcal(r)/basePortions(r)>=400)'));s.run("kcalMode='near';cuisine=origins.it");assert(s.run('RECIPES.filter(dietOK).every(r=>r.origin===origins.it&&Math.abs(recipeKcal(r)/basePortions(r)-400)<=60)'));s.run("kcalTarget=null;cuisine='all'")});
 check('portion scaling works for one, two, four, six and custom counts',()=>{s.run("lang='tr';people=4");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),1)"),'200 g');s.run("people=6");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),0)"),'12 adet');s.run("people=1");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),1)"),'50 g');s.run("people=12");assert.equal(s.run("scaledQuantity(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'),0)"),'24 adet');s.run("people=1");});
 check('search form and recipe details expose serving controls, cuisine and kcal',()=>{s.location.hash='#home';s.render();assert(s.html().includes('data-people'));assert(s.html().includes('search-cuisine'));assert(s.html().includes('data-kcal-target'));s.location.hash='#recipe/domatesli-peynirli-yumurta';s.render();assert(s.html().includes('data-base-portions'));assert(s.html().includes('330 kcal'));});
+check('strict is default and pantry mode only considers explicitly agreed pantry ingredients',()=>{
+ s.run("cuisine='all';kcalTarget=null;diet.clear();excluded.clear();pantryMode=false;query=['patates','','']");
+ let x=s.run("matching().find(x=>x.r.id==='firinda-citir-patates')");assert.equal(x.missing.length,2);assert.equal(x.pantryUsed.length,0);
+ s.run('pantryMode=true');x=s.run("matching().find(x=>x.r.id==='firinda-citir-patates')");assert.equal(x.missing.length,0);assert.deepEqual(Array.from(x.pantryUsed).sort(),['oil','salt']);
+ assert(!s.run("pantryIDs.has('pepper')"));assert(s.run("matching().every(x=>x.hits>0)"));
+ s.run("excluded.add('oil')");assert(!s.run("matching().some(x=>x.r.id==='firinda-citir-patates')"));s.run("excluded.clear();pantryMode=false");
+});
+check('pantry mode does not falsely complete unrelated recipes',()=>{
+ s.run("query=['unknown ingredient','',''];pantryMode=true;diet.clear();excluded.clear();cuisine='all'");
+ assert(s.run("matching().every(x=>x.hits===0&&x.missing.length===3&&x.pantryUsed.length===0)"));s.run('pantryMode=false');
+});
+check('portion buttons and pantry explain the rules without requiring a user account',()=>{
+ s.location.hash='#home';s.render();assert(s.html().includes('data-pantry-mode'));assert(s.html().includes('data-portion-delta="1"'));assert(s.html().includes('Kaç kişilik?'));assert(s.html().includes('3 malzeme + kilerim'));
+});
