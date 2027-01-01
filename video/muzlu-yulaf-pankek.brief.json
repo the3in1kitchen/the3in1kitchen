@@ -1,0 +1,70 @@
+{
+  "recipeId": "muzlu-yulaf-pankek",
+  "recipeFingerprint": "8a01d6b525ccebd3b5c925c842910255720486ed0c4e0664290826e5619dbcb7",
+  "state": "awaiting_video_provider",
+  "format": {
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "targetSeconds": 32
+  },
+  "titleTR": "Muzlu yulaf pankek",
+  "titleEN": "Banana oat pancakes",
+  "ingredients": [
+    {
+      "id": "banana",
+      "tr": "Muz",
+      "en": "Banana",
+      "amountTR": "1 olgun",
+      "amountEN": "1 ripe"
+    },
+    {
+      "id": "oats",
+      "tr": "Yulaf",
+      "en": "Oats",
+      "amountTR": "40 g",
+      "amountEN": "40 g"
+    },
+    {
+      "id": "egg",
+      "tr": "Yumurta",
+      "en": "Egg",
+      "amountTR": "1 adet",
+      "amountEN": "1"
+    }
+  ],
+  "actualRecipeMinutes": 15,
+  "shots": [
+    {
+      "durationSeconds": 4,
+      "action": "Establish exact three ingredients on a clean counter. Use moving hands; no extra food, garnish, spices or oil unless specified."
+    },
+    {
+      "durationSeconds": 8,
+      "action": "Mash banana and mix with oats and egg.",
+      "captionTR": "Muzu ez, yulaf ve yumurtayı iyice karıştır.",
+      "captionEN": "Mash banana and mix with oats and egg."
+    },
+    {
+      "durationSeconds": 8,
+      "action": "Drop small portions onto a non-stick pan.",
+      "captionTR": "Yapışmaz tavaya küçük porsiyonlar halinde dök.",
+      "captionEN": "Drop small portions onto a non-stick pan."
+    },
+    {
+      "durationSeconds": 8,
+      "action": "Cook on both sides over medium-low heat until fully set throughout.",
+      "captionTR": "Orta-kısık ateşte iki tarafını da içi tamamen pişene kadar kızart.",
+      "captionEN": "Cook on both sides over medium-low heat until fully set throughout."
+    },
+    {
+      "durationSeconds": 4,
+      "action": "Show the actual finished dish from this same preparation; motion such as a real cut, lift, or serving movement. No additional toppings."
+    }
+  ],
+  "providerPrompt": "Photorealistic realistic moving cooking demonstration, vertical 9:16. Consistent same countertop, hands, cookware, food and proportions across all shots. Each action must visibly happen in time; no static image zoom, slideshow or template animation. No extra ingredients. Process water only where recipe explicitly uses it. Show safe food handling and fully cooked result whenever required. Never substitute ingredients or make unsafe shortcuts. Follow recipe measurements, steps and time. Represent long cooking with an explicit edit and accurate on-screen time; do not imply a 30-second cooking time. No baked-in text or logos; captions added in post. No generated or existing music unless rights are cleared.\nIngredients: 1 ripe Banana; 40 g Oats; 1 Egg\nMash banana and mix with oats and egg.\nDrop small portions onto a non-stick pan.\nCook on both sides over medium-low heat until fully set throughout.",
+  "disclosureTR": "Yapay zekâ ile oluşturulmuş temsili pişirme videosu. Fiziksel mutfak denemesi doğrulanmadı.",
+  "disclosureEN": "AI-generated illustrative cooking video. Physical kitchen testing has not been verified.",
+  "recipeURL": "https://the3in1kitchen.com/tarif/muzlu-yulaf-pankek.html"
+}

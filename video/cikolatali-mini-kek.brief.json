@@ -1,0 +1,70 @@
+{
+  "recipeId": "cikolatali-mini-kek",
+  "recipeFingerprint": "bb5d5543a3cc2868204e61528851e0c4f65946258f0a15d1356fdd34ae20a715",
+  "state": "awaiting_video_provider",
+  "format": {
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "targetSeconds": 32
+  },
+  "titleTR": "Çikolatalı mini kek",
+  "titleEN": "Mini chocolate cake",
+  "ingredients": [
+    {
+      "id": "egg",
+      "tr": "Yumurta",
+      "en": "Egg",
+      "amountTR": "2 adet",
+      "amountEN": "2"
+    },
+    {
+      "id": "chocolate",
+      "tr": "Çikolata",
+      "en": "Chocolate",
+      "amountTR": "100 g",
+      "amountEN": "100 g"
+    },
+    {
+      "id": "flour",
+      "tr": "Un",
+      "en": "Flour",
+      "amountTR": "30 g",
+      "amountEN": "30 g"
+    }
+  ],
+  "actualRecipeMinutes": 25,
+  "shots": [
+    {
+      "durationSeconds": 4,
+      "action": "Establish exact three ingredients on a clean counter. Use moving hands; no extra food, garnish, spices or oil unless specified."
+    },
+    {
+      "durationSeconds": 8,
+      "action": "Melt chocolate over a water bath and let it cool slightly.",
+      "captionTR": "Çikolatayı benmari usulü erit ve biraz ılıt.",
+      "captionEN": "Melt chocolate over a water bath and let it cool slightly."
+    },
+    {
+      "durationSeconds": 8,
+      "action": "Whisk eggs, then fold in chocolate and sifted flour.",
+      "captionTR": "Yumurtaları çırp, çikolatayı ve elenmiş unu ekle.",
+      "captionEN": "Whisk eggs, then fold in chocolate and sifted flour."
+    },
+    {
+      "durationSeconds": 8,
+      "action": "Divide into small silicone moulds and bake at 175°C (350°F) for 15–18 minutes, until the centres are set.",
+      "captionTR": "Karışımı küçük silikon kalıplara böl; 175°C fırında yaklaşık 15–18 dakika, ortası pişene kadar pişir.",
+      "captionEN": "Divide into small silicone moulds and bake at 175°C (350°F) for 15–18 minutes, until the centres are set."
+    },
+    {
+      "durationSeconds": 4,
+      "action": "Show the actual finished dish from this same preparation; motion such as a real cut, lift, or serving movement. No additional toppings."
+    }
+  ],
+  "providerPrompt": "Photorealistic realistic moving cooking demonstration, vertical 9:16. Consistent same countertop, hands, cookware, food and proportions across all shots. Each action must visibly happen in time; no static image zoom, slideshow or template animation. No extra ingredients. Process water only where recipe explicitly uses it. Show safe food handling and fully cooked result whenever required. Never substitute ingredients or make unsafe shortcuts. Follow recipe measurements, steps and time. Represent long cooking with an explicit edit and accurate on-screen time; do not imply a 30-second cooking time. No baked-in text or logos; captions added in post. No generated or existing music unless rights are cleared.\nIngredients: 2 Egg; 100 g Chocolate; 30 g Flour\nMelt chocolate over a water bath and let it cool slightly.\nWhisk eggs, then fold in chocolate and sifted flour.\nDivide into small silicone moulds and bake at 175°C (350°F) for 15–18 minutes, until the centres are set.",
+  "disclosureTR": "Yapay zekâ ile oluşturulmuş temsili pişirme videosu. Fiziksel mutfak denemesi doğrulanmadı.",
+  "disclosureEN": "AI-generated illustrative cooking video. Physical kitchen testing has not been verified.",
+  "recipeURL": "https://the3in1kitchen.com/tarif/cikolatali-mini-kek.html"
+}
