@@ -11,6 +11,6 @@ for(const p of pages){
 assert(fs.readFileSync('gizlilik/index.html','utf8').includes('Oğuz Ersin'));
 assert(fs.readFileSync('gizlilik/index.html','utf8').includes('the3in1kitchen@gmail.com'));
 assert(auth.includes('Gizlilik ve kişisel veri açıklamasını'));assert(auth.includes('reklam veya pazarlama izni değildir'));
-assert(root.includes('community.js?v=22'));assert(sw.includes('community.js?v=22'));assert(fs.readFileSync('gizlilik/index.html','utf8').includes('yayın öncesi moderasyon'));
+assert(root.includes('community.js?v=26'));assert(sw.includes('community.js?v=26'));assert(fs.readFileSync('gizlilik/index.html','utf8').includes('yayın öncesi moderasyon'));
 assert(root.includes('frame-src \'none\''));
 console.log('PASS all four trust pages, public owner identity, support links, no trackers/iframes, signup disclosure, moderated text community disclosed');
