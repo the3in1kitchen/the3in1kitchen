@@ -182,3 +182,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .community-moderator h3,.community-live h3{margin:18px 0 6px}.community-answers{margin-top:12px;border-top:1px solid var(--line,#dedbd2);padding:10px 0}.community-answers summary,.local-draft summary{cursor:pointer;font-weight:700;padding:8px 0}
 .community-answer-content{margin-top:12px}.local-draft .club-compose{margin:0;padding:0}.community-live .account-link-row{gap:8px;flex-wrap:wrap}.community-live button,.community-moderator button,.community-answer-content button{min-height:44px}
 @media(max-width:440px){.community-live .club-form-grid.ingredients{grid-template-columns:1fr}.community-moderator{padding:12px}.community-record{padding:10px}}
+
+/* Appreciations on approved community answers, actual server counts. */
+.community-reaction-row{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.community-reaction-row .community-reaction,.community-reaction-count{font-size:.85rem;min-height:40px;padding:8px 10px;display:inline-flex;align-items:center;gap:5px;border-radius:12px}
+.community-reaction-row .community-reaction[aria-pressed="true"]{border-color:#35684d;background:#e6f2e8;color:#25583c}
+.community-reaction-count{background:#f4f0e8;color:#36443b}
