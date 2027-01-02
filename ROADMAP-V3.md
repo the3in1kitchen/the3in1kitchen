@@ -142,3 +142,8 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - İngilizce, İspanyolca ve Brezilya Portekizcesi arşivlerinde tariften geri dönünce uygulanan filtreler, henüz gönderilmemiş seçimler ve seçilen kartın konumu korunur. Klavye odağı karta döner. Filtreler yalnızca ilgili tarayıcı geçmişi girdisindedir. URL, hesap ve sunucu kayıtları değişmez.
 - JavaScript çalışmadığında filtre formu gizli kalır. Doğrudan tarif bağlantıları ve dil menüsü kullanılabilir.
 - Yerel Chromium testi: 320 ve 1280 piksel, üç dilde seçim, üç malzeme, tekrarlı seçim, sıfırlama, geri dönüş ve betiksiz gezinme. Tarif sayıları ve site haritası değişmez.
+
+## V47 — Tarif adı ve malzeme araması
+- İngilizce, İspanyolca ve Brezilya Portekizcesi arşivlerinde tarif başlığı ve malzemeler birlikte aranabilir. Büyük/küçük harf, aksan ve sözcük sırası sonucu değiştirmez. Seçilen malzemeler ve mutfak filtresi metin aramasıyla birlikte uygulanır.
+- Sorgu adres çubuğuna eklenmez. Arama yalnızca tarayıcıdaki kartlarda çalışır. Tariften geri dönüldüğünde son uygulanan filtreler ve gönderilmemiş alan değişiklikleri ayrı ayrı geri gelir.
+- Klavyeyle arama sonrasında odak sonuç sayısına gider. Dil sayfaları ve tarif sayısı değişmedi.

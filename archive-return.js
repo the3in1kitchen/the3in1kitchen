@@ -4,9 +4,9 @@ window.bindRecipeReturn = function bindRecipeReturn(form, fields, cards, apply) 
   const read = () => fields.map(field => field.value);
   const write = values => fields.forEach((field, i) => {
     field.value = values[i];
-    if (field.selectedIndex < 0) field.selectedIndex = 0;
+    if (field.options && field.selectedIndex < 0) field.selectedIndex = 0;
   });
-  const defaults = fields.map(field => field.options[0].value);
+  const defaults = fields.map(field => field.options ? field.options[0].value : field.defaultValue);
   let applied = defaults;
   form.addEventListener('submit', () => { applied = read(); });
   form.addEventListener('reset', () => { applied = defaults; });

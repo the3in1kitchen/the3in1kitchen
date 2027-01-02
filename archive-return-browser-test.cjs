@@ -60,6 +60,32 @@ const assert = require('node:assert/strict');
         await page.waitForFunction(n => document.querySelectorAll('.en-recipe-link:not([hidden])').length===n,n);
         await roundTrip();
         assert.deepEqual(await choices(),['','','','']);
+        const query = page.locator('#archive-term');
+        const [term, id] = path.startsWith('/es') ? ['AVENA, platano','banana'] :
+          path.startsWith('/pt') ? ['CANELA maca','apple'] : ['CINNAMON, apple','apple'];
+        assert(await query.isVisible());
+        assert(await query.evaluate(el => el.labels.length === 1 && el.getBoundingClientRect().height >= 44));
+        await query.fill(term);
+        await query.press('Enter');
+        assert(await page.locator('.en-filter [role=status]').evaluate(el =>
+          el === document.activeElement && el.getBoundingClientRect().bottom <= innerHeight));
+        const textHits = await hrefs();
+        assert(textHits.length > 0 && textHits.length < n);
+        await fields.first().selectOption(id);
+        await submit.click();
+        assert(await results.count() > 0);
+        assert(await results.evaluateAll((nodes,key)=>nodes.every(node=>node.dataset.ingredients.split(' ').includes(key)),id));
+        await query.fill('unsent');
+        await roundTrip();
+        assert.equal(await query.inputValue(),'unsent');
+        await submit.click();
+        assert.equal(await results.count(),0);
+        assert.equal(page.url(),address);
+        await reset.click();
+        await page.waitForFunction(n => document.querySelectorAll('.en-recipe-link:not([hidden])').length===n,n);
+        assert.equal(await query.inputValue(),'');
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        console.log('PASS localized query, accents, conjunction, clearing, unsent edits',path,width);
         assert.deepEqual(errors,[]);
         console.log('PASS filter, draft, three ingredients, back focus, scroll, reset',path,width);
       }
