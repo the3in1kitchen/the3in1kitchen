@@ -45,6 +45,31 @@
   }
  });
  form.addEventListener('reset',()=>setTimeout(()=>{apply();term.focus()}));
- window.addEventListener('pageshow',apply);
+ // Scope return state to this history entry. Keep search text out of URLs.
+ document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  const link=e.target.closest?.(recipe?'.listing>a':'.journal-list>a');
+  if(!link||link.target||link.hidden)return;
+  const archiveReturn={kind:form.dataset.archive,term:term.value,topic:topic.value,
+   limit:limit?.value,href:link.href,top:link.getBoundingClientRect().top};
+  try{history.replaceState({...history.state,archiveReturn},'')}catch{/* Native back navigation still works. */}
+ });
+ window.addEventListener('pageshow',()=>{
+  const {archiveReturn:saved,...rest}=history.state||{};
+  if(!saved||saved.kind!==form.dataset.archive){apply();return}
+  try{history.replaceState(rest,'')}catch{}
+  // Browser form and scroll restoration can run after pageshow.
+  setTimeout(()=>{
+   term.value=saved.term;
+   topic.value=saved.topic;
+   if(limit)limit.value=saved.limit;
+   apply();
+   const card=groups.flatMap(g=>g.cards).find(c=>c.link.href===saved.href&&!c.link.hidden);
+   if(!card)return;
+   card.link.focus({preventScroll:true});
+   const top=saved.top>=0&&saved.top<innerHeight?saved.top:innerHeight/3;
+   window.scrollBy({top:card.link.getBoundingClientRect().top-top,behavior:'instant'});
+  },0);
+ });
  form.hidden=false;apply();
 })();
