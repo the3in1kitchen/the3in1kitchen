@@ -20,7 +20,7 @@ for(const [lang,href,kind] of [...Object.entries(destinations).map(([l,h])=>[l,h
 }
 for(const lang of ['en','pt','es']){
  const page=fs.readFileSync(destinations[lang].slice(1)+'index.html','utf8');
- const cards=[...page.matchAll(/data-cuisine-group="([^"]*)" href="([^"]+)"/g)];
+ const cards=[...page.matchAll(/data-cuisine-group="([^"]*)" data-category="([^"]+)" data-minutes="(\d+)" href="([^"]+)"/g)];
  assert.equal(cards.length,lang==='en'?RECIPES.length:Object.keys(data).length);
  for(const group of ['group-turkiye','group-asia']){
   const expected=group==='group-turkiye'?r=>r.origin.startsWith('Türkiye'):r=>['Doğu Asya esintisi','Hindistan esintisi','Japonya esintisi','Kore esintisi','Tayland esintisi','Asya mutfağı esintisi'].includes(r.origin);
@@ -28,5 +28,9 @@ for(const lang of ['en','pt','es']){
   assert.equal(cards.filter(c=>c[1]===group).length,count);
   assert.equal(page.includes('value="'+group+'"'),count>0);
  }
- console.log('PASS actual cuisine group metadata',lang);
+ for(const card of cards){
+  const r=RECIPES.find(x=>card[4]===destinations[lang]+x.id+'.html');
+  assert(r&&card[2]===r.cat&&Number(card[3])===r.min,card[4]);
+ }
+ console.log('PASS actual cuisine, category and duration metadata',lang);
 }

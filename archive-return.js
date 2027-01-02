@@ -38,6 +38,10 @@ window.bindRecipeReturn = function bindRecipeReturn(form, fields, cards, apply) 
       apply();
       // Editing a select without submitting must not change the result set.
       write(saved.draft);
+      for(const field of fields){
+        const extra=field.closest?.('.archive-advanced');
+        if(extra&&field.value)extra.open=true;
+      }
       const card = cards.find(link => link.getAttribute('href') === saved.href && !link.hidden);
       if (!card) return;
       card.focus({preventScroll: true});

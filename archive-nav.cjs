@@ -26,7 +26,7 @@ function withArchiveNavigation(html,lang,kind='recipe'){
  let count=0;
  const out=html.replace(/<header>.*?<\/header>/s,()=>{count++;return archiveHeader(lang,kind)});
  if(count!==1)throw Error('Archive header missing for '+lang);
- const queryStyle=lang==='tr'?'':'<link rel="stylesheet" href="/archive-text.css?v=47">';
+ const queryStyle=lang==='tr'?'':'<link rel="stylesheet" href="/archive-text.css?v=52">';
  return out.replace('</head>',queryStyle+'<link rel="stylesheet" href="/archive-nav.css?v=44"><script defer src="/archive-nav.js?v=44"></script></head>');
 }
 module.exports={destinations,names,archiveHeader,withArchiveNavigation};

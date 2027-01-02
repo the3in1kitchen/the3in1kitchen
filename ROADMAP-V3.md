@@ -169,3 +169,8 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - Sekiz mevcut tarifin ES/PT çevirisi eklendi: domatesli pırasa bulguru, tahin soslu karnabahar dilimleri, beyaz peynirli cevizli bal kabağı, sarımsaklı yoğurtlu patlıcan, mangolu Hindistan cevizi sütlü yulaf, zencefilli portakallı havuç, portakal ceviz pancar salatası ve yoğurtlu ton balıklı sandviç.
 - 320 özgün tarif ve 90 makale korunur. ES/PT koleksiyonlarının her biri 88 tarif, toplam 816 tarif dil sayfası ve 916 sitemap adresi. 800 tarif dil sayfasında yaklaşık enerji bilgisi bulunur.
 - Miktarlar, birimler, hazırlama adımları, kaynak tarifteki sayısal süre/sıcaklıklar, alerjenler, canonical ve karşılıklı hreflang doğrulandı. İlave profesyonel dil incelemesi, fiziksel mutfak testi veya görsel üretim yapılmış sayılmaz.
+
+## V52 — Dil arşivlerinde kategori ve süre filtreleri
+- İngilizce, İspanyolca ve Brezilya Portekizcesi tarif arşivlerinde kategori ve tahmini azami hazırlama süresi, mevcut metin, malzeme ve mutfak seçimleriyle birlikte uygulanır. Filtreler dar ekranda yer kazanmak için açılır bölümde gösterilir; seçili ek filtrelerin sayısı başlıkta bulunur.
+- Kategori ve süre doğrudan katalogdaki kaynak tarif verilerinden alınır. Seçeneği bulunmayan kategoriler gösterilmez. Tariften geri dönüşte uygulanan ve henüz uygulanmayan filtreler, odak ve kaydırma konumu korunur. JavaScript kapalıyken doğrudan tarif bağlantıları kullanılabilir.
+- 320 ve 1280 pikselde üç dilin arşivleri yerel Chromium ile kontrol edildi. 320 özgün tarif, 90 makale, 916 sitemap URL değişmedi. Canlı dağıtım yapılmadı.

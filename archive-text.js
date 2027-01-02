@@ -21,3 +21,16 @@ window.recipeTextFilter = function recipeTextFilter(input, cards) {
     return card => terms.every(word => index.get(card).includes(word));
   };
 };
+
+
+// Optional archive filters. All metadata is generated from the existing recipe catalog.
+window.recipeAdvancedFilter = function recipeAdvancedFilter([category, duration]) {
+  const countLabel = category.closest('details').querySelector('[data-active-filters]');
+  return () => {
+    const active = Number(!!category.value) + Number(!!duration.value);
+    countLabel.hidden = !active;
+    countLabel.textContent = active ? ' (' + active + ')' : '';
+    return card => (!category.value || card.dataset.category === category.value) &&
+      (!duration.value || Number(card.dataset.minutes) <= Number(duration.value));
+  };
+};
