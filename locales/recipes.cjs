@@ -154,6 +154,7 @@ rows.push(
 );
 
 rows.push(...require('./v45-recipes.cjs'));
+rows.push(...require('./v51-recipes.cjs'));
 if(new Set(rows.map(row=>row[0])).size!==rows.length)throw Error('Duplicate localized recipe ID');
 const data=Object.fromEntries(rows.map(([id,et,eq,es,pt,pq,ps])=>[id,{es:{title:et,qty:eq.split('|'),steps:es.split('|')},pt:{title:pt,qty:pq.split('|'),steps:ps.split('|')}}]));
 const names={egg:['Huevo','Ovo'],cheese:['Queso','Queijo'],tomato:['Tomate','Tomate'],banana:['Plátano','Banana'],oats:['Avena','Aveia'],chocolate:['Chocolate','Chocolate'],flour:['Harina','Farinha de trigo'],pasta:['Pasta','Macarrão'],basil:['Albahaca','Manjericão'],potato:['Patata','Batata'],oil:['Aceite de oliva','Azeite'],salt:['Sal','Sal'],yogurt:['Yogur','Iogurte'],honey:['Miel','Mel'],apple:['Manzana','Maçã'],cinnamon:['Canela','Canela'],peanutbutter:['Crema de cacahuete','Pasta de amendoim'],avocado:['Aguacate','Abacate'],bread:['Pan','Pão'],lemon:['Limón','Limão'],cucumber:['Pepino','Pepino'],chickpea:['Garbanzos','Grão-de-bico'],carrot:['Zanahoria','Cenoura'],zucchini:['Calabacín','Abobrinha'],mushroom:['Champiñones','Cogumelos'],butter:['Mantequilla','Manteiga'],spinach:['Espinacas','Espinafre'],strawberry:['Fresas','Morangos'],milk:['Leche','Leite'],dates:['Dátiles','Tâmaras'],cocoa:['Cacao','Cacau'],walnut:['Nueces','Nozes'],tahini:['Tahini','Tahine'],lentil:['Lentejas','Lentilha'],onion:['Cebolla','Cebola'],corn:['Maíz','Milho'],pepper:['Pimiento','Pimentão']};

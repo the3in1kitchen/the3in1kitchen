@@ -15,7 +15,7 @@ const assert = require('node:assert/strict');
         const path = '.' + u.pathname + (u.pathname.endsWith('/') ? 'index.html' : '');
         return u.hostname === 'localhost' && fs.existsSync(path) ? route.fulfill({path}) : route.abort();
       });
-      for (const [path,n] of [['/en/recipes/',320],['/es/recetas/',80],['/pt/receitas/',80]]) {
+      for (const [path,n] of [['/en/recipes/',320],['/es/recetas/',88],['/pt/receitas/',88]]) {
         const address = 'https://localhost' + path;
         await page.goto(address);
         const fields = page.locator('.en-fields select');
@@ -97,7 +97,7 @@ const assert = require('node:assert/strict');
       const path = '.' + u.pathname + (u.pathname.endsWith('/') ? 'index.html' : '');
       return u.hostname === 'localhost' && fs.existsSync(path) ? route.fulfill({path}) : route.abort();
     });
-    for (const [path,n] of [['/en/recipes/',320],['/es/recetas/',80],['/pt/receitas/',80]]) {
+    for (const [path,n] of [['/en/recipes/',320],['/es/recetas/',88],['/pt/receitas/',88]]) {
       await noJS.goto('https://localhost' + path);
       assert(await noJS.locator('form.en-filter').isHidden());
       assert.equal(await noJS.locator('a.en-recipe-link:visible').count(),n);

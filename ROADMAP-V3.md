@@ -164,3 +164,8 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - Dört dilde tarif ve arşivler ile Türkçe makale ve makale arşivinin 11 ekran genişliğinde yerleşimi ve bağlantı alanları kontrol edilir.
 - Tüm yerel testlerin tek komutla çalışması için `node run-tests.cjs` eklendi. Yalnızca Node testleri için `node run-tests.cjs --unit`. Tam test için Playwright ve Chromium gerekir; mevcut Chromium yolu CHROMIUM_PATH ile belirtilebilir. Test sunucusu sadece yerel arayüzde çalışır.
 - Statik HTML sayfalarında aynı siteye ait bağlantı ve kaynak dosyalarının varlığı otomatik kontrol edilir. Canlı hesap ve topluluk verisine işlem yapılmaz.
+
+## V51 — İspanyolca ve Brezilya Portekizcesi: 88'er tarif
+- Sekiz mevcut tarifin ES/PT çevirisi eklendi: domatesli pırasa bulguru, tahin soslu karnabahar dilimleri, beyaz peynirli cevizli bal kabağı, sarımsaklı yoğurtlu patlıcan, mangolu Hindistan cevizi sütlü yulaf, zencefilli portakallı havuç, portakal ceviz pancar salatası ve yoğurtlu ton balıklı sandviç.
+- 320 özgün tarif ve 90 makale korunur. ES/PT koleksiyonlarının her biri 88 tarif, toplam 816 tarif dil sayfası ve 916 sitemap adresi. 800 tarif dil sayfasında yaklaşık enerji bilgisi bulunur.
+- Miktarlar, birimler, hazırlama adımları, kaynak tarifteki sayısal süre/sıcaklıklar, alerjenler, canonical ve karşılıklı hreflang doğrulandı. İlave profesyonel dil incelemesi, fiziksel mutfak testi veya görsel üretim yapılmış sayılmaz.

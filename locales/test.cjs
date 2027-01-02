@@ -7,12 +7,12 @@ const {data,names,allergen,dirs,url}=require('./recipes.cjs');
 const {strings}=require('./build.cjs');
 const get=p=>fs.readFileSync(p.replace(/^\//,''),'utf8'),check=(n,f)=>{f();console.log('PASS',n)},base='https://the3in1kitchen.com';
 check('exact translated selection, not extra recipes or fake full interface coverage',()=>{
- assert.equal(Object.keys(data).length,80);
+ assert.equal(Object.keys(data).length,88);
  for(const [i,lang] of ['es','pt'].entries()){
   const h=get(dirs[lang]+'index.html');
   assert(h.includes('<html lang="'+lang+'">'));
   assert(h.includes(strings[lang].scope));
-  assert.equal((h.match(/class="en-recipe-link"/g)||[]).length,80);
+  assert.equal((h.match(/class="en-recipe-link"/g)||[]).length,88);
   for(const [id,trans] of Object.entries(data)){
    const r=RECIPES.find(r=>r.id===id),d=trans[lang],page=get(url(lang,id));
    assert(r&&d.title&&d.qty.length===3&&d.steps.length===r.steps.en.length);
@@ -48,9 +48,9 @@ check('localized filters preserve exact matching, distinct ingredients, cuisine 
   fields.forEach(f=>f.value='');cuisine.value='';events.reset();assert(cards.every(c=>!c.hidden)&&!group.hidden);
  }
 });
-check('both selection indexes linked and included in sitemap with all 160 real pages',()=>{
+check('both selection indexes linked and included in sitemap with all 176 real pages',()=>{
  const h=get('index.html'),s=get('sitemap.xml');
- for(const lang of ['es','pt']){assert(h.includes('href=".'+dirs[lang]+'"'));const links=[...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>u.startsWith(base+dirs[lang]));assert.equal(links.length,81);assert.equal(new Set(links).size,81);for(const l of links)assert(fs.existsSync(l.slice(base.length+1)+(l.endsWith('/')?'index.html':'')));}
+ for(const lang of ['es','pt']){assert(h.includes('href=".'+dirs[lang]+'"'));const links=[...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(u=>u.startsWith(base+dirs[lang]));assert.equal(links.length,89);assert.equal(new Set(links).size,89);for(const l of links)assert(fs.existsSync(l.slice(base.length+1)+(l.endsWith('/')?'index.html':'')));}
 });
 check('all 12 new illustrated recipes are available in Spanish and Brazilian Portuguese',()=>{
  const rs=RECIPES.filter(r=>r.batch==='v6');assert.equal(rs.length,12);

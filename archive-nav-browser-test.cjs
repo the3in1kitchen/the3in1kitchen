@@ -44,7 +44,7 @@ async function intercept(page){
      assert.equal(await visible.count(),lang==='en'?11:10);
      assert(await visible.evaluateAll(nodes=>nodes.every(n=>n.dataset.cuisineGroup==='group-asia')));
 
-     await page.locator('.en-filter button[type=reset]').click();await page.waitForFunction(n=>document.querySelectorAll('.en-recipe-link:not([hidden])').length===n,lang==='en'?320:80,{timeout:5000});
+     await page.locator('.en-filter button[type=reset]').click();await page.waitForFunction(n=>document.querySelectorAll('.en-recipe-link:not([hidden])').length===n,lang==='en'?320:88,{timeout:5000});
     }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await toggle.click();assert(await pop.isVisible());
@@ -66,7 +66,7 @@ async function intercept(page){
   await nojs.goto('https://localhost/en/recipes/');
   await nojs.locator('.archive-language-trigger').click();
   await nojs.locator('.archive-language-popover a[lang=pt]').click();await nojs.waitForURL('https://localhost/pt/receitas/');
-  assert.equal(await nojs.locator('.en-recipe-link').count(),80);
+  assert.equal(await nojs.locator('.en-recipe-link').count(),88);
   console.log('PASS native menu and public recipe links without JavaScript');
   await nojs.close();
  }finally{await browser.close()}

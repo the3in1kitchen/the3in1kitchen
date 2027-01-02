@@ -1,14 +1,14 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {RECIPES}=require('./content-audit.cjs').loadCatalog();
-const rows=require('./locales/v45-recipes.cjs');
+const rows=[...require('./locales/v45-recipes.cjs'),...require('./locales/v51-recipes.cjs')];
 const {data,names,allergen,url}=require('./locales/recipes.cjs');
 const ctx=vm.createContext({});
 for(const f of ['recipes.js','catalog.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
 const sourceAllergenLabels=vm.runInContext('recipeAllergenLabels',ctx);
 const ids=rows.map(row=>row[0]);
-assert.equal(ids.length,32);assert.equal(new Set(ids).size,32);
-assert.equal(Object.keys(data).length,80);
+assert.equal(ids.length,40);assert.equal(new Set(ids).size,40);
+assert.equal(Object.keys(data).length,88);
 const numbers=s=>(s.replace(/½/g,'1/2').match(/\d+(?:[.,/]\d+)*/g)||[]).map(n=>n.replace(',','.'));
 const units={
  en:[[/\btbsp\b/,'tbsp'],[/\btsp\b/,'tsp'],[/\bml\b/,'ml'],[/\bg\b/,'g'],[/\bcloves?\b/,'clove'],[/\bsheets?\b/,'sheet'],[/\bleaves\b/,'leaf']],

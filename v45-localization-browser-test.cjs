@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict');
 const {data,url}=require('./locales/recipes.cjs');
-const recipes=['trabzon-kuymak','japonya-onigiri','tofu-hindistan-cevizi-kurkuma','tayland-mango-pirinc','patlican-tahin-sarimsak','karpuz-limon-nane'];
+const recipes=['trabzon-kuymak','japonya-onigiri','tofu-hindistan-cevizi-kurkuma','tayland-mango-pirinc','patlican-tahin-sarimsak','karpuz-limon-nane',...require('./locales/v51-recipes.cjs').map(row=>row[0])];
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
  try{
