@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync(f,'utf8');
-for(const [folder,kind,total,q,category] of [['tarif','recipe',312,'YOGURT','Atıştırmalık'],['mutfak-defteri','journal',86,'armut','Mutfak teknikleri']]){
+for(const [folder,kind,total,q,category] of [['tarif','recipe',320,'YOGURT','Atıştırmalık'],['mutfak-defteri','journal',90,'armut','Mutfak teknikleri']]){
  const html=read(folder+'/index.html');
  assert(html.includes('data-archive="'+kind+'"'));assert(html.includes('archive.js?v=36'));
  const groups=Array.from(html.matchAll(kind==='recipe'?/<section class="index-section"><h2>(.*?)<\/h2>(.*?)<\/section>/gs:/<div class="journal-list">()(.*?)<\/main>/gs),([,heading,body])=>{

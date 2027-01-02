@@ -656,3 +656,33 @@ ARTICLES.push(...[
     "batch": "v6"
   }
 ]);
+
+ARTICLES.push(
+ {batch:'v7',id:'karnabahari-dilimlemek',category:'Mutfak teknikleri',recipe:'tahinli-karnabahar-dilimleri',
+ title:'Karnabahar dilimlerini bir arada tutan kesim',desc:'Sapı nereden kesmeli, kenardan kopan çiçekleri ne zaman pişirmeli?',
+ body:[
+ 'Karnabaharın dış yapraklarını ayır. Sapın yalnızca kuru ucunu al ve sebzeyi kesme tahtasına düz oturt. Ortadaki sert gövdeyi baştan oyarsan bıçağın ilk geçişinde çiçekler birbirinden ayrılır.',
+ 'Önce tam ortadan ikiye böl. Her yarımın düz kesitinden başlayarak iki parmak kadar içeriden, gövdeyi de içine alan bir dilim çıkar. Başın büyüklüğüne göre yalnızca iki geniş parça elde edebilirsin. Kenardaki küçük dalları aynı boyda çiçeklere ayır.',
+ 'Geniş dilimleri buhar sepetinin tabanına koy. Küçük çiçekleri birkaç dakika sonra ekle. Çatalı çiçeğe batırmak yanıltıcı olabilir. En kalın sapı kontrol et ve dilimleri geniş bir spatulayla kaldır. Kopan çiçekler tabağın boşluklarını doldurur.'
+ ]},
+ {batch:'v7',id:'portakal-zarlarini-ayirma',category:'Mutfak teknikleri',recipe:'pancar-portakal-ceviz',
+ title:'Portakalı salata için zarsız dilimlemek',desc:'Pancar salatasında düzgün portakal dilimleri ve ayrıca sos için meyve suyu elde et.',
+ body:[
+ 'Yıkanmış portakalın altından ve üstünden ince birer kapak kes. Meyveyi düz yüzeylerinden birinin üzerine oturt. Bıçağı yukarıdan aşağıya meyvenin eğrisini izleyerek yürüt. Beyaz kısmı ince şeritler halinde alırsan etli bölümün ne kadarını kestiğini görebilirsin.',
+ 'Soyulmuş portakalı kesme tahtasında tut. İki dilim arasındaki ince çizgiyi bul. Çizginin hemen yanından merkeze doğru kes, sonra aynı dilimin öteki yanından ikinci kesiyi yap. Aradaki parçayı kaşıkla çıkarıp bir kâseye aktar.',
+ 'Son dilimden sonra elinde kalan zarları ayrı bir kâseye sık. Biriken suyu önce pancarlara gezdir. Portakal parçalarını en son yerleştirirsen açık renkleri daha uzun süre seçilir. Cevizi servis ederken eklemek de çıtırtısını korur.'
+ ]},
+ {batch:'v7',id:'firin-elma-dolgusu',category:'Mutfak teknikleri',recipe:'findikli-uzumlu-elma',
+ title:'Fırında elmanın dolgusu neden erken kızarır?',desc:'Elmanın sertliğine göre dolgu zamanını ayarla ve kuru üzümü fazla kurutmadan pişir.',
+ body:[
+ 'Yarım elmanın kalın gövdesi yumuşayana kadar üstteki kuru üzüm ve kırık fındık uzun süre doğrudan ısı alır. Meyve diri ve iri olduğunda önce boş yarımları fırına vermek, iki kısmın farklı pişme sürelerini yönetmeyi kolaylaştırır.',
+ 'Çekirdek yuvasını kaşıkla genişletirken tabanda meyve eti bırak. Yarım elma sallanıyorsa altından çok ince bir parça keserek dengeli durmasını sağla. Küçük bir kap da yarımların yana devrilmesini önler.',
+ 'İlk pişirmeden sonra yuvanın kenarına çatal batır. Kenar hafifçe esnemeye başladığında dolguyu paylaştır. Üzümleri fındığın arasına bastır ve dışarı taşanları içeri al. Son kontrolde çatalı en kalın yere batır. Elma yumuşamışsa kabı çıkar.'
+ ]},
+ {batch:'v7',id:'havuc-portakal-suyu-cektirme',category:'Mutfak teknikleri',recipe:'portakalli-zencefilli-havuc',
+ title:'Portakal suyunu havucun üzerinde ince bir sosa dönüştürmek',desc:'Tavanın genişliği ve kapağı açtığın an, havucun dokusunu ve sosun kıvamını birlikte belirler.',
+ body:[
+ 'Bir havucu verev keserken bıçağın açısını sabit tut. Dilimlerin boyu değişse de kalınlıkları birbirine yakın olsun. Tavaya tek sıra dizdikten sonra aralarda geniş boşluklar kalıyorsa daha küçük bir tava seç. Çok geniş yüzeyde meyve suyu hızla buharlaşır.',
+ 'İlk aşamada kapağı kapalı tut. Buhar, üstte kalan yüzeyleri de yumuşatır. Çatalın ucu kalın bir dilime hafif dirençle giriyorsa kapağı açma zamanı gelmiştir. Havuç hâlâ sertse sıvı tükenmeden ateşi kıs ve kapalı pişirmeye devam et.',
+ 'Son aşamada tavayı hafifçe eğ. Sıvı hemen bir köşeye akıyorsa biraz daha çektir. Dilimlere parlak bir tabaka gibi tutunmaya başladığında ocaktan al. Tavada kalan ısıyla sos koyulaşmaya devam edeceği için tamamen kurumasını bekleme.'
+ ]});

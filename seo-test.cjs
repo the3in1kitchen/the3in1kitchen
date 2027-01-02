@@ -23,7 +23,7 @@ check('all sitemap paths are unique self-canonical static pages with unique none
  }
  assert.equal(paths.length,new Set(paths).size);
 });
-check('all 720 distinct translated recipe pages provide exact JSON-LD title, ingredients, steps, duration, yield and language',()=>{
+check('all 736 distinct translated recipe pages provide exact JSON-LD title, ingredients, steps, duration, yield and language',()=>{
  let count=0,withImage=0,withNutrition=0;
  for(const r of RECIPES)for(const [lang,u] of [['tr','/tarif/'+r.id+'.html'],['en','/en/recipes/'+r.id+'.html'],...(data[r.id]?[['es',url('es',r.id)],['pt',url('pt',r.id)]]:[])]){
   count++;const h=get(u),j=schema(h),d=data[r.id]?.[lang],q=d?d.qty:r.qty[lang],steps=d?d.steps:r.steps[lang],name=d?d.title:r.title[lang];
@@ -37,7 +37,7 @@ check('all 720 distinct translated recipe pages provide exact JSON-LD title, ing
   else assert(!j.image,'False image '+u);
   assert(!j.aggregateRating&&!j.review&&!j.video,'Invented optional metadata '+u);
  }
- assert.equal(count,720);assert.equal(withImage,96);assert.equal(withNutrition,708);
+ assert.equal(count,736);assert.equal(withImage,96);assert.equal(withNutrition,722);
 });
 check('all separate recipes and articles reachable with ordinary HTML anchors from their public archive',()=>{
  for(const [index,paths] of [['/tarif/',RECIPES.map(r=>'/tarif/'+r.id+'.html')],['/en/recipes/',RECIPES.map(r=>'/en/recipes/'+r.id+'.html')],['/es/recetas/',Object.keys(data).map(id=>url('es',id))],['/pt/receitas/',Object.keys(data).map(id=>url('pt',id))],['/mutfak-defteri/',ARTICLES.map(a=>'/mutfak-defteri/'+a.id+'.html')]]){
