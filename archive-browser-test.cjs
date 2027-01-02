@@ -20,7 +20,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await page.selectOption('[name=topic]',{label:topic});assert(await visible.count()>0);
  if(n===312){await page.selectOption('[name=limit]','15');assert(await visible.count()>0);assert(await visible.evaluateAll(nodes=>nodes.every(x=>Number(x.dataset.minutes)<=15)))}
  await input.fill('zzzz987654');assert.equal(await visible.count(),0);assert(await page.locator('[data-empty]').isVisible());
- await page.click('[type=reset]');assert.equal(await visible.count(),n);
+ await page.click('[type=reset]');await page.waitForFunction(n=>document.querySelector("output").textContent.startsWith(n+" "),n);assert.equal(await visible.count(),n);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
  console.log('PASS',url,width);
  }

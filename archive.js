@@ -29,7 +29,7 @@
  form.addEventListener('input',apply);
  form.addEventListener('change',apply);
  form.addEventListener('submit',e=>{e.preventDefault();apply()});
- form.addEventListener('reset',()=>queueMicrotask(()=>{apply();term.focus()}));
+ form.addEventListener('reset',()=>setTimeout(()=>{apply();term.focus()}));
  window.addEventListener('pageshow',apply);
  form.hidden=false;apply();
 })();
