@@ -158,3 +158,9 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - Geçersiz, bilinmeyen veya fazladan alan içeren bağlantılardan porsiyon ayarı alınmaz. Sayfada sonraki porsiyon değişiklikleri yeni paylaşımda yer alır. Paylaşılan asıl bağlantının yeniden yüklenmesi başlangıçta paylaşılan değerleri geri getirir.
 - Fragment bilgisi sunucuya sorgu olarak gönderilmez. Mevcut gizlilik kuralları korunur; bu parametreli bağlantılar mevcut ziyaret ölçümüne dahil değildir.
 - Yerel 320 ve 1280 piksel Chromium testlerinde paylaşım, bağlantıdan açılış, yenileme, geri dönüş ve sonrasında miktar değişikliği kontrol edildi.
+
+## V50 — Mobil bağlantı erişilebilirliği ve birleşik yerel doğrulama
+- Ayrı PR #37'deki content.css dokunma alanı düzeltmesi V49 ile birleştirildi. 320–760 pikselde statik sayfa üst ve alt menü bağlantıları en az 44 × 44 piksel. Çok dilli arşiv menüsü korunur.
+- Dört dilde tarif ve arşivler ile Türkçe makale ve makale arşivinin 11 ekran genişliğinde yerleşimi ve bağlantı alanları kontrol edilir.
+- Tüm yerel testlerin tek komutla çalışması için `node run-tests.cjs` eklendi. Yalnızca Node testleri için `node run-tests.cjs --unit`. Tam test için Playwright ve Chromium gerekir; mevcut Chromium yolu CHROMIUM_PATH ile belirtilebilir. Test sunucusu sadece yerel arayüzde çalışır.
+- Statik HTML sayfalarında aynı siteye ait bağlantı ve kaynak dosyalarının varlığı otomatik kontrol edilir. Canlı hesap ve topluluk verisine işlem yapılmaz.
