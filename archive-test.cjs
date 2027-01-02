@@ -12,13 +12,13 @@ for(const [folder,kind,total,q,category] of [['tarif','recipe',320,'YOGURT','AtÄ
   return {links,querySelector:()=>({textContent:heading}),querySelectorAll:()=>links};
  });
  const term={value:'',focus(){}},topic={value:''},limit=kind==='recipe'?{value:''}:undefined;
- const listeners={},status={},empty={},form={elements:{term,topic,limit},dataset:{archive:kind},querySelector:k=>k==='output'?status:empty,addEventListener:(k,f)=>listeners[k]=f};
- vm.runInNewContext(read('archive.js'),{document:{querySelector:()=>form,querySelectorAll:()=>groups},window:{addEventListener(){}},setTimeout:f=>f()});
+ const jump={style:{}},listeners={},status={},empty={},form={elements:{term,topic,limit},dataset:{archive:kind},querySelector:k=>k==='output'?status:k==='.archive-fields'?{append:b=>assert.equal(b,jump)}:empty,addEventListener:(k,f)=>listeners[k]=f};
+ vm.runInNewContext(read('archive.js'),{document:{addEventListener(){},createElement:()=>jump,querySelector:()=>form,querySelectorAll:()=>groups},window:{addEventListener(){}},setTimeout:f=>f()});
  const visible=()=>groups.flatMap(x=>x.links).filter(x=>!x.hidden);
  assert.equal(visible().length,total);term.value=q;listeners.input();const match=visible().length;assert(match>0&&match<total);
  topic.value=category;listeners.change();assert(visible().length>0);
  if(limit){limit.value='15';listeners.change();assert(visible().length>0&&visible().every(x=>Number(x.dataset.minutes)<=15));}
- term.value='zzzz987654';listeners.input();assert.equal(visible().length,0);assert.equal(empty.hidden,false);
- term.value=topic.value='';if(limit)limit.value='';listeners.reset();assert.equal(visible().length,total);assert(empty.hidden);
+ term.value='zzzz987654';listeners.input();assert.equal(visible().length,0);assert.equal(empty.hidden,false);assert.equal(jump.style.display,'none');
+ term.value=topic.value='';if(limit)limit.value='';listeners.reset();assert.equal(visible().length,total);assert(empty.hidden);assert.equal(jump.style.display,'');
  console.log('PASS archive interaction against generated HTML',kind,total);
 }
