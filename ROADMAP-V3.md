@@ -147,3 +147,8 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - İngilizce, İspanyolca ve Brezilya Portekizcesi arşivlerinde tarif başlığı ve malzemeler birlikte aranabilir. Büyük/küçük harf, aksan ve sözcük sırası sonucu değiştirmez. Seçilen malzemeler ve mutfak filtresi metin aramasıyla birlikte uygulanır.
 - Sorgu adres çubuğuna eklenmez. Arama yalnızca tarayıcıdaki kartlarda çalışır. Tariften geri dönüldüğünde son uygulanan filtreler ve gönderilmemiş alan değişiklikleri ayrı ayrı geri gelir.
 - Klavyeyle arama sonrasında odak sonuç sayısına gider. Dil sayfaları ve tarif sayısı değişmedi.
+
+## V48 — Kişi sayısına göre paylaşım ve eksik listesi
+- Dinamik tarif detayındaki miktarlar, malzemeleri kopyala, paylaş ve WhatsApp bağlantısında aynı hesapla üretilir. Paylaşım metni seçilen kişi sayısını içerir. Bağlantı tarifi açar, alıcının kişi sayısı ayarını değiştirmez.
+- Kiler seçeneği açıkken bulunan kiler malzemeleri eksik listesine girmez. Kopyalanan eksik listesine ölçeklenmiş miktarlar eklenir. Market bağlantısı kapalı kalır.
+- 1/2, 1/4, ½, ¼ ve A pinch gibi ölçülerde ölçekleme düzeltildi. 320 tarif × 3 miktar × 2 dil × 20 kişi sayısı için 38.400 sayısal kontrol. Yerel HTTPS üzerinde çevrimdışı yeniden yükleme ve porsiyon değişikliği denendi. Tariflerin fiziksel mutfak doğrulaması yapılmadı.

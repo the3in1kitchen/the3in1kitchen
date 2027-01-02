@@ -14,7 +14,8 @@ function load(hash='',existing=store){
  return {ctx,html:()=>elements.get('app').innerHTML,run:s=>vm.runInContext(s,ctx),render:()=>winHandlers.hashchange(),handlers,location,elements};
 }
 const s=load();
-const check=(name,fn)=>{fn();console.log('PASS',name)};
+let passed=0;
+const check=(name,fn)=>{fn();passed++;console.log('PASS',name)};
 check('at least 122 unique three-ingredient recipes, bilingual titles, quantities and steps',()=>{const d=s.run('({RECIPES,INGREDIENTS})');assert(d.RECIPES.length>=122);assert.equal(new Set(d.RECIPES.map(r=>r.id)).size,d.RECIPES.length);for(const r of d.RECIPES){assert.equal(r.items.length,3);assert.equal(new Set(r.items).size,3);assert(r.items.every(i=>i in d.INGREDIENTS));for(const l of ['tr','en']){assert(r.title[l]);assert.equal(r.qty[l].length,3);assert(r.steps[l].length>=3)}}});
 check('home renders 12 recipe cards and a search form',()=>{assert.equal((s.html().match(/class="recipe-card"/g)||[]).length,12);assert(s.html().includes('id="search-form"'))});
 check('Turkish search normalizes case, accents and whitespace; full matches first',()=>{s.run('query=[" YUMURTA ","PEYNİR","domates"]');const m=s.run('matching()');assert.equal(m[0].r.id,'domatesli-peynirli-yumurta');assert.equal(m[0].hits,3);assert(m.some(x=>x.hits===2));s.location.hash='#results';s.render();assert(s.html().includes('Tam eşleşen tarifler'));assert(s.html().includes('Eksik malzemeli öneriler'))});
@@ -126,7 +127,6 @@ check('expansion adds 61 distinct recipes and 15 articles, all bilingual and aud
  for(const r of v3){assert.equal(r.items.length,3);assert.equal(new Set(r.items).size,3);assert(r.pilot);assert.equal(r.qty.tr.length,3);assert.equal(r.qty.en.length,3);assert(r.steps.tr.length>=3&&r.steps.en.length>=3);}
  assert.equal(audit(data).summary.duplicateCombinationGroupsForReview.length,0);
 });
-console.log('All 31 checks passed.');
 
 
 check('catalog contains approximate calorie data where supported; unknown values are not treated as zero',()=>{assert.equal(s.run('RECIPES.filter(r=>recipeKcal(r)!==null).length'),315);assert.equal(s.run("recipeKcal(RECIPES.find(r=>r.id==='cilek-mascarpone-cikolata'))"),null);assert.equal(s.run("recipeKcal(RECIPES.find(r=>r.id==='domatesli-peynirli-yumurta'))"),330)});
@@ -182,3 +182,41 @@ check('v7: 8 unique bilingual recipes and four linked Turkish technique guides',
  for(const a of as){assert(rs.some(x=>x.id===a.recipe));assert(a.body.join(' ').length>450)}
  assert.equal(audit(d).summary.duplicateCombinationGroupsForReview.length,0);
 });
+check('portion output handles fractions, pinches, overrides, and pantry-aware missing quantities',()=>{
+ const kitchen=load('#recipe/armut-sut-tarcin', new Map());
+ const run=kitchen.run;
+ run("lang='en';people=4;for(const id of ['armut-sut-tarcin','armut-tarcin-yulaf','tereyagli-mantar'])portionOverrides.set(id,2)");
+ assert.equal(run("scaledQuantity(RECIPES.find(r=>r.id==='armut-sut-tarcin'),2)"),'0.5 tsp');
+ assert.equal(run("scaledQuantity(RECIPES.find(r=>r.id==='armut-tarcin-yulaf'),1)"),'1 tsp');
+ assert.equal(run("scaledQuantity(RECIPES.find(r=>r.id==='tereyagli-mantar'),2)"),'2 pinches');
+ run("people=1");
+ assert.equal(run("scaledQuantity(RECIPES.find(r=>r.id==='armut-sut-tarcin'),2)"),'0.125 tsp');
+ run("lang='tr';people=4;query=['patates','',''];pantryMode=true;portionOverrides.set('firinda-citir-patates',2)");
+ assert.equal(run("portionText(RECIPES.find(r=>r.id==='firinda-citir-patates'),true)"),'');
+ run("pantryMode=false");
+ const text=run("portionText(RECIPES.find(r=>r.id==='firinda-citir-patates'),true)");
+ assert.equal(text.split('\n').length,2);
+ assert(text.includes('2 yemek kaşığı')&&text.includes('1 çay kaşığı'));
+});
+check('every catalog quantity scales numerically for 1 through 20 servings in TR and EN',()=>{
+ const kitchen=load('',new Map());
+ const values=kitchen.run(`(()=>{
+  const out=[];
+  for(lang of ['tr','en']) for(const r of RECIPES) for(people=1;people<=20;people++)
+    r.items.forEach((id,i)=>out.push([r.id,lang,r.qty[lang][i],people,basePortions(r),scaledQuantity(r,i)]));
+  return out;
+ })()`);
+ const amount=(text,lang)=>{
+  const first=text.split(' ')[0];
+  const fixed={'½':0.5,'¼':0.25,'Yarım':0.5,'Çeyrek':0.25,'Bir':1,'A':1,'1/2':0.5,'1/4':0.25};
+  return fixed[first]??Number(lang==='tr'?first.replaceAll('.','').replace(',','.'):first.replaceAll(',',''));
+ };
+ for(const [id,lang,source,n,base,shown] of values){
+  const expected=amount(source,lang)*n/base,actual=amount(shown,lang);
+  assert(Number.isFinite(actual)&&Math.abs(expected-actual)<=0.005001,[id,lang,source,n,base,shown,expected].join(' | '));
+  if(n===base)assert.equal(shown,source);
+ }
+ assert.equal(values.length,kitchen.run('RECIPES.length')*2*20*3);
+ console.log('Verified quantity cases',values.length);
+});
+console.log('All '+passed+' checks passed.');
