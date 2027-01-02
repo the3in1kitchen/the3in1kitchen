@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const read=f=>fs.readFileSync(f,'utf8');
 for(const [folder,kind,total,q,category] of [['tarif','recipe',312,'YOGURT','Atıştırmalık'],['mutfak-defteri','journal',86,'armut','Mutfak teknikleri']]){
  const html=read(folder+'/index.html');
- assert(html.includes('data-archive="'+kind+'"'));assert(html.includes('archive.js?v=35'));
+ assert(html.includes('data-archive="'+kind+'"'));assert(html.includes('archive.js?v=36'));
  const groups=Array.from(html.matchAll(kind==='recipe'?/<section class="index-section"><h2>(.*?)<\/h2>(.*?)<\/section>/gs:/<div class="journal-list">()(.*?)<\/main>/gs),([,heading,body])=>{
   const links=Array.from(body.matchAll(/<a ([^>]*)>(.*?)<\/a>/gs),([,attrs,h])=>{
    const nodes=Array.from(h.matchAll(/<(span|strong|small|h2|p)>(.*?)<\/\1>/g),([,tag,textContent])=>({tag,textContent}));
@@ -13,7 +13,7 @@ for(const [folder,kind,total,q,category] of [['tarif','recipe',312,'YOGURT','At�
  });
  const term={value:'',focus(){}},topic={value:''},limit=kind==='recipe'?{value:''}:undefined;
  const listeners={},status={},empty={},form={elements:{term,topic,limit},dataset:{archive:kind},querySelector:k=>k==='output'?status:empty,addEventListener:(k,f)=>listeners[k]=f};
- vm.runInNewContext(read('archive.js'),{document:{querySelector:()=>form,querySelectorAll:()=>groups},window:{addEventListener(){}},queueMicrotask:f=>f()});
+ vm.runInNewContext(read('archive.js'),{document:{querySelector:()=>form,querySelectorAll:()=>groups},window:{addEventListener(){}},setTimeout:f=>f()});
  const visible=()=>groups.flatMap(x=>x.links).filter(x=>!x.hidden);
  assert.equal(visible().length,total);term.value=q;listeners.input();const match=visible().length;assert(match>0&&match<total);
  topic.value=category;listeners.change();assert(visible().length>0);
