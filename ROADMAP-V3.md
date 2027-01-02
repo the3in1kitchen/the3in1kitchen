@@ -111,3 +111,9 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 ## V34 — İspanyolca ve Brezilya Portekizcesi genişletme
 - V32'nin 12 tarifinin ölçüleri, üç adımlı hazırlığı, malzeme ve alerjen adları ayrı ES/PT sayfalarında. Her dilde 36 tarif, TR ve EN 312 tarif. Dört dilli tariflerde karşılıklı hreflang ve gerçek görsel bulunur.
 - 792 sitemap URL; 696 tarif dil sayfası, 96 görselli Recipe şeması. Çeviri fiziksel mutfak denemesi veya profesyonel dil incelemesi değildir. Arayüz ve hesap/topluluk tam dört dilde değildir.
+
+## V38 — İspanyolca ve Brezilya Portekizcesi: 48'er tarif
+- Mevcut 12 ayrı tarifin (menemen, çılbır esintisi, Akdeniz salatası, kimyonlu havuç, patatesli tortilla, krep, kinoalı salata, ıspanaklı mercimek, karnabahar çorbası, tahinli makarna, hurma lokması ve fırında armut) miktarları ve adımları ES/PT dillerine çevrildi.
+- 312 özgün tarif değişmedi. Her ES/PT arşivinde 48 tarif; toplam 720 dil-tarif sayfası ve 816 sitemap adresi. Ege/Anadolu, Yunanistan, Fas ve İspanya esintileri mevcut mutfak filtrelerine kendi dillerinde eklendi.
+- Her çevirinin gerçek TR/EN karşılığına dil bağlantıları, Recipe JSON-LD ve alerjen etiketleri doğrulandı. Çeviriler editoryal öneridir; fiziksel mutfak veya profesyonel dil testi yapılmadı.
+- 122 otomatik tarayıcı-dışı kontrol başarılı. Sosyal hesap bağlantıları doğrulandı ancak Runway'de kullanılabilir hareketli video modeli ve kredi yok; gerçek yayınlanmış hareketli tarif videosu sayısı hâlâ 0.
