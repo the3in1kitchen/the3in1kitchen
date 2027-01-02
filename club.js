@@ -150,6 +150,22 @@ document.addEventListener('submit',e=>{
   try{if(typeof accountStoreDraft==='function')accountStoreDraft(d);else localStorage.setItem(CLUB_DRAFT_KEY,JSON.stringify(d));if(result)result.textContent='Taslak bu cihazda kaydedildi. Henüz yayımlanmadı.'}
   catch{if(result)result.textContent='Taslak kaydedilemedi. Tarayıcı depolama alanını kontrol et.'}
 });
-const clubNavIcons={home:'home',discover:'search',compose:'plus',challenge:'award',profile:'user'};
+const clubNavIcons={home:'home',discover:'search',compose:'plus',challenge:'award',profile:'chef'};
 document.querySelectorAll('.club-bottom-nav button[data-go]').forEach(b=>{const span=b.querySelector('span');if(span)span.innerHTML=icon(clubNavIcons[b.dataset.go]);});
 render();
+
+// Native disclosure keeps language destinations available without JavaScript.
+const siteLanguageMenu=document.getElementById('site-language-menu');
+if(siteLanguageMenu){
+  const toggle=siteLanguageMenu.querySelector('summary');
+  document.addEventListener('click',e=>{
+    if(!siteLanguageMenu.open)return;
+    if(!siteLanguageMenu.contains(e.target)||e.target.closest?.('.language-popover a'))siteLanguageMenu.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&siteLanguageMenu.open){
+      siteLanguageMenu.open=false;toggle.focus();e.preventDefault();
+    }
+  });
+  window.addEventListener('hashchange',()=>{siteLanguageMenu.open=false});
+}

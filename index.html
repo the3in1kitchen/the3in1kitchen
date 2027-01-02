@@ -28,16 +28,27 @@
 @media(max-width:560px){.nav{flex-wrap:nowrap;padding:10px 15px}.nav-links{margin-left:auto;order:0;width:auto;gap:0}.nav-links button:not([data-go=favorites]){display:none}.nav-links button{font-size:12px;min-height:40px}.logo{font-size:18px;gap:7px}.brand-badge{width:39px;height:39px;border-radius:10px}.wrap{padding:15px 13px 30px}.mast{min-height:226px;grid-template-columns:1.15fr 1fr;border-radius:22px}.mast-copy{padding:18px 12px 42px 17px}.mast h1{font-size:32px;letter-spacing:-1.3px}.mast p{font-size:12px;margin:11px 0}.mast .eyebrow{font-size:9px;margin-bottom:8px}.mast-photo{min-height:226px;object-position:55% center}.mast .hero-count{font-size:11px}.searchbox{margin:-27px 8px 0;padding:17px 13px;border-radius:19px}.form-top h2{font-size:23px}.form-top p{font-size:12px}.mini-tag{display:none}.searchbox .search{gap:7px}.searchbox input{padding:11px 6px;font-size:13px}.quick-grid{gap:8px;margin:16px 0 8px}.quick-card{padding:12px;min-height:100px}.quick-card strong{font-size:14px}.quick-card small{font-size:11px}.mini-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mini-tools button{font-size:12px;padding:9px}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;justify-content:space-around;background:#fffefc;border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #162b1e0b}.bottom-nav button{flex:1;min-width:0;color:var(--muted);background:transparent;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 1px}.bottom-nav button span{font-size:24px;line-height:1.1}.bottom-nav small{font-size:10px;font-weight:700}.bottom-nav button[aria-current=page]{color:var(--orange)}.page-footer{padding-bottom:86px}.extra-panel{padding:16px}.provider-grid{gap:8px}.stat-grid{gap:6px}.detail .recipe-tools label{max-width:100%}.mast-photo{object-fit:cover}}
 </style>
 <link rel="stylesheet" href="./premium.css?v=27">
-<link rel="stylesheet" href="./club.css?v=40">
+<link rel="stylesheet" href="./club.css?v=43">
 <meta property="og:site_name" content="3in1Kitchen"><meta property="og:locale" content="tr_TR"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"3in1Kitchen","alternateName":"the3in1kitchen","url":"https://the3in1kitchen.com/","inLanguage":"tr"}</script><link rel="stylesheet" href="/analytics.css?v=31"><script src="/analytics.js?v=31" defer></script></head>
 <body>
 <header><nav class="nav" aria-label="Ana menü">
 <a class="logo" href="#home" aria-label="the3in1kitchen"><img class="brand-badge" src="./icon-192.png" alt=""><span>the<strong>3in1</strong>kitchen</span></a>
 <div class="nav-links"><button data-go="home" class="nav-link">Ana sayfa</button><button data-go="discover" class="nav-link">Keşfet</button><button data-go="challenge" class="nav-link">Meydan Oku</button></div>
-<div class="nav-right"><button class="nav-link" data-go="profile" id="account-nav-status">Giriş / Üye ol</button><button data-go="compose" class="primary desktop-compose">Soru sor</button><input id="language" type="hidden" value="tr"></div>
+<div class="nav-right">
+<details class="language-menu" id="site-language-menu">
+<summary class="nav-icon language-trigger" aria-label="Dil seçimi (Türkçe)" title="Dil seçimi"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg></summary>
+<div class="language-popover">
+<p class="language-heading">Dil seçimi</p>
+<a href="./#home" lang="tr" hreflang="tr" aria-current="true"><span>Türkçe</span><span class="language-check" aria-hidden="true">✓</span></a>
+<a href="./en/recipes/" lang="en" hreflang="en">English</a>
+<a href="./pt/receitas/" lang="pt" hreflang="pt-BR">Português</a>
+<a href="./es/recetas/" lang="es" hreflang="es">Español</a>
+<p class="language-note">Diğer dillerde tarif arşivleri</p>
+</div></details>
+<button type="button" class="nav-icon chef-profile" data-go="profile" id="account-nav-status" aria-label="Giriş / Üye ol" title="Giriş / Üye ol" data-account-state="guest"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14.2C4.5 14.2 3 12.5 3 10.1S5.1 5.6 7.5 6C8.2 4 9.9 2.8 12 2.8S15.8 4 16.5 6C18.9 5.6 21 7.5 21 10.1S19.5 14.2 17 14.2V20.5H7Z M7 17.5h10"/></svg></button><button data-go="compose" class="primary desktop-compose">Soru sor</button><input id="language" type="hidden" value="tr"></div>
 </nav></header>
 <main class="wrap" id="app"><noscript><h1>3 Malzeme, Sınırsız İlham.</h1><p>JavaScript olmadan da tarifleri ve makaleleri okuyabilirsin.</p><p><a href="./tarif/">Tarif koleksiyonu</a> · <a href="./mutfak-defteri/">Mutfak defteri</a></p></noscript></main>
-<footer class="page-footer"><span>© <span id="year"></span> the3in1kitchen</span><span data-i18n="slogan">3 Malzeme, Sınırsız İlham.</span><a href="./tarif/">Tarif koleksiyonu</a><a href="./en/recipes/" lang="en">English recipes</a><a href="./es/recetas/" lang="es">Español (selección)</a><a href="./pt/receitas/" lang="pt">Português (seleção)</a><a href="./mutfak-defteri/">Mutfak defteri</a><a href="./hakkimizda/">Hakkımızda</a><a href="./gizlilik/">Gizlilik ve kişisel veriler</a><a href="./cerez/">Çerezler</a><a href="./iletisim/">İletişim</a><a href="https://instagram.com/the3in1kitchen" target="_blank" rel="noopener noreferrer">Instagram</a></footer>
+<footer class="page-footer"><span>© <span id="year"></span> the3in1kitchen</span><span data-i18n="slogan">3 Malzeme, Sınırsız İlham.</span><a href="./tarif/">Tarif koleksiyonu</a><a href="./mutfak-defteri/">Mutfak defteri</a><a href="./hakkimizda/">Hakkımızda</a><a href="./gizlilik/">Gizlilik ve kişisel veriler</a><a href="./cerez/">Çerezler</a><a href="./iletisim/">İletişim</a><a href="https://instagram.com/the3in1kitchen" target="_blank" rel="noopener noreferrer">Instagram</a></footer>
 <nav class="bottom-nav club-bottom-nav" aria-label="Mobil menü">
 <button data-go="home"><span aria-hidden="true">⌂</span><small>Ana sayfa</small></button>
 <button data-go="discover"><span aria-hidden="true">◉</span><small>Keşfet</small></button>
@@ -46,18 +57,18 @@
 <button data-go="profile"><span aria-hidden="true">◉</span><small>Profil</small></button>
 </nav>
 <script src="./recipes.js?v=27"></script>
-<script src="./catalog.js?v=39"></script>
-<script src="./app.js?v=27"></script>
+<script src="./catalog.js?v=42"></script>
+<script src="./app.js?v=41"></script>
 <script src="./config.js?v=27"></script>
 <script src="./backup.js?v=27"></script>
-<script src="./extras.js?v=27"></script>
-<script src="./icons.js?v=27"></script>
+<script src="./extras.js?v=41"></script>
+<script src="./icons.js?v=43"></script>
 <script src="./articles.js?v=39"></script>
-<script src="./premium.js?v=33"></script>
+<script src="./premium.js?v=43"></script>
 <script src="./club-config.js?v=27"></script>
-<script src="./club.js?v=35"></script>
+<script src="./club.js?v=43"></script>
 <script src="./vendor/supabase-2.121.0.js?v=27"></script>
-<script src="./account.js?v=27"></script>
+<script src="./account.js?v=43"></script>
 <script src="./community.js?v=27"></script>
 </body>
 </html>

@@ -117,3 +117,23 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - 312 özgün tarif değişmedi. Her ES/PT arşivinde 48 tarif; toplam 720 dil-tarif sayfası ve 816 sitemap adresi. Ege/Anadolu, Yunanistan, Fas ve İspanya esintileri mevcut mutfak filtrelerine kendi dillerinde eklendi.
 - Her çevirinin gerçek TR/EN karşılığına dil bağlantıları, Recipe JSON-LD ve alerjen etiketleri doğrulandı. Çeviriler editoryal öneridir; fiziksel mutfak veya profesyonel dil testi yapılmadı.
 - 122 otomatik tarayıcı-dışı kontrol başarılı. Sosyal hesap bağlantıları doğrulandı ancak Runway'de kullanılabilir hareketli video modeli ve kredi yok; gerçek yayınlanmış hareketli tarif videosu sayısı hâlâ 0.
+
+## V41–V42 — Mutfak filtreleri ve arşiv deneyimi (faz 2–4)
+- 320 özgün tarif, 90 makale ve 836 sitemap adresi korunur. Ana arama, keşif ve Türkçe tarif arşivi Türkiye/yöreler ile Asya mutfaklarını toplu veya ayrı ayrı filtreler. Ana arama seçili mutfakta tam eşleşme yoksa diğer mutfaklardaki tam eşleşmeleri gösterme seçeneği sunar. Porsiyon, kiler ve beslenme filtreleri korunur.
+- Topluluk soru/gönderi taslağına yazılan malzeme, ana tarif aramasını değiştirmez. Arşivde metin, kategori, mutfak ve süre beraber uygulanır. Detaydan geri dönüldüğünde dört filtre, odak ve kaydırma konumu geri yüklenir. JavaScript kapalıyken taranabilir bütün tarif ve makale bağlantıları korunur.
+- Gerçek tarayıcı testleri yerel dosyalar ve simüle edilmiş ağ yanıtlarıyla yapılmıştır. Üyelik doğrulaması, gerçek kullanıcı paylaşımı ve hareketli tarif videosu üretimi bu geliştirmeye dahil değildir.
+
+## V43 — Üst menü ve dil seçimi tasarımı (faz 2–7)
+- Ana uygulama üst menüsünde tek dünya simgesiyle Türkçe, English, Português ve Español bağlantıları. Türkçe ana uygulamayı açar; diğer üç seçenek mevcut tarif arşivlerine yönlendirir. Henüz çevrilmemiş hesap/topluluk ekranlarına tam dil desteği iddia edilmez. Alt menüdeki üç ayrı dil yazısı kaldırılır.
+- Masaüstünde metinsiz şef şapkası profil düğmesi: giriş/kayıt ve eşitleme durumunun erişilebilir adı korunur. Oturumlu ve eşitleme gerektiren profiller için küçük durum noktası. Mobil/tablet ekranda dünya simgesi üstte, şef şapkası mevcut alt navigasyondaki Profil öğesinde.
+- Masaüstü menü ortalı; üst kontrol alanları eşit 46 px yüksekliğinde, dokunulabilir ve klavye erişimli. Dil menüsü Escape, dış tıklama ve bağlantı seçimiyle kapanır. 320–1440 px arasında 10 ekran genişliğinde gerçek Chromium ile test edilmiştir. Üretim ortamına dağıtım yapılmadı.
+
+## V44 — Çok dilli tarif arşivlerinin ortak navigasyonu (faz 2–7)
+- Türkçe, İngilizce, Portekizce ve İspanyolca tarif arşivleri ile Türkçe Mutfak Defteri arşivinde aynı dünya simgesi ve erişilebilir dil menüsü. Seçili dil işaretli; tüm bağlantılar gerçek, JavaScript olmadan da kullanılabilir. Türkçe/İngilizce 320'şer, ES/PT 48'er tarif. Hesap ve topluluk halen Türkçe; ayrıntı sayfalarının mevcut çeviri bağlantıları korunur.
+- İngilizce arşivde Türkiye ve yöreleri ile Asya mutfakları; ES/PT arşivlerinde Türkiye ve yöreleri. Sadece mevcut tariflerin temsil ettiği gruplar gösterilir. Tam malzeme eşleşmesi korunur. EN/ES/PT arşivinde filtre temizleme işlemi tarayıcıdaki doğal form sıfırlama sonrasına alınarak düzeltildi.
+- 46 px ortak kontrol yüksekliği, dar ekranda hizalanmış tek satır etiket/giriş düzeni. 320, 390, 768 ve 1280 px ekranlarda dil geçişi, klavye, filtreler ve yerleşim testleri; JS kapalı arşiv gezintisi. 836 kanonik sitemap adresi ve mevcut tarif/rehber sayıları değişmedi. Canlı dağıtım yapılmadı.
+
+## V45 — İspanyolca ve Brezilya Portekizcesi koleksiyonu: 80'er tarif (faz 3–7)
+- Türkçe/İngilizce katalogdaki 32 mevcut tarif iki dile çevrildi. 320 özgün tarif ve 90 makale korunur. Her ES/PT arşivinde 80 gerçek tarif; 800 tarif dil sayfası, 900 sitemap URL'si. Yeni ayrı tarif sayılmaz.
+- Japonya, Kore, Hindistan, Tayland, Meksika, Almanya, Ukrayna, Trabzon ve Antalya esintili tarifler dahil. Her çeviri kaynak üç malzemeyi, miktar ve ölçü birimlerini, üç hazırlama adımını, süre/porsiyon tahminini, gerçek mutfak etiketini ve alerjenleri korur. 18 ek malzeme adı ile balık, soya ve buğday içeriği uyarıları çevrildi. ES/PT filtrelerinde Asya seçeneği ve Türkiye/yöreler grubu gerçek katalog verisiyle çalışır.
+- Her yeni çeviride karşılıklı dil bağlantısı ve kendine işaret eden kanonik adres. Yeni 64 sayfada enerji tahmini kaynak tariften; toplam 786 tarif dil sayfasında tahmin vardır. Görsel, fiziksel mutfak denemesi veya profesyonel dil incelemesi eklenmiş kabul edilmez. Hesap/topluluk deneyimi halen Türkçe. Canlı dağıtım yapılmadı.

@@ -11,3 +11,7 @@
 .listing>a>img{width:calc(100% + 30px);margin:-15px -15px 5px;aspect-ratio:16/9;object-fit:cover;border-radius:8px 8px 0 0}
 @media(max-width:620px){[data-archive]{padding:14px}.archive-fields{gap:10px}.archive-fields label:first-child{flex-basis:100%}.archive-fields label{flex-basis:125px}.archive-fields select{padding:8px 4px;font-size:16px}.archive-summary{font-size:13px}}
 @media(max-width:480px){.listing,.journal-list{grid-template-columns:minmax(0,1fr)}.journal-list img{height:175px}.journal-list .no-image{display:none}.journal-list>a>div:last-child{padding:16px}}
+
+/* A balanced two-column filter layout, with the text search spanning both columns. */
+@media(min-width:621px){[data-archive=recipe] .archive-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}[data-archive=recipe] .archive-fields label:first-child{grid-column:1/-1}[data-archive=recipe] .archive-fields .cta{min-height:46px;justify-content:center}}
+@media(max-width:620px){[data-archive=recipe] .archive-fields .cta{flex:1 1 125px;justify-content:center}}

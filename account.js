@@ -18,7 +18,12 @@ const accountOTP=value=>/^\d{6,10}$/.test(String(value||'').trim());
 const accountStatus=()=>member.conflict?'Başka bir cihazdaki değişiklik nedeniyle eşitleme durdu.':member.error|| (member.saving?'Hesabına kaydediliyor…':member.dirty?'Kaydedilmemiş değişiklikler var.':'Hesabınla eşitlendi.');
 function accountStatusNow(){
   const msg=document.getElementById('account-sync-status');if(msg)msg.textContent=accountStatus();
-  const nav=document.getElementById('account-nav-status');if(nav)nav.textContent=accountActive()?(member.dirty||member.error?'Profilim · !':'Profilim'):'Giriş / Üye ol';
+  const nav=document.getElementById('account-nav-status');
+  if(nav){
+    const active=accountActive(),attention=active&&(member.dirty||member.error||member.conflict);
+    const label=active?(attention?'Profilim · Eşitlemeyi kontrol et':'Profilim'):'Giriş / Üye ol';
+    nav.setAttribute?.('aria-label',label);nav.title=label;nav.dataset.accountState=attention?'attention':active?'member':'guest';
+  }
   const retry=document.getElementById('account-sync-retry');if(retry)retry.hidden=!member.dirty||member.conflict||member.saving;
   const conflict=document.getElementById('account-conflict');if(conflict)conflict.hidden=!member.conflict;
 }
@@ -28,7 +33,7 @@ function accountLoadGlobals(data){
   diet=new Set(data.dietPreferences);excluded=new Set(data.excludedIngredients);drafts=accountClone(data.drafts);
   // Other data stays in an account-specific on-device namespace, never uploaded.
   mealPhotos=safeObject(read('mealPhotos',{}));votes=safeObject(read('votes',{}));views=safeObject(read('views',{}));checks=safeObject(read('checks',{}));
-  cuisine=String(read('cuisine','all')||'all');if(!RECIPES.some(r=>r.origin===cuisine))cuisine='all';
+  cuisine=savedCuisine();
   clubPhoto='';clubPhotoBusy=false;if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}notice='';stepIndex=0;stepRecipe='';
 }
 function accountGuestData(){
