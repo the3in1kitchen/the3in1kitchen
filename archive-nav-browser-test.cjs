@@ -35,12 +35,16 @@ async function intercept(page){
 
      const cuisine=page.locator('#en-cuisine,#locale-cuisine');
      assert(await cuisine.locator('option[value=group-turkiye]').count());
-     assert.equal(await cuisine.locator('option[value=group-asia]').count(),lang==='en'?1:0);
+     assert.equal(await cuisine.locator('option[value=group-asia]').count(),1);
      await cuisine.selectOption('group-turkiye');await page.locator('.en-filter button[type=submit]').click();
      const visible=page.locator('.en-recipe-link:visible');
-     assert.equal(await visible.count(),lang==='en'?13:7);
+     assert.equal(await visible.count(),lang==='en'?13:11);
      assert(await visible.evaluateAll(nodes=>nodes.every(n=>n.dataset.cuisineGroup==='group-turkiye')));
-     await page.locator('.en-filter button[type=reset]').click();await page.waitForFunction(n=>document.querySelectorAll('.en-recipe-link:not([hidden])').length===n,lang==='en'?320:48,{timeout:5000});
+     await cuisine.selectOption('group-asia');await page.locator('.en-filter button[type=submit]').click();
+     assert.equal(await visible.count(),lang==='en'?11:10);
+     assert(await visible.evaluateAll(nodes=>nodes.every(n=>n.dataset.cuisineGroup==='group-asia')));
+
+     await page.locator('.en-filter button[type=reset]').click();await page.waitForFunction(n=>document.querySelectorAll('.en-recipe-link:not([hidden])').length===n,lang==='en'?320:80,{timeout:5000});
     }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await toggle.click();assert(await pop.isVisible());
@@ -62,7 +66,7 @@ async function intercept(page){
   await nojs.goto('https://localhost/en/recipes/');
   await nojs.locator('.archive-language-trigger').click();
   await nojs.locator('.archive-language-popover a[lang=pt]').click();await nojs.waitForURL('https://localhost/pt/receitas/');
-  assert.equal(await nojs.locator('.en-recipe-link').count(),48);
+  assert.equal(await nojs.locator('.en-recipe-link').count(),80);
   console.log('PASS native menu and public recipe links without JavaScript');
   await nojs.close();
  }finally{await browser.close()}

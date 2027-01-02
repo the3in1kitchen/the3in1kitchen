@@ -153,11 +153,26 @@ rows.push(
  ['armut-yulaf-bal','Pera al horno con avena y miel','300 g|50 g|25 g','Lava las peras, retira el corazón y córtalas en dados pequeños.|Mézclalas con la avena y colócalas en una fuente pequeña para horno.|Hornea a 190 °C hasta que las peras estén tiernas; rocía con miel cuando estén templadas.','Pera assada com aveia e mel','300 g|50 g|25 g','Lave as peras, retire os miolos e corte em cubinhos.|Misture com a aveia e coloque em uma assadeira pequena.|Asse a 190 °C até as peras amaciarem; regue com mel quando estiverem mornas.']
 );
 
+rows.push(...require('./v45-recipes.cjs'));
+if(new Set(rows.map(row=>row[0])).size!==rows.length)throw Error('Duplicate localized recipe ID');
 const data=Object.fromEntries(rows.map(([id,et,eq,es,pt,pq,ps])=>[id,{es:{title:et,qty:eq.split('|'),steps:es.split('|')},pt:{title:pt,qty:pq.split('|'),steps:ps.split('|')}}]));
 const names={egg:['Huevo','Ovo'],cheese:['Queso','Queijo'],tomato:['Tomate','Tomate'],banana:['Plátano','Banana'],oats:['Avena','Aveia'],chocolate:['Chocolate','Chocolate'],flour:['Harina','Farinha de trigo'],pasta:['Pasta','Macarrão'],basil:['Albahaca','Manjericão'],potato:['Patata','Batata'],oil:['Aceite de oliva','Azeite'],salt:['Sal','Sal'],yogurt:['Yogur','Iogurte'],honey:['Miel','Mel'],apple:['Manzana','Maçã'],cinnamon:['Canela','Canela'],peanutbutter:['Crema de cacahuete','Pasta de amendoim'],avocado:['Aguacate','Abacate'],bread:['Pan','Pão'],lemon:['Limón','Limão'],cucumber:['Pepino','Pepino'],chickpea:['Garbanzos','Grão-de-bico'],carrot:['Zanahoria','Cenoura'],zucchini:['Calabacín','Abobrinha'],mushroom:['Champiñones','Cogumelos'],butter:['Mantequilla','Manteiga'],spinach:['Espinacas','Espinafre'],strawberry:['Fresas','Morangos'],milk:['Leche','Leite'],dates:['Dátiles','Tâmaras'],cocoa:['Cacao','Cacau'],walnut:['Nueces','Nozes'],tahini:['Tahini','Tahine'],lentil:['Lentejas','Lentilha'],onion:['Cebolla','Cebola'],corn:['Maíz','Milho'],pepper:['Pimiento','Pimentão']};
 const allergen={Egg:['Huevo','Ovo'],Milk:['Leche','Leite'],Wheat:['Trigo','Trigo'],'Wheat; may contain egg':['Trigo; puede contener huevo','Trigo; pode conter ovo'],'Wheat; check other ingredients':['Trigo; revisa los demás ingredientes','Trigo; confira os demais ingredientes'],'Oats; check label':['Avena; revisa la etiqueta','Aveia; confira o rótulo'],'May contain milk/nuts':['Puede contener leche o frutos secos','Pode conter leite ou castanhas'],Peanut:['Cacahuete','Amendoim'],Walnut:['Nueces','Nozes'],Sesame:['Sésamo','Gergelim']};
 Object.assign(names,{"pear": ["Pera", "Pera"], "pistachio": ["Pistachos", "Pistache"], "beets": ["Remolacha", "Beterraba"], "cumin": ["Comino", "Cominho"], "broccoli": ["Brócoli", "Brócolis"], "almond": ["Almendras", "Amêndoas"], "pumpkin": ["Calabaza", "Abóbora"], "ginger": ["Jengibre", "Gengibre"], "coconutmilk": ["Leche de coco", "Leite de coco"], "cauliflower": ["Coliflor", "Couve-flor"], "hazelnut": ["Avellanas", "Avelãs"], "leek": ["Puerro", "Alho-poró"], "cream": ["Nata", "Creme de leite"], "peas": ["Guisantes", "Ervilhas"], "feta": ["Queso feta", "Queijo feta"], "quinoa": ["Quinoa", "Quinoa"], "mint": ["Menta", "Hortelã"], "almondmilk": ["Leche de almendras", "Leite de amêndoas"], "sesame": ["Sésamo", "Gergelim"], "redcabbage": ["Lombarda", "Repolho roxo"], "orange": ["Naranja", "Laranja"]});
 Object.assign(allergen,{"Pistachio": ["Pistachos", "Pistache"], "Almond": ["Almendras", "Amêndoas"], "Hazelnut": ["Avellanas", "Avelãs"]});
+Object.assign(names,{
+ cornmeal:['Harina de maíz','Farinha de milho'],tortilla:['Tortilla','Tortilha'],
+ beans:['Alubias','Feijão'],garlic:['Ajo','Alho'],rice:['Arroz','Arroz'],tuna:['Atún','Atum'],
+ nori:['Alga nori','Alga nori'],turmeric:['Cúrcuma','Cúrcuma'],soy:['Salsa de soja','Molho de soja'],
+ bulgur:['Bulgur','Trigo para quibe (bulgur)'],parsley:['Perejil','Salsinha'],tofu:['Tofu','Tofu'],
+ couscous:['Cuscús','Cuscuz marroquino'],mango:['Mango','Manga'],eggplant:['Berenjena','Berinjela'],
+ kiwi:['Kiwi','Kiwi'],orangejuice:['Zumo de naranja','Suco de laranja'],watermelon:['Sandía','Melancia']
+});
+Object.assign(allergen,{
+ Fish:['Pescado','Peixe'],Soy:['Soja','Soja'],
+ 'Soy; may contain wheat':['Soja; puede contener trigo','Soja; pode conter trigo'],
+ 'May contain wheat':['Puede contener trigo','Pode conter trigo']
+});
 const dirs={es:'/es/recetas/',pt:'/pt/receitas/'};
 const url=(lang,id)=>dirs[lang]+(id?id+'.html':'');
 const alternates=id=>data[id]?['es','pt'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="https://the3in1kitchen.com'+url(l,id)+'">').join(''):'';
