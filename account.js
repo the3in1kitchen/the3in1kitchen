@@ -28,7 +28,7 @@ function accountLoadGlobals(data){
   diet=new Set(data.dietPreferences);excluded=new Set(data.excludedIngredients);drafts=accountClone(data.drafts);
   // Other data stays in an account-specific on-device namespace, never uploaded.
   mealPhotos=safeObject(read('mealPhotos',{}));votes=safeObject(read('votes',{}));views=safeObject(read('views',{}));checks=safeObject(read('checks',{}));
-  cuisine=String(read('cuisine','all')||'all');if(!RECIPES.some(r=>r.origin===cuisine))cuisine='all';
+  cuisine=savedCuisine();
   clubPhoto='';clubPhotoBusy=false;if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}notice='';stepIndex=0;stepRecipe='';
 }
 function accountGuestData(){
