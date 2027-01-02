@@ -1,17 +1,12 @@
 'use strict';
 // Editorial home and food-card design.
 const handTips=[['Lezzet, iyi hazırlanmış üç malzemeyle başlar.','Flavor starts with three well-prepared ingredients.'],['Tavayı değil, malzemeni iyi tanı.','Know your ingredients, not just your pan.'],['Doğramadan önce malzemelerini hazırla.','Prepare your ingredients before chopping.'],['Limon, sade bir tabağa canlılık katar.','Lemon brings life to a simple dish.'],['Makarnanın pişirme suyundan bir kaşık ayır.','Save a spoonful of pasta water.'],['Patatesi kurulamak, çıtır bir yüzeye yardımcı olur.','Dry potatoes for a crispier surface.'],['Artan yemekleri gecikmeden güvenli biçimde soğut.','Cool leftovers safely and promptly.'],['Çiğ et ve sebzeler için ayrı tahta kullan.','Use separate boards for raw meat and vegetables.'],['Önce evde ne var, sonra markette ne eksik?','Check what you have before shopping.'],['Bir tarif, bir not: bir sonraki denemeni kolaylaştır.','A recipe, a note: make the next try easier.'],['Meyvenin olgunluğu tarifin kıvamını değiştirir.','Fruit ripeness changes recipe texture.'],['Pişirme süresi kadar pişmişlik de önemlidir.','Doneness matters as much as timing.'],['Üç malzeme, yaratıcı olmanın güzel bir bahanesi.','Three ingredients are an invitation to creativity.'],['Yeni bir mutfağı keşfetmek, yeni bir tatla başlar.','Exploring a cuisine starts with a new flavor.']];const handTip=()=>handTips[Math.floor(Date.now()/86400000)%handTips.length][lang==='tr'?0:1];
-const cuisineGroups=new Map([
- ['Türkiye ve yöreleri',origin=>origin?.startsWith('Türkiye')],
- ['Asya mutfakları',origin=>['Doğu Asya esintisi','Hindistan esintisi','Japonya esintisi','Kore esintisi','Tayland esintisi','Asya mutfağı esintisi'].includes(origin)]
-]);
-const cuisineOptions=[...cuisineGroups.keys(),...[...new Set(RECIPES.map(r=>r.origin).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'))];
 function savedCuisine(){
  const value=read('cuisine','all');
  return cuisineOptions.includes(value)?value:'all';
 }
 let cuisine=savedCuisine();
-const baseDietOK=dietOK;dietOK=function(r){return baseDietOK(r)&&(cuisine==='all'||r.origin===cuisine||cuisineGroups.get(cuisine)?.(r.origin)===true)};
+const baseDietOK=dietOK;dietOK=function(r){return baseDietOK(r)&&cuisineMatches(r.origin,cuisine)};
 const cuisineSelect=(id='cuisine')=>'<label class="cuisine-select">'+L('Mutfak / yöre','Cuisine / region')+' <select id="'+id+'"><option value="all">'+L('Tümü','All')+'</option>'+cuisineOptions.map(v=>'<option value="'+esc(v)+'" '+(cuisine===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
 document.addEventListener('change',e=>{if(['cuisine','search-cuisine'].includes(e.target.id)){cuisine=e.target.value;save('cuisine',cuisine);render()}});
 const previousResults=results;results=function(){return previousResults().replace('<div class="section-head">','<div class="section-head">').replace('<details class="diet-picker"',cuisineSelect()+'<details class="diet-picker"')};

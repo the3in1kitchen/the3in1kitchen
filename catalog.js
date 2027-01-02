@@ -334,3 +334,13 @@ for(const [batch,rows] of [["v6",v6Recipes],["v7",v7Recipes]])for(const row of r
  RECIPES.push(r);
 }
 Object.freeze(RECIPES);
+
+// Shared cuisine metadata for the interactive site and generated archive.
+const cuisineGroups=new Map([
+ ['Türkiye ve yöreleri',origin=>origin?.startsWith('Türkiye')],
+ ['Asya mutfakları',origin=>['Doğu Asya esintisi','Hindistan esintisi','Japonya esintisi','Kore esintisi','Tayland esintisi','Asya mutfağı esintisi'].includes(origin)]
+]);
+const cuisineOptions=[...cuisineGroups.keys(),...[...new Set(RECIPES.map(r=>r.origin).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'))];
+function cuisineMatches(origin,selection){
+ return selection==='all'||selection===origin||cuisineGroups.get(selection)?.(origin)===true;
+}

@@ -117,3 +117,8 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - 312 özgün tarif değişmedi. Her ES/PT arşivinde 48 tarif; toplam 720 dil-tarif sayfası ve 816 sitemap adresi. Ege/Anadolu, Yunanistan, Fas ve İspanya esintileri mevcut mutfak filtrelerine kendi dillerinde eklendi.
 - Her çevirinin gerçek TR/EN karşılığına dil bağlantıları, Recipe JSON-LD ve alerjen etiketleri doğrulandı. Çeviriler editoryal öneridir; fiziksel mutfak veya profesyonel dil testi yapılmadı.
 - 122 otomatik tarayıcı-dışı kontrol başarılı. Sosyal hesap bağlantıları doğrulandı ancak Runway'de kullanılabilir hareketli video modeli ve kredi yok; gerçek yayınlanmış hareketli tarif videosu sayısı hâlâ 0.
+
+## V41–V42 — Mutfak filtreleri ve arşiv deneyimi (faz 2–4)
+- 320 özgün tarif, 90 makale ve 836 sitemap adresi korunur. Ana arama, keşif ve Türkçe tarif arşivi Türkiye/yöreler ile Asya mutfaklarını toplu veya ayrı ayrı filtreler. Ana arama seçili mutfakta tam eşleşme yoksa diğer mutfaklardaki tam eşleşmeleri gösterme seçeneği sunar. Porsiyon, kiler ve beslenme filtreleri korunur.
+- Topluluk soru/gönderi taslağına yazılan malzeme, ana tarif aramasını değiştirmez. Arşivde metin, kategori, mutfak ve süre beraber uygulanır. Detaydan geri dönüldüğünde dört filtre, odak ve kaydırma konumu geri yüklenir. JavaScript kapalıyken taranabilir bütün tarif ve makale bağlantıları korunur.
+- Gerçek tarayıcı testleri yerel dosyalar ve simüle edilmiş ağ yanıtlarıyla yapılmıştır. Üyelik doğrulaması, gerçek kullanıcı paylaşımı ve hareketli tarif videosu üretimi bu geliştirmeye dahil değildir.
