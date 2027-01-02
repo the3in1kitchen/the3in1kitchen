@@ -12,4 +12,6 @@ if(form){
  }
  form.addEventListener('submit',e=>{e.preventDefault();apply()});
  form.addEventListener('reset',()=>setTimeout(apply,0));
+ globalThis.bindRecipeReturn?.(form, [...fields, cuisine], cards, apply);
+ form.hidden = false;
 }

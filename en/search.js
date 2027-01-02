@@ -13,4 +13,6 @@ if(filter){
  }
  filter.addEventListener('submit',event=>{event.preventDefault();apply()});
  filter.addEventListener('reset',()=>setTimeout(apply,0));
+ globalThis.bindRecipeReturn?.(filter, [...fields, cuisine], cards, apply);
+ filter.hidden = false;
 }

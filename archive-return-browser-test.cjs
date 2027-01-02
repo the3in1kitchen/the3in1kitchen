@@ -1,0 +1,84 @@
+'use strict';
+const {chromium} = require('playwright');
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+(async () => {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
+  try {
+    for (const width of [320, 1280]) {
+      const page = await browser.newPage({viewport:{width,height:840},hasTouch:width===320,serviceWorkers:'block'});
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      page.setDefaultTimeout(6000);
+      await page.route('**/*', route => {
+        const u = new URL(route.request().url());
+        const path = '.' + u.pathname + (u.pathname.endsWith('/') ? 'index.html' : '');
+        return u.hostname === 'localhost' && fs.existsSync(path) ? route.fulfill({path}) : route.abort();
+      });
+      for (const [path,n] of [['/en/recipes/',320],['/es/recetas/',80],['/pt/receitas/',80]]) {
+        const address = 'https://localhost' + path;
+        await page.goto(address);
+        const fields = page.locator('.en-fields select');
+        const results = page.locator('.en-recipe-link:not([hidden])');
+        const submit = page.locator('button[type="submit"]');
+        const reset = page.locator('button[type="reset"]');
+        const choices = () => fields.evaluateAll(nodes => nodes.map(n => n.value));
+        const hrefs = () => results.evaluateAll(nodes => nodes.map(n => n.getAttribute('href')));
+        const roundTrip = async () => {
+          const expected = await hrefs(), draft = await choices();
+          const card = results.nth(Math.floor(expected.length / 2));
+          await card.evaluate(node => node.scrollIntoView({block:'center',behavior:'instant'}));
+          const href = await card.getAttribute('href'), y = (await card.boundingBox()).y;
+          await page.evaluate(() => history.replaceState({...history.state, testMarker:1}, ''));
+          if (width === 320) await card.tap(); else await card.press('Enter');
+          await page.waitForURL('https://localhost' + href);
+          await page.goBack();
+          await page.waitForFunction(h => document.activeElement.getAttribute('href') === h, href);
+          assert.equal(page.url(), address);
+          assert.deepEqual(await choices(),draft);
+          assert.deepEqual(await hrefs(),expected);
+          assert(Math.abs((await card.boundingBox()).y-y) < 3);
+          assert.deepEqual(await page.evaluate(() => history.state),{testMarker:1});
+        };
+        assert.equal(await results.count(),n);
+        await fields.last().selectOption('group-asia');
+        await submit.click();
+        assert.equal(await results.count(), n === 320 ? 11 : 10);
+        await fields.last().selectOption('group-turkiye');
+        await roundTrip();
+        await submit.click();
+        assert.equal(await results.count(), n === 320 ? 13 : 11);
+        const ids = (await results.first().getAttribute('data-ingredients')).split(' ');
+        for (let i=0;i<3;i++) await fields.nth(i).selectOption(ids[i]);
+        await submit.click();
+        assert(await results.count() > 0);
+        await roundTrip();
+        await fields.nth(1).selectOption(ids[0]);
+        await submit.click();
+        assert.equal(await results.count(),0);
+        await reset.click();
+        await page.waitForFunction(n => document.querySelectorAll('.en-recipe-link:not([hidden])').length===n,n);
+        await roundTrip();
+        assert.deepEqual(await choices(),['','','','']);
+        assert.deepEqual(errors,[]);
+        console.log('PASS filter, draft, three ingredients, back focus, scroll, reset',path,width);
+      }
+      await page.close();
+    }
+    const noJS = await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:840}});
+    await noJS.route('**/*', route => {
+      const u = new URL(route.request().url());
+      const path = '.' + u.pathname + (u.pathname.endsWith('/') ? 'index.html' : '');
+      return u.hostname === 'localhost' && fs.existsSync(path) ? route.fulfill({path}) : route.abort();
+    });
+    for (const [path,n] of [['/en/recipes/',320],['/es/recetas/',80],['/pt/receitas/',80]]) {
+      await noJS.goto('https://localhost' + path);
+      assert(await noJS.locator('form.en-filter').isHidden());
+      assert.equal(await noJS.locator('a.en-recipe-link:visible').count(),n);
+      await noJS.locator('a.en-recipe-link').first().click();
+      assert(await noJS.locator('article h1').isVisible());
+      console.log('PASS without scripts: native recipe links, no inert filter',path);
+    }
+    await noJS.close();
+  } finally { await browser.close(); }
+})().catch(e => {console.error(e);process.exitCode=1});

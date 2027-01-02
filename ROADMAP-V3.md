@@ -137,3 +137,8 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - Türkçe/İngilizce katalogdaki 32 mevcut tarif iki dile çevrildi. 320 özgün tarif ve 90 makale korunur. Her ES/PT arşivinde 80 gerçek tarif; 800 tarif dil sayfası, 900 sitemap URL'si. Yeni ayrı tarif sayılmaz.
 - Japonya, Kore, Hindistan, Tayland, Meksika, Almanya, Ukrayna, Trabzon ve Antalya esintili tarifler dahil. Her çeviri kaynak üç malzemeyi, miktar ve ölçü birimlerini, üç hazırlama adımını, süre/porsiyon tahminini, gerçek mutfak etiketini ve alerjenleri korur. 18 ek malzeme adı ile balık, soya ve buğday içeriği uyarıları çevrildi. ES/PT filtrelerinde Asya seçeneği ve Türkiye/yöreler grubu gerçek katalog verisiyle çalışır.
 - Her yeni çeviride karşılıklı dil bağlantısı ve kendine işaret eden kanonik adres. Yeni 64 sayfada enerji tahmini kaynak tariften; toplam 786 tarif dil sayfasında tahmin vardır. Görsel, fiziksel mutfak denemesi veya profesyonel dil incelemesi eklenmiş kabul edilmez. Hesap/topluluk deneyimi halen Türkçe. Canlı dağıtım yapılmadı.
+
+## V46 — Tarif arşivinde geri dönüş
+- İngilizce, İspanyolca ve Brezilya Portekizcesi arşivlerinde tariften geri dönünce uygulanan filtreler, henüz gönderilmemiş seçimler ve seçilen kartın konumu korunur. Klavye odağı karta döner. Filtreler yalnızca ilgili tarayıcı geçmişi girdisindedir. URL, hesap ve sunucu kayıtları değişmez.
+- JavaScript çalışmadığında filtre formu gizli kalır. Doğrudan tarif bağlantıları ve dil menüsü kullanılabilir.
+- Yerel Chromium testi: 320 ve 1280 piksel, üç dilde seçim, üç malzeme, tekrarlı seçim, sıfırlama, geri dönüş ve betiksiz gezinme. Tarif sayıları ve site haritası değişmez.
