@@ -11,7 +11,7 @@
    minutes:recipe?Number(link.dataset.minutes):0
   }))
  }));
- const {term,topic,limit}=form.elements;
+ const {term,topic,limit,cuisine}=form.elements;
  const status=form.querySelector('output'),empty=form.querySelector('[data-empty]');
  const jump=document.createElement('button');
  jump.type='submit';
@@ -25,7 +25,7 @@
   for(const {section,cards} of groups){
    let visible=0;
    for(const c of cards){
-    const ok=(!topic.value||topic.value===c.category)&&(!limit?.value||c.minutes<=Number(limit.value))&&terms.every(t=>c.text.includes(t));
+    const ok=(!topic.value||topic.value===c.category)&&(!limit?.value||c.minutes<=Number(limit.value))&&(!cuisine?.value||c.link.dataset.origin===cuisine.value||c.link.dataset.cuisineGroup===cuisine.value)&&terms.every(t=>c.text.includes(t));
     c.link.hidden=!ok;if(ok){visible++;if(!first)first=c.link;}
    }
    section.hidden=!visible;count+=visible;
@@ -51,7 +51,7 @@
   const link=e.target.closest?.(recipe?'.listing>a':'.journal-list>a');
   if(!link||link.target||link.hidden)return;
   const archiveReturn={kind:form.dataset.archive,term:term.value,topic:topic.value,
-   limit:limit?.value,href:link.href,top:link.getBoundingClientRect().top};
+   limit:limit?.value,cuisine:cuisine?.value,href:link.href,top:link.getBoundingClientRect().top};
   try{history.replaceState({...history.state,archiveReturn},'')}catch{/* Native back navigation still works. */}
  });
  window.addEventListener('pageshow',()=>{
@@ -63,6 +63,7 @@
    term.value=saved.term;
    topic.value=saved.topic;
    if(limit)limit.value=saved.limit;
+   if(cuisine)cuisine.value=saved.cuisine||'';
    apply();
    const card=groups.flatMap(g=>g.cards).find(c=>c.link.href===saved.href&&!c.link.hidden);
    if(!card)return;
