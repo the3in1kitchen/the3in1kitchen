@@ -203,3 +203,66 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .community-reaction-row .community-reaction,.community-reaction-count{font-size:.85rem;min-height:40px;padding:8px 10px;display:inline-flex;align-items:center;gap:5px;border-radius:12px}
 .community-reaction-row .community-reaction[aria-pressed="true"]{border-color:#35684d;background:#e6f2e8;color:#25583c}
 .community-reaction-count{background:#f4f0e8;color:#36443b}
+
+/* Header controls — use the same muted olive and warm paper as the rest of the site. */
+.nav .nav-right{gap:10px}
+.nav-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;
+ min-height:46px;min-width:46px;width:46px;height:46px;padding:0;border:1px solid #d8ded3;
+ border-radius:12px;color:#285848;background:transparent;cursor:pointer;flex:none}
+.nav-icon .line-icon{width:24px;height:24px;display:block}
+.nav-icon:hover,.language-menu[open] .language-trigger{background:#e8efe4;border-color:#cbd8c9}
+.chef-profile{background:#e8efe4;border-color:#d4ded0}
+.chef-profile:hover,.chef-profile[aria-current=page]{background:#dbe8d9;border-color:#aac2ae}
+.chef-profile[data-account-state=member]::after,.chef-profile[data-account-state=attention]::after{
+ content:'';position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;
+ border:2px solid var(--paper);background:#3d6a49}
+.chef-profile[data-account-state=attention]::after{background:var(--orange)}
+.language-menu{position:relative;flex:none}
+.language-trigger{list-style:none}
+.language-trigger::-webkit-details-marker{display:none}
+.language-trigger::marker{content:''}
+.language-popover{position:absolute;top:calc(100% + 10px);right:0;z-index:12;width:210px;
+ padding:8px;background:#fffdfa;border:1px solid var(--line);border-radius:14px;
+ box-shadow:0 12px 28px #23392b18;color:var(--ink)}
+.language-heading{padding:6px 8px 3px;color:var(--muted);font-size:12px;font-weight:650}
+.language-popover a{display:flex;align-items:center;justify-content:space-between;gap:8px;
+ color:var(--ink);text-decoration:none;padding:9px 10px;min-height:44px;font-size:14px;
+ font-weight:650;border-radius:8px}
+.language-popover a:hover,.language-popover a:focus-visible,.language-popover a[aria-current=true]{background:#e8efe4;color:#285848}
+.language-check{font-size:17px;color:#285848}
+.language-note{font-size:11px;line-height:1.35;color:var(--muted);border-top:1px solid var(--line);margin-top:4px;padding:9px 8px 4px}
+@media(max-width:820px){
+ .nav .nav-links,.nav .nav-right .desktop-compose,.nav .chef-profile{display:none}
+ .nav .nav-right{display:flex;margin-left:auto;gap:0}
+ .nav{justify-content:space-between;flex-wrap:nowrap}
+ .bottom-nav.club-bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;
+  justify-content:space-around;background:#fffefc;border-top:1px solid var(--line);
+  padding:6px 2px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #162b1e0b}
+ .club-bottom-nav button{flex:1;min-width:0;color:var(--muted);background:transparent;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 1px;min-height:48px}
+ .club-bottom-nav button span{font-size:24px;line-height:1.1}
+ .club-bottom-nav small{font-size:10px;font-weight:700}
+ .club-bottom-nav button[aria-current=page]{color:var(--orange)}
+ .page-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+/* Equal control heights and a genuinely centered desktop navigation row. */
+.nav .nav-links .nav-link,.nav .desktop-compose{height:46px;min-height:46px;
+ display:inline-flex;align-items:center;justify-content:center;padding-block:0}
+.nav .desktop-compose{padding-inline:18px;white-space:nowrap}
+@media(min-width:980px){
+ .nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+ .nav .logo{justify-self:start}
+ .nav .nav-links{justify-self:center}
+ .nav .nav-right{justify-self:end}
+}
+@media(min-width:821px) and (max-width:979px){
+ .nav{padding-inline:18px;gap:10px}
+ .nav .logo{font-size:21px;gap:8px}
+ .nav .brand-badge{width:39px;height:39px}
+ .nav .nav-links{gap:4px}
+ .nav .nav-right{gap:7px}
+ .nav .desktop-compose{padding-inline:12px}
+}
+@media(max-width:820px){
+ .nav .nav-right .desktop-compose{display:none}
+}
