@@ -12,13 +12,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const file='.'+path+(path.endsWith('/')?'index.html':'');
  return fs.existsSync(file)?route.fulfill({path:file}):route.abort();
  });
- for(const [url,selector,n,term,topic] of [['tarif/','.listing>a',312,'yogurt','Atıştırmalık'],['mutfak-defteri/','.journal-list>a',86,'armut','Mutfak teknikleri']]){
+ for(const [url,selector,n,term,topic] of [['tarif/','.listing>a',320,'yogurt','Atıştırmalık'],['mutfak-defteri/','.journal-list>a',90,'armut','Mutfak teknikleri']]){
  await page.goto('https://localhost/'+url);
  const visible=page.locator(selector+':visible'),input=page.locator('[name=term]');
  assert.equal(await visible.count(),n);
  await input.fill(term);const count=await visible.count();assert(count>0&&count<n);
  await page.selectOption('[name=topic]',{label:topic});assert(await visible.count()>0);
- if(n===312){await page.selectOption('[name=limit]','15');assert(await visible.count()>0);assert(await visible.evaluateAll(nodes=>nodes.every(x=>Number(x.dataset.minutes)<=15)))}
+ if(n===320){await page.selectOption('[name=limit]','15');assert(await visible.count()>0);assert(await visible.evaluateAll(nodes=>nodes.every(x=>Number(x.dataset.minutes)<=15)))}
  await input.fill('zzzz987654');assert.equal(await visible.count(),0);assert(await page.locator('[data-empty]').isVisible());
  await page.click('[type=reset]');await page.waitForFunction(n=>document.querySelector("output").textContent.startsWith(n+" "),n);assert.equal(await visible.count(),n);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
