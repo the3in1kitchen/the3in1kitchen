@@ -114,7 +114,8 @@ detail=function(id){return clubRecipeDetail(id)
  .replace('Malzemeler ve alışveriş','Malzemeler ve paylaşım')};
 render=function(){
   lang='tr';
-  const requested=location.hash.slice(1)||'home';
+  applySharedPortions();
+  const requested=siteRoute();
   const supported=['home','discover','challenge','compose','profile','favorites','results','submit'];
   const route=supported.includes(requested)||requested.startsWith('recipe/')?requested:'home';
   if(['favorites','results','submit'].includes(route)||route.startsWith('recipe/')){clubLegacyRender();return}

@@ -152,3 +152,9 @@ Bir video dört dağıtım kanalına uyarlanabilir fakat her yükleme servis kot
 - Dinamik tarif detayındaki miktarlar, malzemeleri kopyala, paylaş ve WhatsApp bağlantısında aynı hesapla üretilir. Paylaşım metni seçilen kişi sayısını içerir. Bağlantı tarifi açar, alıcının kişi sayısı ayarını değiştirmez.
 - Kiler seçeneği açıkken bulunan kiler malzemeleri eksik listesine girmez. Kopyalanan eksik listesine ölçeklenmiş miktarlar eklenir. Market bağlantısı kapalı kalır.
 - 1/2, 1/4, ½, ¼ ve A pinch gibi ölçülerde ölçekleme düzeltildi. 320 tarif × 3 miktar × 2 dil × 20 kişi sayısı için 38.400 sayısal kontrol. Yerel HTTPS üzerinde çevrimdışı yeniden yükleme ve porsiyon değişikliği denendi. Tariflerin fiziksel mutfak doğrulaması yapılmadı.
+
+## V49 — Porsiyonu koruyan paylaşım bağlantısı
+- Dinamik Türkçe tarif bağlantısının fragment bölümünde seçilen 1–20 kişi ve 1–20 başlangıç porsiyonu taşınır. Paylaşım ve WhatsApp metinleri aynı bağlantıyı kullanır. Alıcı açınca miktarlar paylaşanın seçimine göre hesaplanır.
+- Geçersiz, bilinmeyen veya fazladan alan içeren bağlantılardan porsiyon ayarı alınmaz. Sayfada sonraki porsiyon değişiklikleri yeni paylaşımda yer alır. Paylaşılan asıl bağlantının yeniden yüklenmesi başlangıçta paylaşılan değerleri geri getirir.
+- Fragment bilgisi sunucuya sorgu olarak gönderilmez. Mevcut gizlilik kuralları korunur; bu parametreli bağlantılar mevcut ziyaret ölçümüne dahil değildir.
+- Yerel 320 ve 1280 piksel Chromium testlerinde paylaşım, bağlantıdan açılış, yenileme, geri dönüş ve sonrasında miktar değişikliği kontrol edildi.

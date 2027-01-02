@@ -219,4 +219,18 @@ check('every catalog quantity scales numerically for 1 through 20 servings in TR
  assert.equal(values.length,kitchen.run('RECIPES.length')*2*20*3);
  console.log('Verified quantity cases',values.length);
 });
+check('shared recipe fragments validate servings, original portions and recipe identifier',()=>{
+ const k=load('#recipe/firinda-citir-patates?servings=4&base=2',new Map());
+ assert.equal(k.run('people'),4);
+ assert.equal(k.run("basePortions(RECIPES.find(r=>r.id==='firinda-citir-patates'))"),2);
+ assert(k.html().includes('800 g'));
+ for(const hash of ['#recipe/firinda-citir-patates?servings=0&base=2','#recipe/firinda-citir-patates?servings=21&base=2','#recipe/firinda-citir-patates?servings=4&base=-1','#recipe/nonexistent?servings=4&base=2','#recipe/firinda-citir-patates?servings=4&base=2&email=test','#recipe/firinda-citir-patates?servings=4&base=2&base=1','#reset-password?servings=4&base=2']){
+  assert.equal(k.run('sharedRecipeRoute('+JSON.stringify(hash)+')'),null,hash);
+ }
+ k.run('people=8');k.render();assert.equal(k.run('people'),8);
+ k.location.hash='#home';k.render();
+ k.location.hash='#recipe/firinda-citir-patates?servings=6&base=3';k.render();
+ assert.equal(k.run('people'),6);
+ assert.equal(k.run("basePortions(RECIPES.find(r=>r.id==='firinda-citir-patates'))"),3);
+});
 console.log('All '+passed+' checks passed.');
