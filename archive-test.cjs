@@ -1,0 +1,24 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const read=f=>fs.readFileSync(f,'utf8');
+for(const [folder,kind,total,q,category] of [['tarif','recipe',312,'YOGURT','Atıştırmalık'],['mutfak-defteri','journal',86,'armut','Mutfak teknikleri']]){
+ const html=read(folder+'/index.html');
+ assert(html.includes('data-archive="'+kind+'"'));assert(html.includes('archive.js?v=35'));
+ const groups=Array.from(html.matchAll(kind==='recipe'?/<section class="index-section"><h2>(.*?)<\/h2>(.*?)<\/section>/gs:/<div class="journal-list">()(.*?)<\/main>/gs),([,heading,body])=>{
+  const links=Array.from(body.matchAll(/<a ([^>]*)>(.*?)<\/a>/gs),([,attrs,h])=>{
+   const nodes=Array.from(h.matchAll(/<(span|strong|small|h2|p)>(.*?)<\/\1>/g),([,tag,textContent])=>({tag,textContent}));
+   return {querySelectorAll:()=>nodes,querySelector:tag=>nodes.find(n=>n.tag===tag),dataset:{minutes:attrs.match(/data-minutes="(\d+)"/)?.[1]}};
+  });
+  return {links,querySelector:()=>({textContent:heading}),querySelectorAll:()=>links};
+ });
+ const term={value:'',focus(){}},topic={value:''},limit=kind==='recipe'?{value:''}:undefined;
+ const listeners={},status={},empty={},form={elements:{term,topic,limit},dataset:{archive:kind},querySelector:k=>k==='output'?status:empty,addEventListener:(k,f)=>listeners[k]=f};
+ vm.runInNewContext(read('archive.js'),{document:{querySelector:()=>form,querySelectorAll:()=>groups},window:{addEventListener(){}},queueMicrotask:f=>f()});
+ const visible=()=>groups.flatMap(x=>x.links).filter(x=>!x.hidden);
+ assert.equal(visible().length,total);term.value=q;listeners.input();const match=visible().length;assert(match>0&&match<total);
+ topic.value=category;listeners.change();assert(visible().length>0);
+ if(limit){limit.value='15';listeners.change();assert(visible().length>0&&visible().every(x=>Number(x.dataset.minutes)<=15));}
+ term.value='zzzz987654';listeners.input();assert.equal(visible().length,0);assert.equal(empty.hidden,false);
+ term.value=topic.value='';if(limit)limit.value='';listeners.reset();assert.equal(visible().length,total);assert(empty.hidden);
+ console.log('PASS archive interaction against generated HTML',kind,total);
+}
